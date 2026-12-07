@@ -128,8 +128,8 @@ def inspect_documents(cv: Path, letter: Path, pdfs: list[Path] | None = None,
             issues.append({"severity": "error", "code": "unreadable_docx",
                            "detail": f"{kind}: {type(exc).__name__}"})
     if require_pdf and len(pdfs) < 2:
-        issues.append({"severity": "warning", "code": "pdf_not_created",
-                       "detail": "PDF export unavailable or incomplete; DOCX is still usable"})
+        issues.append({"severity": "error", "code": "pdf_not_created",
+                       "detail": "PDF export incomplete. Install LibreOffice or disable PDF export."})
     for pdf in pdfs:
         kind = "CV" if pdf.stem == cv.stem else "Anschreiben" if pdf.stem == letter.stem else "Unbekannt"
         if kind == "Unbekannt":

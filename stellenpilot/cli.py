@@ -212,7 +212,13 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_doctor(settings)
     if a.cmd == "run":
         from .pipeline import run
-        res = run(settings, tailor=not a.no_tailor)
+        from .progress import Busy
+        from .search_lock import BUSY_EXIT
+        try:
+            res = run(settings, tailor=not a.no_tailor)
+        except Busy as exc:
+            print(str(exc), file=sys.stderr)
+            return BUSY_EXIT
         print(f"{res['new']} new jobs, {res['shortlisted']} shortlisted, {res['docs']} files made, "
               f"{len(res['gmail'])} Gmail updates")
         for p in res["problems"]:

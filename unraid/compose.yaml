@@ -1,7 +1,7 @@
 # Unraid Compose Manager stack. The app is NOT directly published to the host.
 # Copy .env.example to .env and configure it before starting.
 x-stellenpilot: &stellenpilot
-  image: ghcr.io/rowe90/stellenpilot:latest
+  image: ${STELLENPILOT_IMAGE:-ghcr.io/rowe90/stellenpilot:1.0.0-rw.1}
   build:
     context: ..
     dockerfile: Dockerfile

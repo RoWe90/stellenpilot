@@ -7,8 +7,8 @@ from unittest import mock
 
 from stellenpilot import update
 
-PAGE = "https://github.com/srvskr1/stellenpilot/releases/tag/v0.12.0"
-DL = "https://github.com/srvskr1/stellenpilot/releases/download/v0.12.0/"
+PAGE = "https://github.com/RoWe90/stellenpilot/releases/tag/v0.12.0"
+DL = "https://github.com/RoWe90/stellenpilot/releases/download/v0.12.0/"
 
 
 def release(tag="v0.12.0", page=PAGE, base=DL, version="0.12.0"):
@@ -74,20 +74,20 @@ class StatusTests(unittest.TestCase):
         with mock.patch("stellenpilot.launch.frozen", return_value=False), \
              mock.patch("stellenpilot.schedule.in_docker", return_value=False):
             s = self.status(fetch=release())
-        self.assertIn("pip install -U stellenpilot", s["command"])
+        self.assertIn("git+https://github.com/RoWe90/stellenpilot.git@v0.12.0", s["command"])
 
     def test_docker_install_offers_compose_update_instead_of_pip(self):
         # Docker is a different installation environment, not a regression.
         with mock.patch("stellenpilot.launch.frozen", return_value=False), \
              mock.patch("stellenpilot.schedule.in_docker", return_value=True):
             s = self.status(fetch=release())
-        self.assertEqual(s["command"], "docker compose pull && docker compose up -d")
+        self.assertEqual(s["command"], "docker pull ghcr.io/rowe90/stellenpilot:0.12.0")
 
-    def test_homebrew_install_gets_brew_upgrade(self):
+    def test_homebrew_install_does_not_offer_upstream_upgrade(self):
         with mock.patch("stellenpilot.launch.frozen", return_value=False), \
              mock.patch.object(update, "homebrew", return_value=True):
             s = self.status(plat="mac", fetch=release())
-        self.assertEqual(s["command"], "brew upgrade stellenpilot")
+        self.assertNotIn("command", s)
 
     def test_homebrew_is_told_apart_by_its_cellar_path(self):
         self.assertTrue(update.homebrew("/opt/homebrew/Cellar/stellenpilot/0.12.0/libexec"))

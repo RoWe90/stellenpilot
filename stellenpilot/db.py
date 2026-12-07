@@ -113,7 +113,12 @@ class DB:
         self.conn = sqlite3.connect(str(path), check_same_thread=False, timeout=30)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
-        self._migrate()
+        try:
+            self.conn.execute("BEGIN IMMEDIATE")
+            self._migrate()
+        except Exception:
+            self.conn.close()  # roll back schema changes and backfill together
+            raise
 
     def _migrate(self) -> None:
         """Add columns introduced after a user's database was created."""
@@ -128,7 +133,7 @@ class DB:
                               "ELSE '' END")
         if "applied_at" not in have:
             # Best guess for old rows: the last status change. Only exact for applications not moved on since.
-            self.conn.execute("UPDATE jobs SET applied_at = COALESCE(status_updated_at, found_at) WHERE reached != ''")
+            self.conn.execute("UPDATE jobs SET applied_at = COALESCE(NULLIF(status_updated_at, ''), found_at) WHERE reached != ''")
         # Before run_log existed, each day kept one row in runs and a second search the same day
         # overwrote it. Carry those day rows over once so the history starts complete.
         if not self.conn.execute("SELECT 1 FROM run_log LIMIT 1").fetchone():

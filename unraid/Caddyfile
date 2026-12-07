@@ -13,9 +13,17 @@
     stellenpilot {$CADDY_PASSWORD_HASH}
   }
 
+  # Check the browser origin before normalizing the internal proxy headers.
+  @foreign {
+    header Origin *
+    not header Origin https://{http.request.hostport}
+  }
+  respond @foreign 403
+
   # The upstream intentionally accepts localhost only. It is reachable
   # exclusively on the Compose network; Caddy handles HTTPS and authentication.
   reverse_proxy stellenpilot:8765 {
+    header_up -Authorization
     header_up Host localhost:8765
     header_up Origin http://localhost:8765
   }

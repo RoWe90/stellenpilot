@@ -17,7 +17,8 @@ from importlib import resources
 from pathlib import Path
 from urllib.parse import quote, unquote
 
-from . import schedule
+from . import __version__, schedule, search_lock, unraid_scheduler
+from .progress import Busy
 from .http import friendly_error
 from .db import DB, STATUSES, local_day
 from .pay import blue_card_info, fill_pay
@@ -29,7 +30,6 @@ CAMEL = {"id": "_id", "status_source": "statusSource", "status_updated_at": "sta
          "german_level": "germanLevel", "summary_en": "summaryEn", "docs_made": "docsMade", "gmail_updates": "gmailUpdates", "stage_at": "stageAt", "stage_note": "stageNote",
          "finished_at": "finishedAt", "rating_reason": "ratingReason", "applied_at": "appliedAt"}
 SENT = {"applied", "interview", "offer", "rejected"}
-LOCAL_NAMES = {"127.0.0.1", "localhost", "[::1]"}
 SLOW_POSTS = {"/api/add", "/api/gmail", "/api/gmail/imap", "/api/cv/import", "/api/cv/reread", "/api/gmail/connect", "/api/builtin/test"}
 # What the Settings page may change. Types come from config.DEFAULTS.
 EDITABLE = {"search": ("keywords", "city", "radius_km", "country", "include_remote", "max_age_days", "exclude_title_words"),
@@ -306,10 +306,12 @@ def downloadable_files(folder: Path) -> list[Path]:
 def find_doc(job, kind: str, out_root: Path) -> Path | None:
     """The CV or cover letter in a job's folder, PDF first. Only inside the output folder."""
     folder = job_document_folder(job, out_root)
-    if not folder or kind not in ("cv", "letter"):
+    if not folder or kind not in ("cv", "letter", "cv-docx", "letter-docx"):
         return None
+    kind, _, extension = kind.partition("-")
     marks = ("_CV_",) if kind == "cv" else ("_Cover_Letter_", "_Anschreiben_")
-    found = [p for p in downloadable_files(folder) if any(m in p.stem + "_" for m in marks)]
+    found = [p for p in downloadable_files(folder)
+             if (not extension or p.suffix.lower() == ".docx") and any(m in p.stem + "_" for m in marks)]
     return min(found, key=lambda p: p.suffix.lower() != ".pdf", default=None)
 
 
@@ -358,14 +360,28 @@ def make_handler(settings, port: int = 8765):
         s = settings["search"]
         return f"{', '.join(s['keywords'][:2])} near {s['city']}" + (" and remote" if s.get("include_remote") else "")
 
-    def background_run():
-        from .pipeline import run
+    def start_run():
+        # Reserve synchronously so a racing CLI cannot turn a successful POST into a lost search.
+        if run_state["running"]:
+            raise Busy("A search is already running.")
+        lease = search_lock.acquire(settings.home)
+        run_state.update(running=True, result=None, error="")
         try:
-            res = run(settings)
+            threading.Thread(target=background_run, args=(lease,), daemon=True).start()
+        except Exception:
+            lease.close()
+            run_state["running"] = False
+            raise
+
+    def background_run(lease):
+        try:
+            from .pipeline import run_reserved
+            res = run_reserved(settings)
             run_state.update(result={k: res[k] for k in ("new", "shortlisted", "docs", "problems")}, error="")
         except Exception as e:  # shown on the dashboard instead of a traceback
             run_state.update(result=None, error=friendly_error(e))
         finally:
+            lease.close()
             run_state["running"] = False
 
     class Handler(BaseHTTPRequestHandler):
@@ -397,8 +413,7 @@ def make_handler(settings, port: int = 8765):
         @staticmethod
         def _local(hostport: str | None) -> bool:
             # Port is ignored on purpose, so Docker port mappings work.
-            host = (hostport or "").rsplit(":", 1)[0] if not (hostport or "").startswith("[") else (hostport or "").split("]")[0] + "]"
-            return host in LOCAL_NAMES
+            return bool(re.fullmatch(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?", hostport or ""))
 
         def _host_ok(self) -> bool:
             # Blocks DNS rebinding: a page on another domain that resolves to 127.0.0.1
@@ -414,7 +429,8 @@ def make_handler(settings, port: int = 8765):
             if not self._host_ok():
                 return False
             origin = self.headers.get("Origin")
-            if self.headers.get("X-Jobhunt") != "1" or (origin and not self._local(origin.split("//")[-1])):
+            if self.headers.get("X-Jobhunt") != "1" or (origin and origin not in {
+                    f"http://{self.headers['Host']}", f"https://{self.headers['Host']}"}):
                 self._send(403, {"error": "request refused"})
                 return False
             return True
@@ -533,14 +549,18 @@ def make_handler(settings, port: int = 8765):
                     "aiEnabled": settings["llm"].get("provider", "none") != "none",
                     "subtitle": subtitle(),
                     "firstName": (str(settings.profile.get("person", {}).get("name") or "").split() or [""])[0],
-                    "run": run_state,
-                    "schedule": settings["schedule"],
+                    "run": ({"running": True, "result": None, "error": ""}
+                            if search_lock.running(settings.home) else run_state.copy()),
+                    "schedule": (unraid_scheduler.status(settings.home) if schedule.in_docker()
+                                 else settings["schedule"]),
                     "search": settings["search"],
                     "profileReady": bool(settings.profile) and settings.profile.get("person", {}).get("name") != "Alex Example",
                 })
             if self.path == "/api/settings":
                 return self._send(200, {**{sec: {k: settings[sec][k] for k in keys} for sec, keys in EDITABLE.items()},
                                         "keys": {k: bool(settings.secret(k)) for k in SECRETS},
+                                        "version": __version__,
+                                        "scheduler": unraid_scheduler.status(settings.home) if schedule.in_docker() else None,
                                         "scheduleActive": schedule.is_enabled(settings.home),
                                         "inDocker": schedule.in_docker(),
                                         "gmail": gmail_status(settings),
@@ -703,16 +723,18 @@ def make_handler(settings, port: int = 8765):
                     return self._send(500, {"error": f"Could not add the job: {friendly_error(e)}"})
                 return self._send(200, {"status": res["status"], "job": camel(res["job"])})
             if self.path == "/api/run":
-                if run_state["running"]:
-                    return self._send(409, {"error": "A search is already running."})
-                run_state.update(running=True, result=None, error="")
-                threading.Thread(target=background_run, daemon=True).start()
+                try:
+                    start_run()
+                except Busy as exc:
+                    return self._send(409, {"error": str(exc)})
                 return self._send(200, {"ok": True})
             if self.path == "/api/settings":
                 from .config import save_secrets, save_user_config
                 try:
                     body = self._body()
                     updates = clean_settings(body)
+                    if schedule.in_docker():
+                        updates.pop("schedule", None)  # the sidecar alone owns the container schedule
                     keys = body.get("keys") if isinstance(body.get("keys"), dict) else {}
                     clear = body.get("clear_keys") if isinstance(body.get("clear_keys"), list) else []
                     save_secrets(settings.home, {k: str(keys.get(k) or "") for k in SECRETS},
@@ -932,13 +954,15 @@ def make_handler(settings, port: int = 8765):
         # A laptop asleep at the scheduled time misses the run; do it once the dashboard is open.
         # Check and claim under the same lock as Search now, so the two can never start two runs at once.
         with lock:
-            if run_state["running"]:
+            if schedule.in_docker() or run_state["running"]:
                 return
             last = max((r["date"] for r in db.runs()), default=None)
             if not schedule.missed_today(settings, last):
                 return
-            run_state.update(running=True, result=None, error="")
-        threading.Thread(target=background_run, daemon=True).start()
+            try:
+                start_run()
+            except Busy:
+                return
 
     Handler.catch_up = staticmethod(catch_up)
     Handler.close = staticmethod(db.conn.close)  # releases the dashboard's database connection
@@ -979,7 +1003,7 @@ def serve(settings, port: int = 8765, host: str = "127.0.0.1", open_browser: boo
                 pass
             threading.Event().wait(600)
     threading.Thread(target=watch, daemon=True).start()
-    if settings["schedule"].get("enabled"):
+    if not schedule.in_docker() and settings["schedule"].get("enabled"):
         try:  # keeps the daily task pointing at this install, e.g. after an update or a rename
             schedule.enable(settings.home, settings["schedule"]["time"])
         except Exception as e:

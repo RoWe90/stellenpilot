@@ -63,7 +63,7 @@ class FriendlyErrorTests(unittest.TestCase):
     def test_bugs_ask_for_a_report(self):
         msg = friendly_error(KeyError("title"))
         self.assertIn("unexpected error (KeyError", msg)
-        self.assertIn("github.com/srvskr1/stellenpilot/issues", msg)
+        self.assertIn("github.com/RoWe90/stellenpilot/issues", msg)
 
     def test_real_locked_database(self):
         import tempfile

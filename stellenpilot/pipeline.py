@@ -207,6 +207,14 @@ def stronger_answer(job: dict, profile: dict, question: str, answer: str, llm) -
 
 
 def run(settings, *, tailor: bool = True) -> dict:
+    from contextlib import closing
+    from .search_lock import acquire
+    with closing(acquire(settings.home)):
+        return run_reserved(settings, tailor=tailor)
+
+
+def run_reserved(settings, *, tailor: bool = True) -> dict:
+    """Only called after acquiring the shared search lock, including before thread startup."""
     db = DB(settings.db_path)
     try:
         db.clear_events()

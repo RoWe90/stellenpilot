@@ -9,7 +9,7 @@ import urllib.request
 
 from . import __version__
 
-USER_AGENT = f"stellenpilot/{__version__} (+https://github.com/srvskr1/stellenpilot)"
+USER_AGENT = f"stellenpilot/{__version__} (+https://github.com/RoWe90/stellenpilot)"
 
 
 class HttpError(RuntimeError):
@@ -145,4 +145,4 @@ def friendly_error(e: BaseException | None) -> str:
         return f"system error: {e.strerror or text or e.__class__.__name__}"
     # A bug: say so plainly and ask for a report instead of showing a traceback.
     return (f"unexpected error ({e.__class__.__name__}{': ' + text[:120] if text else ''}). "
-            "Please report it at github.com/srvskr1/stellenpilot/issues")
+            "Please report it at github.com/RoWe90/stellenpilot/issues")

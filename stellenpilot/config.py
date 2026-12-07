@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from copy import deepcopy
 import re
 import tomllib
 from pathlib import Path
@@ -45,7 +46,7 @@ DEFAULTS = {
 
 
 def _merge(base: dict, over: dict) -> dict:
-    out = dict(base)
+    out = deepcopy(base)
     for k, v in over.items():
         out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
     return out

@@ -628,8 +628,8 @@ def find_soffice() -> str | None:
 
 
 def to_pdf(paths: list[Path]) -> list[Path]:
-    """PDF copies next to the .docx files. Never fails the tailoring: no LibreOffice, a crash or a
-    timeout just means no PDF. Each call uses its own LibreOffice profile, because a LibreOffice
+    """PDF copies next to the .docx files. The quality gate checks for missing exports.
+    Each call uses its own LibreOffice profile, because a LibreOffice
     window that is already open otherwise swallows the request and no PDF appears."""
     import tempfile
     exe = find_soffice()
@@ -668,8 +668,18 @@ def tailor_job(job: dict, profile: dict, out_root: Path, llm=None, make_pdf: boo
     person = profile.get("person") or {}
     # Company plus title, so two roles at one company never overwrite each other.
     folder = out_root / date.today().isoformat() / f"{short(job['company'], 3)}__{short(job['title'], 5)}"
-    edit = folder / "edit"  # Word files and notes; the PDFs to send sit on top
-    edit.mkdir(parents=True, exist_ok=True)
+    # Keep previous applications intact even when a re-render fails or two jobs share a title.
+    base = folder
+    suffix = 1
+    while True:
+        try:
+            folder.mkdir(parents=True, exist_ok=False)
+            break
+        except FileExistsError:
+            suffix += 1
+            folder = base.with_name(f"{base.name}__{suffix}")
+    edit = folder / "edit"
+    edit.mkdir()
     from . import progress
     steps = 5 if make_pdf else 4
     progress.stage("Choosing the experience, projects and skills that fit this job", expect=700, step=1, steps=steps)
