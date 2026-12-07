@@ -9,6 +9,7 @@ documents go under /data/quality-smoke-tests, not the live output folder.
 from __future__ import annotations
 
 import argparse
+import re
 import sqlite3
 import sys
 from datetime import datetime
@@ -22,6 +23,18 @@ from stellenpilot.llm import LLM
 from stellenpilot.tailor import profile_quality_issues, tailor_job
 
 
+def report_path(result: dict) -> Path:
+    folder = Path(result["folder"])
+    for path in [*(Path(f) for f in result["files"]), folder / "edit/report.md", folder / "report.md"]:
+        if path.name == "report.md" and path.is_file():
+            return path
+    raise FileNotFoundError("Document generation returned no report.md")
+
+
+def is_cv(path: Path) -> bool:
+    return bool(re.search(r"_CV(?:_|$)", path.stem, re.I))
+
+
 def run(home: Path, job_id: str, no_llm: bool = False, *,
         cv_style: str | None = None, cv_focus: str | None = None,
         cv_education: str | None = None) -> int:
@@ -33,7 +46,7 @@ def run(home: Path, job_id: str, no_llm: bool = False, *,
             print(" -", problem, file=sys.stderr)
         return 2
 
-    with sqlite3.connect(f"file:{settings.db_path}?mode=ro", uri=True) as conn:
+    with sqlite3.connect(settings.db_path.resolve().as_uri() + "?mode=ro", uri=True) as conn:
         conn.row_factory = sqlite3.Row
         row = conn.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
         if row is None:
@@ -60,17 +73,19 @@ def run(home: Path, job_id: str, no_llm: bool = False, *,
         make_pdf=True,
         letter_setting=tailor.get("letter_language", "auto"),
         my_german=my_german_level(settings),
-        cv_style=cv_style or tailor.get("cv_style", "classic"),
+        cv_style=cv_style or tailor.get("cv_style", "modern"),
         cv_focus=cv_focus or tailor.get("cv_focus", "balanced"),
         cv_education=cv_education or tailor.get("cv_education", "compact"),
     )
     folder = Path(result["folder"])
-    report = (folder / "report.md").read_text(encoding="utf-8")
-    errors = ("LLM plan failed", "LLM letter failed", "LLM drafts mentioned",
+    report_file = report_path(result)
+    report = report_file.read_text(encoding="utf-8")
+    errors = ("The AI plan failed", "The AI letter failed", "The AI revision failed",
+              "* Status: FEHLER", "LLM plan failed", "LLM letter failed", "LLM drafts mentioned",
               "Generated summary mentioned")
     for flag in errors:
         if flag in report:
-            print("FAIL:", flag, "reported in", folder / "report.md", file=sys.stderr)
+            print("FAIL:", flag, "reported in", report_file, file=sys.stderr)
             print(report[report.find(flag):report.find(flag) + 350], file=sys.stderr)
             return 1
 
@@ -99,7 +114,7 @@ def run(home: Path, job_id: str, no_llm: bool = False, *,
                 print("FAIL: PDF not A4:", pdf_path.name, width, height, file=sys.stderr)
                 return 1
         print("PDF DIN A4:", pdf_path.name, "| pages:", len(pdf.pages))
-        if "_CV_" in pdf_path.name and len(pdf.pages) > 2:
+        if is_cv(pdf_path) and len(pdf.pages) > 2:
             print("WARN: CV exceeds two pages; review content and pagination")
 
     # Generator also writes detailed selection and QA findings into report.md.
@@ -118,7 +133,7 @@ if __name__ == "__main__":
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--no-llm", action="store_true",
                         help="Only test document layout, not the AI")
-    parser.add_argument("--cv-style", choices=["classic", "compact", "lebenslauf"],
+    parser.add_argument("--cv-style", choices=["modern", "classic", "compact", "lebenslauf"],
                         help="Test this style without changing live settings")
     parser.add_argument("--cv-focus", choices=["full", "balanced", "concise"])
     parser.add_argument("--cv-education", choices=["full", "compact", "essential"])

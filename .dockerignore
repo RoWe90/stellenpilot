@@ -12,3 +12,9 @@ __pycache__
 *.egg-info
 docs
 tests
+**/.env
+**/.env.staging
+**/credentials.json
+**/token.json
+*.tar.gz
+*.tar.zst

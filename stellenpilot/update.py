@@ -15,18 +15,28 @@ from pathlib import Path
 
 from . import __version__
 
-REPO = "srvskr1/stellenpilot"
+REPO = "RoWe90/stellenpilot"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 PAGE_PREFIX = f"https://github.com/{REPO}/releases/"
 DOWNLOAD_PREFIX = f"https://github.com/{REPO}/releases/download/"
 ASSETS = {"windows": r"Stellenpilot-Setup-{v}\.exe", "mac": r"Stellenpilot-{v}-mac\.dmg"}
 CHECK_EVERY = 24 * 3600
-CACHE = ".update.json"
+CACHE = ".update-rowe90.json"
 
 
-def parse(v: str | None) -> tuple[int, int, int] | None:
-    m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", (v or "").strip())
-    return tuple(int(x) for x in m.groups()) if m else None
+def parse(v: str | None) -> tuple[int, ...] | None:
+    """PEP 440 local version or equivalent Git tag. An RC sorts before its stable build."""
+    if not isinstance(v, str):
+        return None
+    m = re.fullmatch(r"v?(\d{1,8})\.(\d{1,8})\.(\d{1,8})(?:[+-]rw\.(\d{1,8})(?:-rc\.(\d{1,8}))?)?", v.strip())
+    if not m:
+        return None
+    major, minor, patch, revision, rc = m.groups()
+    return int(major), int(minor), int(patch), int(revision or 0), int(rc is None), int(rc or 0)
+
+
+def stable(v: str) -> bool:
+    return bool(parse(v) and "-rc." not in v and "+" not in v and not v.startswith("v"))
 
 
 def platform() -> str:
@@ -67,7 +77,9 @@ def latest(home: Path, now: float | None = None, fetch=None) -> dict:
         old = {}
     if not isinstance(old, dict):
         old = {}
-    if "checked" in old and 0 <= now - float(old["checked"] or 0) < CHECK_EVERY:
+    if not isinstance(old.get("checked"), (int, float)):
+        old = {}
+    if "checked" in old and 0 <= now - old["checked"] < CHECK_EVERY:
         return old
     try:
         rel = (fetch or _fetch)()
@@ -76,9 +88,9 @@ def latest(home: Path, now: float | None = None, fetch=None) -> dict:
     if rel is None:
         info = {**old, "checked": now}
     else:
-        version = str(rel.get("tag_name") or "").lstrip("v")
-        ok = bool(parse(version))
-        page = str(rel.get("html_url") or "")
+        version = str(rel.get("tag_name") or "").removeprefix("v")
+        ok = stable(version) and not rel.get("draft") and not rel.get("prerelease")
+        page = PAGE_PREFIX + "tag/v" + version if ok else PAGE_PREFIX + "latest"
         info = {"checked": now, "version": version if ok else "",
                 "page": page if page.startswith(PAGE_PREFIX) else PAGE_PREFIX + "latest",
                 "downloads": _downloads(rel, version) if ok else {}}
@@ -96,15 +108,23 @@ def status(home: Path, enabled: bool = True, current: str = __version__, fetch=N
     if not enabled or not parse(current):  # off in Settings, or a development checkout
         return out
     info = latest(home, now, fetch)
-    if not (parse(info.get("version")) and parse(info.get("version")) > parse(current)):
+    version = info.get("version", "")
+    if not stable(version) or parse(version) <= parse(current):
         return out
-    page = info.get("page") or PAGE_PREFIX + "latest"
-    out.update(available=True, latest=info["version"], page=page,
-               download=(info.get("downloads") or {}).get(platform()) or page)
-    if not frozen():  # a pip, Homebrew or Docker install updates with a command, the app download is the alternative
+    if "rw." in current and "-rw." not in version:
+        return out
+    # Rebuild URLs even on a cache hit. A previous installation may have cached upstream links.
+    page = PAGE_PREFIX + "tag/v" + version
+    system = platform()
+    links = info.get("downloads")
+    url = links.get(system, "") if isinstance(links, dict) else ""
+    allowed = _downloads({"assets": [{"name": str(url).split("/")[-1], "browser_download_url": url}]}, version)
+    out.update(available=True, latest=version, page=page, download=allowed.get(system, page))
+    if not frozen():
         from .schedule import in_docker
-        exe = sys.executable
-        out["command"] = ("docker compose pull && docker compose up -d" if in_docker()
-                          else "brew upgrade stellenpilot" if homebrew()
-                          else f'"{exe}" -m pip install -U stellenpilot' if " " in exe else f"{exe} -m pip install -U stellenpilot")
+        if in_docker():
+            # Pull only. Applying a new image requires the staging and backup steps.
+            out["command"] = f"docker pull ghcr.io/rowe90/stellenpilot:{version}"
+        elif not homebrew():
+            out["command"] = f'"{sys.executable}" -m pip install --upgrade "git+https://github.com/{REPO}.git@v{version}"'
     return out

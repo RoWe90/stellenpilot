@@ -17,7 +17,9 @@ from importlib import resources
 from pathlib import Path
 from urllib.parse import quote, unquote
 
-from . import schedule
+from . import __version__, schedule, search_lock, unraid_scheduler
+from .progress import Busy
+from .http import friendly_error
 from .db import DB, STATUSES, local_day
 from .pay import blue_card_info, fill_pay
 from .score import lifts, unlocks
@@ -26,9 +28,8 @@ CAMEL = {"id": "_id", "status_source": "statusSource", "status_updated_at": "sta
          "status_note": "statusNote", "gap_tags": "gapTags", "cv_style": "cvStyle", "interview_at": "interviewAt", "prep_done": "prepDone",
          "found_at": "foundAt", "posted_at": "postedAt", "job_type": "jobType", "closed_at": "closedAt",
          "german_level": "germanLevel", "summary_en": "summaryEn", "docs_made": "docsMade", "gmail_updates": "gmailUpdates", "stage_at": "stageAt", "stage_note": "stageNote",
-         "finished_at": "finishedAt"}
+         "finished_at": "finishedAt", "rating_reason": "ratingReason", "applied_at": "appliedAt"}
 SENT = {"applied", "interview", "offer", "rejected"}
-LOCAL_NAMES = {"127.0.0.1", "localhost", "[::1]"}
 SLOW_POSTS = {"/api/add", "/api/gmail", "/api/gmail/imap", "/api/cv/import", "/api/cv/reread", "/api/gmail/connect", "/api/builtin/test"}
 # What the Settings page may change. Types come from config.DEFAULTS.
 EDITABLE = {"search": ("keywords", "city", "radius_km", "country", "include_remote", "max_age_days", "exclude_title_words"),
@@ -305,10 +306,12 @@ def downloadable_files(folder: Path) -> list[Path]:
 def find_doc(job, kind: str, out_root: Path) -> Path | None:
     """The CV or cover letter in a job's folder, PDF first. Only inside the output folder."""
     folder = job_document_folder(job, out_root)
-    if not folder or kind not in ("cv", "letter"):
+    if not folder or kind not in ("cv", "letter", "cv-docx", "letter-docx"):
         return None
+    kind, _, extension = kind.partition("-")
     marks = ("_CV_",) if kind == "cv" else ("_Cover_Letter_", "_Anschreiben_")
-    found = [p for p in downloadable_files(folder) if any(m in p.stem + "_" for m in marks)]
+    found = [p for p in downloadable_files(folder)
+             if (not extension or p.suffix.lower() == ".docx") and any(m in p.stem + "_" for m in marks)]
     return min(found, key=lambda p: p.suffix.lower() != ".pdf", default=None)
 
 
@@ -357,14 +360,28 @@ def make_handler(settings, port: int = 8765):
         s = settings["search"]
         return f"{', '.join(s['keywords'][:2])} near {s['city']}" + (" and remote" if s.get("include_remote") else "")
 
-    def background_run():
-        from .pipeline import run
+    def start_run():
+        # Reserve synchronously so a racing CLI cannot turn a successful POST into a lost search.
+        if run_state["running"]:
+            raise Busy("A search is already running.")
+        lease = search_lock.acquire(settings.home)
+        run_state.update(running=True, result=None, error="")
         try:
-            res = run(settings)
+            threading.Thread(target=background_run, args=(lease,), daemon=True).start()
+        except Exception:
+            lease.close()
+            run_state["running"] = False
+            raise
+
+    def background_run(lease):
+        try:
+            from .pipeline import run_reserved
+            res = run_reserved(settings)
             run_state.update(result={k: res[k] for k in ("new", "shortlisted", "docs", "problems")}, error="")
         except Exception as e:  # shown on the dashboard instead of a traceback
-            run_state.update(result=None, error=str(e) or e.__class__.__name__)
+            run_state.update(result=None, error=friendly_error(e))
         finally:
+            lease.close()
             run_state["running"] = False
 
     class Handler(BaseHTTPRequestHandler):
@@ -396,8 +413,7 @@ def make_handler(settings, port: int = 8765):
         @staticmethod
         def _local(hostport: str | None) -> bool:
             # Port is ignored on purpose, so Docker port mappings work.
-            host = (hostport or "").rsplit(":", 1)[0] if not (hostport or "").startswith("[") else (hostport or "").split("]")[0] + "]"
-            return host in LOCAL_NAMES
+            return bool(re.fullmatch(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?", hostport or ""))
 
         def _host_ok(self) -> bool:
             # Blocks DNS rebinding: a page on another domain that resolves to 127.0.0.1
@@ -413,7 +429,8 @@ def make_handler(settings, port: int = 8765):
             if not self._host_ok():
                 return False
             origin = self.headers.get("Origin")
-            if self.headers.get("X-Jobhunt") != "1" or (origin and not self._local(origin.split("//")[-1])):
+            if self.headers.get("X-Jobhunt") != "1" or (origin and origin not in {
+                    f"http://{self.headers['Host']}", f"https://{self.headers['Host']}"}):
                 self._send(403, {"error": "request refused"})
                 return False
             return True
@@ -438,6 +455,11 @@ def make_handler(settings, port: int = 8765):
                 from . import progress
                 task = (parse_qs(urlsplit(self.path).query).get("task") or [""])[0]
                 return self._send(200, progress.snapshot(task))
+            if self.path.startswith("/api/events"):  # the live view of a running search
+                from urllib.parse import parse_qs, urlsplit
+                after = (parse_qs(urlsplit(self.path).query).get("after") or ["0"])[0]
+                with lock:
+                    return self._send(200, {"events": db.events(int(after) if after.isdigit() else 0)})
             if self.path == "/api/update":  # asks GitHub at most once a day, may wait 10 s, so no lock
                 from . import update
                 return self._send(200, update.status(settings.home, bool(settings["ui"].get("check_updates", True))))
@@ -445,13 +467,23 @@ def make_handler(settings, port: int = 8765):
                 from .cli import setup_checks
                 return self._send(200, {"checks": setup_checks(settings)})
             with lock:
-                self._get()
+                self._safe(self._get)
+
+        def _safe(self, fn):
+            """A crash inside a route answers with plain words instead of a dropped connection."""
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001
+                try:
+                    self._send(500, {"error": friendly_error(e)})
+                except OSError:  # the browser already went away
+                    pass
 
         def do_PATCH(self):
             if not self._guard():
                 return
             with lock:
-                self._patch()
+                self._safe(self._patch)
 
         def do_POST(self):
             if not self._guard():
@@ -459,9 +491,9 @@ def make_handler(settings, port: int = 8765):
             if self.path in SLOW_POSTS or self.path.startswith(("/api/docs/", "/api/prep/", "/api/mock/")):
                 # Adding a job (fetch, AI scoring, maybe tailoring) and Gmail sync can take minutes with a
                 # local model. They use their own database connection so the dashboard stays responsive.
-                return self._post()
+                return self._safe(self._post)
             with lock:
-                self._post()
+                self._safe(self._post)
 
         def _get(self):
             if self.path in ("/", "/index.html"):
@@ -497,6 +529,7 @@ def make_handler(settings, port: int = 8765):
                     return self._send(500, {"error": "Could not prepare the documents ZIP"})
                 return self._send_attachment(content, folder.name + ".zip", "application/zip")
             if self.path == "/api/state":
+                from .pipeline import my_german_level
                 jobs = db.jobs()
                 fill_skills(jobs, settings.profile)
                 fill_lifts(jobs, settings.profile)
@@ -508,20 +541,26 @@ def make_handler(settings, port: int = 8765):
                     "weekly": weekly_summary(jobs),
                     "unlocks": unlocks(jobs, settings.profile, settings["tailor"]["min_match"]),
                     "diagnosis": diagnosis(jobs),
+                    "matchLine": settings["tailor"]["min_match"],
+                    "myGerman": my_german_level(settings),
                     "blueCard": blue_card_info(),
                     "visaHints": bool(settings["ui"].get("visa_hints")),
                     "gmailEnabled": bool(settings["gmail"].get("enabled")),
                     "aiEnabled": settings["llm"].get("provider", "none") != "none",
                     "subtitle": subtitle(),
                     "firstName": (str(settings.profile.get("person", {}).get("name") or "").split() or [""])[0],
-                    "run": run_state,
-                    "schedule": settings["schedule"],
+                    "run": ({"running": True, "result": None, "error": ""}
+                            if search_lock.running(settings.home) else run_state.copy()),
+                    "schedule": (unraid_scheduler.status(settings.home) if schedule.in_docker()
+                                 else settings["schedule"]),
                     "search": settings["search"],
                     "profileReady": bool(settings.profile) and settings.profile.get("person", {}).get("name") != "Alex Example",
                 })
             if self.path == "/api/settings":
                 return self._send(200, {**{sec: {k: settings[sec][k] for k in keys} for sec, keys in EDITABLE.items()},
                                         "keys": {k: bool(settings.secret(k)) for k in SECRETS},
+                                        "version": __version__,
+                                        "scheduler": unraid_scheduler.status(settings.home) if schedule.in_docker() else None,
                                         "scheduleActive": schedule.is_enabled(settings.home),
                                         "inDocker": schedule.in_docker(),
                                         "gmail": gmail_status(settings),
@@ -556,6 +595,12 @@ def make_handler(settings, port: int = 8765):
                         fields["rating"] = 1 if r > 0 else -1
                     else:
                         raise ValueError("rating must be 1, -1 or null")
+                    fields["rating_reason"] = ""  # a reason belongs to one rating
+                if "ratingReason" in body:  # why a job is not for the user, from the review cards
+                    from .score import PASS_REASONS
+                    if body["ratingReason"] not in PASS_REASONS:
+                        raise ValueError("unknown ratingReason")
+                    fields["rating_reason"] = body["ratingReason"]
                 if "notes" in body:
                     fields["notes"] = str(body["notes"])[:5000]
                 if "prepDone" in body:  # ticked steps of the interview checklist, like "0,2"
@@ -573,7 +618,7 @@ def make_handler(settings, port: int = 8765):
                 if fields:
                     db.update_job(job_id, fields, by_user=True)
             except (ValueError, TypeError, OverflowError) as e:
-                return self._send(400, {"error": str(e)})
+                return self._send(400, {"error": friendly_error(e)})
             self._send(200, {"ok": True})
 
         def _post(self):
@@ -610,9 +655,9 @@ def make_handler(settings, port: int = 8765):
                 except progress.Busy:
                     return self._send(409, {"error": "These documents are already being written."})
                 except AddError as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 except Exception as e:
-                    return self._send(500, {"error": f"Could not make the documents: {e}"})
+                    return self._send(500, {"error": f"Could not make the documents: {friendly_error(e)}"})
                 finally:
                     own.conn.close()
                 return self._send(200, {"ok": True})
@@ -631,7 +676,7 @@ def make_handler(settings, port: int = 8765):
                 except progress.Busy:
                     return self._send(409, {"error": "The prep is already being written."})
                 except Exception as e:
-                    return self._send(500, {"error": f"Could not write the prep: {e}"})
+                    return self._send(500, {"error": f"Could not write the prep: {friendly_error(e)}"})
                 finally:
                     own.conn.close()
                 return self._send(200, {"ok": True})
@@ -658,7 +703,7 @@ def make_handler(settings, port: int = 8765):
                 except progress.Busy:
                     return self._send(409, {"error": "Still reading your last answer."})
                 except Exception as e:
-                    return self._send(500, {"error": f"Could not read your answer: {e}"})
+                    return self._send(500, {"error": f"Could not read your answer: {friendly_error(e)}"})
                 finally:
                     own.conn.close()
                 return self._send(200, out)
@@ -673,21 +718,23 @@ def make_handler(settings, port: int = 8765):
                     finally:
                         own.conn.close()
                 except (AddError, ValueError) as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 except Exception as e:
-                    return self._send(500, {"error": f"Could not add the job: {e}"})
+                    return self._send(500, {"error": f"Could not add the job: {friendly_error(e)}"})
                 return self._send(200, {"status": res["status"], "job": camel(res["job"])})
             if self.path == "/api/run":
-                if run_state["running"]:
-                    return self._send(409, {"error": "A search is already running."})
-                run_state.update(running=True, result=None, error="")
-                threading.Thread(target=background_run, daemon=True).start()
+                try:
+                    start_run()
+                except Busy as exc:
+                    return self._send(409, {"error": str(exc)})
                 return self._send(200, {"ok": True})
             if self.path == "/api/settings":
                 from .config import save_secrets, save_user_config
                 try:
                     body = self._body()
                     updates = clean_settings(body)
+                    if schedule.in_docker():
+                        updates.pop("schedule", None)  # the sidecar alone owns the container schedule
                     keys = body.get("keys") if isinstance(body.get("keys"), dict) else {}
                     clear = body.get("clear_keys") if isinstance(body.get("clear_keys"), list) else []
                     save_secrets(settings.home, {k: str(keys.get(k) or "") for k in SECRETS},
@@ -701,7 +748,7 @@ def make_handler(settings, port: int = 8765):
                             schedule.disable(settings.home)
                     settings.cfg = save_user_config(settings.home, updates)
                 except (ValueError, schedule.ScheduleError) as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 return self._send(200, {"ok": True, "scheduleNote": note, "rereadOffer": reread_offer(settings)})
             if self.path == "/api/cv/import":
                 return self._cv_import()
@@ -714,7 +761,7 @@ def make_handler(settings, port: int = 8765):
                 try:
                     key = str(self._body().get("model") or "standard")
                 except (ValueError, TypeError) as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 if key not in builtin.MODELS:
                     return self._send(400, {"error": "unknown model"})
                 action = self.path[len("/api/builtin/"):]
@@ -725,14 +772,14 @@ def make_handler(settings, port: int = 8765):
                     try:
                         return self._send(200, {"speed": builtin.speed_test(key)})
                     except Exception as e:
-                        return self._send(400, {"error": str(e)})
+                        return self._send(400, {"error": friendly_error(e)})
                 if action == "remove":
                     if run_state["running"]:
                         return self._send(409, {"error": "Wait until the search is finished."})
                     try:
                         builtin.remove()
                     except RuntimeError as e:
-                        return self._send(409, {"error": str(e)})
+                        return self._send(409, {"error": friendly_error(e)})
                     return self._send(200, builtin.status(key))
                 return self._send(404, {"error": "not found"})
             if self.path == "/api/shortcut":
@@ -740,13 +787,13 @@ def make_handler(settings, port: int = 8765):
                 try:
                     where = shortcut.create(settings.home)
                 except Exception as e:
-                    return self._send(400, {"error": f"Could not create the icon: {e}"})
+                    return self._send(400, {"error": f"Could not create the icon: {friendly_error(e)}"})
                 return self._send(200, {"path": str(where), "shortcut": shortcut_status()})
             if self.path == "/api/gmail/credentials":
                 try:
                     text = check_credentials(str(self._body().get("text") or ""))
                 except ValueError as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 from .config import write_private
                 write_private(settings.home / "credentials.json", text)
                 (settings.home / "token.json").unlink(missing_ok=True)  # a new client needs a new consent
@@ -758,7 +805,7 @@ def make_handler(settings, port: int = 8765):
                 try:
                     _service(settings.home)  # opens Google's consent page in the browser on this computer
                 except Exception as e:
-                    return self._send(400, {"error": f"Could not connect Gmail: {e}"})
+                    return self._send(400, {"error": f"Could not connect Gmail: {friendly_error(e)}"})
                 settings.cfg = save_user_config(settings.home, {"gmail": {"enabled": True, "method": "oauth"}})
                 return self._send(200, {"gmail": gmail_status(settings)})
             if self.path == "/api/gmail/imap":
@@ -780,9 +827,9 @@ def make_handler(settings, port: int = 8765):
                     host = mail_imap.host_for(address, given)
                     mail_imap.check(host, address, password)
                 except mail_imap.MailError as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 except ValueError as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 save_secrets(settings.home, {mail_imap.SECRET: "".join(password.split())})
                 settings.cfg = save_user_config(settings.home, {"gmail": {"enabled": True, "method": "imap",
                                                                           "address": address, "imap_host": given}})
@@ -801,7 +848,7 @@ def make_handler(settings, port: int = 8765):
                     from .gmail_sync import sync
                     return self._send(200, {"changes": _sync_closing(sync, settings)})
                 except Exception as e:
-                    return self._send(500, {"error": str(e)})
+                    return self._send(500, {"error": friendly_error(e)})
             self._send(404, {"error": "not found"})
 
         def _cv_import(self):
@@ -817,7 +864,7 @@ def make_handler(settings, port: int = 8765):
                 if not data:
                     raise ValueError("The file is empty.")
             except (ValueError, TypeError) as e:
-                return self._send(400, {"error": str(e)})
+                return self._send(400, {"error": friendly_error(e)})
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / ("cv" + suffix)
                 path.write_bytes(data)
@@ -829,11 +876,11 @@ def make_handler(settings, port: int = 8765):
                 except progress.Busy:
                     return self._send(409, {"error": "Your CV is already being read. Wait until it is finished."})
                 except (RuntimeError, ValueError) as e:
-                    return self._send(400, {"error": str(e)})
+                    return self._send(400, {"error": friendly_error(e)})
                 except OSError as e:
-                    return self._send(502, {"error": f"Could not reach the AI model ({e}). Is it running? Check with: stellenpilot doctor"})
+                    return self._send(502, {"error": f"Could not reach the AI: {friendly_error(e)}. If you use an AI on this computer, check that it is running (stellenpilot doctor)"})
                 except Exception as e:
-                    return self._send(500, {"error": f"Import failed: {e.__class__.__name__}: {e}"})
+                    return self._send(500, {"error": f"Import failed: {friendly_error(e)}"})
             import tomllib
             return self._send(200, {"profile": tomllib.loads(out.read_text(encoding="utf-8")), "notes": notes, "cvText": cv_text})
 
@@ -855,11 +902,11 @@ def make_handler(settings, port: int = 8765):
             except progress.Busy:
                 return self._send(409, {"error": "Your CV is already being read. Wait until it is finished."})
             except RuntimeError as e:
-                return self._send(400, {"error": str(e)})
+                return self._send(400, {"error": friendly_error(e)})
             except OSError as e:
-                return self._send(502, {"error": f"Could not reach the AI model ({e}). Is it running? Check with: stellenpilot doctor"})
+                return self._send(502, {"error": f"Could not reach the AI: {friendly_error(e)}. If you use an AI on this computer, check that it is running (stellenpilot doctor)"})
             except Exception as e:
-                return self._send(500, {"error": f"Reading the CV failed: {e.__class__.__name__}: {e}"})
+                return self._send(500, {"error": f"Reading the CV failed: {friendly_error(e)}"})
             profile = tomllib.loads(out.read_text(encoding="utf-8"))
             if not (profile.get("experience") or profile.get("projects")):
                 return self._send(422, {"error": "The AI could not read your jobs or projects either. Add them under My CV.",
@@ -895,7 +942,7 @@ def make_handler(settings, port: int = 8765):
                 text = to_toml(profile, None)
                 data = tomllib.loads(text)
             except (ValueError, TypeError) as e:
-                return self._send(400, {"error": str(e)})
+                return self._send(400, {"error": friendly_error(e)})
             prof = settings.home / "profile.toml"
             if prof.exists():
                 prof.replace(settings.home / "profile.backup.toml")
@@ -907,13 +954,15 @@ def make_handler(settings, port: int = 8765):
         # A laptop asleep at the scheduled time misses the run; do it once the dashboard is open.
         # Check and claim under the same lock as Search now, so the two can never start two runs at once.
         with lock:
-            if run_state["running"]:
+            if schedule.in_docker() or run_state["running"]:
                 return
             last = max((r["date"] for r in db.runs()), default=None)
             if not schedule.missed_today(settings, last):
                 return
-            run_state.update(running=True, result=None, error="")
-        threading.Thread(target=background_run, daemon=True).start()
+            try:
+                start_run()
+            except Busy:
+                return
 
     Handler.catch_up = staticmethod(catch_up)
     Handler.close = staticmethod(db.conn.close)  # releases the dashboard's database connection
@@ -932,7 +981,7 @@ def _already_running(port: int) -> bool:
 def serve(settings, port: int = 8765, host: str = "127.0.0.1", open_browser: bool = True) -> None:
     # The Host header check below still only accepts 127.0.0.1 and localhost, so even when
     # Docker listens on all interfaces inside the container, only your own browser gets in.
-    import webbrowser
+    from .launch import open_window
     url = f"http://127.0.0.1:{port}"
     open_browser = open_browser and not os.environ.get("STELLENPILOT_NO_BROWSER") and not schedule.in_docker()
     handler = make_handler(settings, port)
@@ -942,7 +991,7 @@ def serve(settings, port: int = 8765, host: str = "127.0.0.1", open_browser: boo
         if _already_running(port):  # double clicked the icon twice: just show the open one
             print(f"Stellenpilot is already running at {url}. Opening it in your browser.", flush=True)
             if open_browser:
-                webbrowser.open(url)
+                open_window(url)
             return
         raise SystemExit(f"Port {port} is used by another program. Start with: stellenpilot serve --port {port + 1}") from None
 
@@ -954,14 +1003,14 @@ def serve(settings, port: int = 8765, host: str = "127.0.0.1", open_browser: boo
                 pass
             threading.Event().wait(600)
     threading.Thread(target=watch, daemon=True).start()
-    if settings["schedule"].get("enabled"):
+    if not schedule.in_docker() and settings["schedule"].get("enabled"):
         try:  # keeps the daily task pointing at this install, e.g. after an update or a rename
             schedule.enable(settings.home, settings["schedule"]["time"])
         except Exception as e:
-            print(f"Note: could not refresh the automatic search ({e}). Open Settings and save to fix it.", flush=True)
+            print(f"Note: could not refresh the automatic search ({friendly_error(e)}). Open Settings and save to fix it.", flush=True)
     print(f"Stellenpilot running at {url}  (close this window or press Ctrl+C to stop)", flush=True)
     if open_browser:
-        threading.Timer(0.8, webbrowser.open, [url]).start()
+        threading.Timer(0.8, open_window, [url]).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

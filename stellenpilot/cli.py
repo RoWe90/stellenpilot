@@ -1,6 +1,8 @@
 """Command line: stellenpilot init | doctor | run | serve | gmail | demo | eval"""
 from __future__ import annotations
 
+from .http import friendly_error
+
 import argparse
 import logging
 import os
@@ -84,7 +86,7 @@ def cmd_doctor(settings: Settings) -> int:
         print(f"source {name:15} {state}")
     ok &= _check_llm(settings)
     from .tailor import find_soffice
-    print(f"pdf export: {'LibreOffice found' if find_soffice() else 'LibreOffice not found, DOCX only'}")
+    print(f"pdf export: {'LibreOffice found' if find_soffice() else 'LibreOffice missing, set tailor.make_pdf=false for DOCX only'}")
     print(f"gmail: {'on' if settings['gmail'].get('enabled') else 'off'}")
     return 0 if ok else 1
 
@@ -102,7 +104,7 @@ def llm_status(settings: Settings) -> tuple[bool, str]:
     try:
         llm = LLM(settings)
     except RuntimeError as e:
-        return False, f"{prov}: {e}"
+        return False, f"{prov}: {friendly_error(e)}"
     if not llm.local:
         return True, (f"{prov} ({llm.model})" if llm.enabled else "none: keyword scoring and template letters")
     try:
@@ -210,7 +212,13 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_doctor(settings)
     if a.cmd == "run":
         from .pipeline import run
-        res = run(settings, tailor=not a.no_tailor)
+        from .progress import Busy
+        from .search_lock import BUSY_EXIT
+        try:
+            res = run(settings, tailor=not a.no_tailor)
+        except Busy as exc:
+            print(str(exc), file=sys.stderr)
+            return BUSY_EXIT
         print(f"{res['new']} new jobs, {res['shortlisted']} shortlisted, {res['docs']} files made, "
               f"{len(res['gmail'])} Gmail updates")
         for p in res["problems"]:
@@ -259,16 +267,16 @@ def main(argv: list[str] | None = None) -> int:
         try:
             out, notes = import_cv(a.cv, settings)
         except FileNotFoundError as e:
-            print(f"Import failed: {e}")
+            print(f"Import failed: {friendly_error(e)}")
             return 1
         except (RuntimeError, ValueError) as e:
-            print(f"Import failed: {e}")
+            print(f"Import failed: {friendly_error(e)}")
             return 1
         except OSError as e:  # network: the AI model server is not running or not reachable
             print(f"Import failed: could not reach the AI model ({e}). Is it running? Check with: stellenpilot doctor")
             return 1
         except Exception as e:  # never show a raw traceback for a bad file or odd model output
-            print(f"Import failed: {e.__class__.__name__}: {e}")
+            print(f"Import failed: {friendly_error(e)}")
             return 1
         print(f"Wrote {out.name}. Review it, then rename it to profile.toml.")
         for n in notes[:12]:
@@ -288,10 +296,10 @@ def main(argv: list[str] | None = None) -> int:
             res = add_job(settings, DB(settings.db_path), tailor=a.tailor, url=a.url, text=text,
                           title=a.title, company=a.company, location=a.location)
         except AddError as e:
-            print(f"Not added: {e}")
+            print(f"Not added: {friendly_error(e)}")
             return 1
         except Exception as e:  # never a raw traceback for an odd page or a model hiccup
-            print(f"Not added: {e.__class__.__name__}: {e}")
+            print(f"Not added: {friendly_error(e)}")
             return 1
         j = res["job"]
         if res["status"] == "exists":
@@ -307,13 +315,13 @@ def main(argv: list[str] | None = None) -> int:
         from .sources.watchlist import fetch_company, parse_careers_url, title_matches, title_rules
         entry = a.url if ":" in a.url and "//" not in a.url else parse_careers_url(a.url)
         if not entry:
-            print("Could not recognize that link. Supported: Greenhouse, Lever, Ashby, Personio, SmartRecruiters.\n"
+            print("Could not recognize that link. Supported: Greenhouse, Lever, Ashby, Personio, SmartRecruiters, Workable.\n"
                   "Tip: open a job on the company's careers page and use the link of its Apply page.")
             return 1
         try:
             jobs = fetch_company(entry, settings["search"]["country"])
         except Exception as e:
-            print(f"{entry}: could not read the feed ({e})")
+            print(f"{entry}: could not read the feed ({friendly_error(e)})")
             return 1
         rules = title_rules(settings)
         hits = [j for j in jobs if title_matches(j["title"], rules)]
@@ -348,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
                               include_rejected=a.include_rejected, limit=a.limit, k=a.k,
                               out_dir=default_out_dir(home), progress=progress)
         except (ValueError, RuntimeError, OSError) as e:
-            print(f"Eval failed: {e}")
+            print(f"Eval failed: {friendly_error(e)}")
             return 1
         print(format_report(report))
         return 0

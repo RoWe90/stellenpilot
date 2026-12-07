@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from docx import Document
+from docx.document import Document as WordDocument
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
@@ -64,7 +65,7 @@ def _cell_padding(cell, *, top=0, start=0, bottom=0, end=0):
     tc_pr.append(mar)
 
 
-def _doc(*, kind: str) -> Document:
+def _doc(*, kind: str) -> WordDocument:
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Mm(210), Mm(297)
@@ -244,7 +245,7 @@ def build_cv(profile: dict, plan: dict, path: Path):
         p = doc.add_paragraph()
         _font(p.add_run("  ·  ".join(person["languages"])), size=9.4)
 
-    doc.save(path)
+    doc.save(str(path))
 
 
 def build_letter(job: dict, profile: dict, body: str, path: Path, lang: str = "de"):
@@ -291,4 +292,4 @@ def build_letter(job: dict, profile: dict, body: str, path: Path, lang: str = "d
 
     p = doc.add_paragraph()
     _font(p.add_run(person.get("name", "")), size=10.5, bold=True, color=NAVY)
-    doc.save(path)
+    doc.save(str(path))

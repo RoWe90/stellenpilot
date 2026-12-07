@@ -74,6 +74,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius
 /* Main and pages */
 .main{padding:40px clamp(16px,4vw,56px) 64px;min-width:0}
 .page{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.more>section{margin-top:32px}
 #page-jobs{max-width:1240px;gap:20px}
 .phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 .phead h1{margin:0;font-size:2rem;line-height:1.2;font-weight:700;letter-spacing:-.01em}
@@ -246,7 +247,29 @@ tr:last-child td{border-bottom:none}
 /* Settings */
 #setPanel{max-width:1080px}
 #setPanel .phead{margin-bottom:28px}
-.setwrap{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;align-items:start}
+.setwrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.settabs{gap:6px}.scard.offtab{display:none}
+#s-lang .check{align-items:flex-start;flex-wrap:wrap}#s-lang .check .muted{flex-basis:100%;padding-left:26px;margin-top:-6px}
+.settabs button{display:flex;gap:12px;align-items:center;width:100%;min-height:60px;padding:10px 12px;border-radius:12px;border:1px solid transparent;background:none;text-align:left;font:inherit;color:var(--text);cursor:pointer;transition:background .15s ease}
+.settabs button:hover{background:var(--surface-alt)}
+.settabs button[aria-selected=true]{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-1)}
+.settabs .ic{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--surface-alt);color:var(--text-tertiary)}.settabs .ic svg{width:20px;height:20px}
+.settabs [aria-selected=true] .ic{background:var(--accent-soft);color:var(--accent)}
+.settabs .tx{min-width:0;flex:1}.settabs b{display:block;font-weight:600}.settabs .tx span{display:block;font-size:.8125rem;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settabs em{flex:none;font-style:normal;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-alt);color:var(--text-tertiary)}.settabs em:empty{display:none}.settabs em.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.q{padding-top:18px;border-top:1px solid var(--border)}.scard .hint+.q{border-top:0;padding-top:0}
+.q>label,.q .ql{display:block;font-size:.9375rem;font-weight:600}.q .qh{margin:2px 0 10px;font-size:.8125rem;color:var(--text-tertiary)}
+.chipbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipbox .c2{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.875rem}
+.chipbox.neg .c2{background:var(--surface-alt);color:var(--text-secondary)}
+.chipbox .c2 button{width:26px;height:26px;border:0;border-radius:50%;background:none;color:inherit;opacity:.65;cursor:pointer;font-size:1rem;line-height:1}.chipbox .c2 button:hover{opacity:1;background:rgba(0,0,0,.06)}
+.chipbox input{flex:1 1 150px;min-width:130px;min-height:36px;border:1px dashed var(--border-strong);border-radius:999px;padding:0 14px;font:inherit;font-size:.875rem;background:none}
+.chipbox input:focus{outline:none;border-style:solid;border-color:var(--accent)}
+.slide{display:flex;align-items:center;gap:14px;margin-bottom:14px}.slide input{flex:1;accent-color:var(--accent);min-height:28px}.slide output{min-width:64px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden}
+.seg button{min-height:40px;padding:0 16px;border:0;border-left:1px solid var(--border-strong);background:var(--surface);font:inherit;font-weight:500;font-size:.875rem;cursor:pointer}.seg button:first-child{border-left:0}
+.seg button[aria-checked=true]{background:var(--accent);color:var(--on-accent)}
+.setmsg{margin:0;min-height:1.5em;font-size:.875rem;font-weight:600;color:var(--ok-fg)}.setmsg.bad{color:var(--pill-rejected-fg)}.setmsg.busy{color:var(--text-tertiary)}
 .setnav{position:sticky;top:24px;display:flex;flex-direction:column;gap:2px}
 .setnav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:var(--text-secondary);font-weight:500}
 .setnav a:hover{background:var(--surface-alt);text-decoration:none;color:var(--text)}
@@ -295,7 +318,7 @@ tr:last-child td{border-bottom:none}
 .gsteps3>li:not(.cur) .btnrow,.gsteps3>li:not(.cur) details{display:none}
 .gsteps3>li.done>div>p{display:none}
 label.btn{cursor:pointer}
-@media (max-width:900px){.setwrap{grid-template-columns:1fr}.setnav{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none}.setnav a{white-space:nowrap}}
+@media (max-width:900px){.setwrap{grid-template-columns:1fr}.setnav{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none}.setnav a{white-space:nowrap}.settabs button{width:auto;flex:none;min-height:44px;padding:6px 12px}.settabs .ic,.settabs .tx span,.settabs em{display:none}.settabs b{white-space:nowrap}}
 /* My CV */
 #cvPanel{max-width:1080px}
 #cvPanel .phead{margin-bottom:20px}
@@ -358,7 +381,11 @@ label.btn{cursor:pointer}
 .bi .meas b{font-variant-numeric:tabular-nums}
 
 /* Setup wizard */
-.wiz{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:32px 16px 48px;display:flex;flex-direction:column;align-items:center}
+.wiz,.mkov{width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;inset:0;color:inherit}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:none}
+.wiz{background:var(--bg);overflow:auto;padding:32px 16px 48px}
+.wiz[open]{display:flex;flex-direction:column;align-items:center}
 .wtop{width:100%;max-width:640px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 .wtop .brand{padding:0}
 .wtop .right{display:flex;align-items:center;gap:16px;color:var(--text-tertiary);font-size:.9375rem}
@@ -419,7 +446,6 @@ label.btn{cursor:pointer}
 .wmsg{flex:1 1 100%;margin:0;font-size:.9375rem;color:var(--pill-rejected-fg)}
 .wmsg:empty{display:none}
 .wfoot{margin:20px 0 0;font-size:.875rem;color:var(--text-tertiary);text-align:center}
-body.wizopen{overflow:hidden}
 .fset{border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;margin:0}
 .fset legend{font:700 .875rem var(--f-ui);padding:0 6px}
 .fset .hint{margin:-6px 0 0;color:var(--text-tertiary);font-size:.8125rem}
@@ -520,8 +546,13 @@ body.wizopen{overflow:hidden}
   .app{grid-template-columns:1fr}
   .side{position:sticky;z-index:5;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:10px 12px;flex-direction:row;align-items:center;gap:8px}
   .brand{padding:0 4px 0 0}.brand b{display:none}
-  .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
-  .nav a{white-space:nowrap;padding:0 10px;gap:6px}.nav a svg{display:none}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;padding:0 0 env(safe-area-inset-bottom);border-bottom:0;border-top:1px solid var(--border);background:var(--surface)}
+  .brand{display:none}
+  .nav{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+  .nav a{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:.6875rem;border-radius:0;white-space:nowrap}.nav a svg{width:22px;height:22px}
+  .nav a{position:relative}.nav .n{position:absolute;top:6px;left:calc(50% + 8px);margin:0;font-size:.625rem;line-height:1;padding:2px 5px;border-radius:999px;background:var(--accent);color:#fff}.nav .n:empty{display:none}
+  .more .cnt{display:none}
+  .main{padding-bottom:88px}
   .sidefoot{display:none}
   .main{padding-top:24px}
   .phead h1{font-size:1.625rem}
@@ -530,6 +561,79 @@ body.wizopen{overflow:hidden}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap}
   .tools{justify-content:stretch}.tools .input[type=search]{max-width:none;flex-basis:100%}
 }
+
+/* Review cards: swipe right if you like a job, left if not. Buttons and arrow keys do the same. */
+.swd{max-width:440px;margin:0 auto}
+.sw-prog{display:flex;gap:4px}.sw-prog i{flex:1;height:4px;border-radius:2px;background:var(--border)}.sw-prog i.l{background:var(--success)}.sw-prog i.p{background:var(--error)}.sw-prog i.c{background:var(--accent)}
+.sw-deck{position:relative;height:372px;margin:14px 0;touch-action:pan-y;border-radius:20px;transition:background .2s}
+.sw-deck:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sw-deck.end{height:190px}.sw-deck.y{background:var(--ok-bg)}.sw-deck.n{background:var(--pill-rejected-bg)}
+.sw-card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;padding:18px;box-shadow:var(--shadow-1);user-select:none;cursor:grab;overflow:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1.15),opacity .35s,border-color .2s}
+.sw-card.drag{transition:border-color .15s;cursor:grabbing}
+.sw-card.b1{transform:translateY(12px) scale(.95)}.sw-card.b2{transform:translateY(24px) scale(.9);opacity:.7}
+.sw-emo{position:absolute;top:50%;left:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;transform:scale(.3);opacity:0;pointer-events:none;z-index:2}
+.sw-emo.y{background:var(--ok-bg);color:var(--ok-fg)}.sw-emo.n{background:var(--pill-rejected-bg);color:var(--pill-rejected-fg)}.sw-emo svg{width:48px;height:48px}
+.sw-hd{display:flex;gap:12px;align-items:center;margin-right:70px}.sw-hd b{display:block;font-weight:600}.sw-hd span{display:block;font-size:.8125rem;color:var(--text-tertiary)}
+.sw-av{flex:none;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sw-ring{position:absolute;right:16px;top:16px;width:58px;height:58px}.sw-ring circle{fill:none;stroke-width:5}.sw-ring .bg{stroke:var(--surface-alt)}.sw-ring .fg{transform:rotate(-90deg);transform-origin:50% 50%;stroke-linecap:round}
+.sw-ring span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.875rem;font-weight:700;line-height:1}.sw-ring small{font-size:.5625rem;font-weight:500;color:var(--text-tertiary);margin-top:2px}
+.sw-t{font-size:1.125rem;font-weight:600;line-height:1.3;margin-top:14px}
+.sw-tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sw-tiles span{background:var(--surface-alt);border-radius:8px;padding:4px 10px;font-size:.8125rem;font-weight:500}
+.sw-lab{font-size:.75rem;color:var(--text-tertiary);margin:10px 0 4px}.sw-card .chips{display:flex;flex-wrap:wrap;gap:6px}.sw-card .chip{font-size:.75rem;padding:2px 9px}
+.sw-ready{position:absolute;left:18px;right:18px;bottom:16px;font-size:.8125rem;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.sw-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:default}.sw-end i{color:var(--ok-fg)}.sw-end i svg{width:44px;height:44px}
+.sw-btns{display:flex;justify-content:center;align-items:center;gap:22px}
+.sw-rb{width:62px;height:62px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);font-size:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s cubic-bezier(.2,.9,.3,1.6),background .15s}
+.sw-rb:hover{background:var(--surface-hover)}.sw-rb:active{transform:scale(.88)}.sw-rb.u{width:44px;height:44px;color:var(--text-tertiary)}.sw-rb.u svg{width:20px;height:20px}.sw-rb svg{width:28px;height:28px}#swYes{color:var(--ok-fg)}#swNo{color:var(--pill-rejected-fg)}
+.sw-why{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.sw-why span{width:100%;text-align:center;font-size:.8125rem;color:var(--text-tertiary)}
+.sw-why button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);font:inherit;font-size:.8125rem;cursor:pointer}
+.sw-msg{text-align:center;font-size:.8125rem;color:var(--text-tertiary);min-height:1.4em;margin:10px 0 0}
+.sw-hint{display:flex;justify-content:space-between;font-size:.8125rem;font-weight:600;margin:-4px 6px 12px}.sw-hint span{display:flex;align-items:center;gap:4px}.sw-hint svg{width:18px;height:18px}
+.sw-hint[hidden]{display:none}.sw-card.drag{animation:none}
+.sw-hint .n{color:var(--pill-rejected-fg)}.sw-hint .y{color:var(--ok-fg)}.sw-hint .n svg{animation:swl 1.6s ease-in-out infinite}.sw-hint .y svg{animation:swr 1.6s ease-in-out infinite}
+@keyframes swl{50%{transform:translateX(-4px)}}@keyframes swr{50%{transform:translateX(4px)}}
+.sw-card.nudge{animation:swnudge 1.4s .6s ease-in-out}@keyframes swnudge{20%{transform:translateX(28px) rotate(3deg)}45%,55%{transform:none}80%{transform:translateX(-28px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.swd *{transition:none!important;animation:none!important}}
+
+/* Live search inside the office: the robot's bubble shows the job it is working on, small pills count the
+   sources and the results, and a sheet of paper slides in while a cover letter is written. */
+.bub.live{max-width:300px}.bub.live div{text-align:left;padding:10px 12px;min-width:210px}
+.lvb-l{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.lvb-l i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:lvpulse 1s ease-in-out infinite}@keyframes lvpulse{50%{opacity:.3}}
+.lvb-t{display:block;font-weight:600;font-size:14px;line-height:1.3}.lvb-t.r{padding-right:48px}.lvb-m{display:block;font-size:12px;font-weight:400;color:var(--text-tertiary)}
+.lvb-ring{position:absolute;right:10px;top:10px;width:42px;height:42px}.lvb-ring circle{fill:none;stroke-width:5}.lvb-ring .bg{stroke:var(--surface-alt)}
+.lvb-ring .fg{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s var(--ease-in-out)}
+.lvb-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.lvb-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.lv-tag{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;animation:lvpop .3s cubic-bezier(.2,.9,.3,1.6)}.lv-tag.ok{background:var(--ok-bg);color:var(--ok-fg)}.lv-tag.no{background:var(--pill-rejected-bg);color:var(--pill-rejected-fg)}
+@keyframes lvpop{from{transform:scale(.4);opacity:0}}
+.lv-cnt{display:flex;flex-wrap:wrap;gap:6px}.lv-cnt:not(:empty){margin-top:10px}
+.lv-src{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.lv-src:not(:empty){margin-top:12px}
+.lv-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;animation:lvpop .3s var(--ease-out);transition:border-color .3s,background .3s}
+.lv-card b{display:block;font-size:.8125rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-card strong{display:block;font-size:1.375rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.lv-card span{display:block;font-size:.75rem;color:var(--text-tertiary)}
+.lv-card.on{border-color:var(--accent)}.lv-card.on strong{color:var(--accent);animation:lvpulse 1s ease-in-out infinite}
+.lv-card.ok strong{color:var(--ok-fg)}.lv-card.bad{background:var(--pill-rejected-bg);border-color:transparent}.lv-card.bad strong,.lv-card.bad span{color:var(--pill-rejected-fg)}
+.offwrap{display:flex;gap:14px;align-items:stretch}.offwrap .office{flex:1 1 0;min-width:0}
+.office.live .tag{opacity:0}
+@media (min-width:901px){.offwrap:has(.lv-paper.on) .office{--sc:.6}}
+.lv-pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--text-tertiary);box-shadow:0 0 0 1px var(--border);animation:lvpop .3s cubic-bezier(.2,.9,.3,1.6);transition:background .3s,color .3s,transform .2s}
+.lv-pill.on{color:var(--accent)}.lv-pill.ok{background:var(--ok-bg);color:var(--ok-fg)}.lv-pill.bad{background:var(--pill-rejected-bg);color:var(--pill-rejected-fg)}.lv-pill.bump{transform:scale(1.18)}
+.lv-fly{position:absolute;z-index:3;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:transform .6s var(--ease-in-out),opacity .6s}
+.lv-fly.ok{background:var(--ok-bg);color:var(--ok-fg)}.lv-fly.bad{background:var(--surface-alt);color:var(--text-tertiary)}
+.lv-paper{position:relative;flex:0 0 0;min-width:0;overflow:hidden;opacity:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid transparent;border-radius:16px;padding:16px 0;transition:flex-basis .45s var(--ease-in-out),padding .45s var(--ease-in-out),opacity .3s}
+.lv-paper.on{flex-basis:340px;padding:16px 18px;opacity:1;border-color:var(--border)}
+.lv-paper>*{min-width:300px}
+@media (max-width:900px){.offwrap{flex-direction:column}.offwrap .office{flex:none}.lv-src{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.lv-card{padding:8px 10px}.lv-card strong{font-size:1.125rem}.lv-paper{flex-basis:auto;height:0;padding:0 18px;transition:height .45s var(--ease-in-out),padding .45s,opacity .3s}.lv-paper.on{flex-basis:auto;height:280px;padding:16px 18px}.lv-paper>*{min-width:0}}
+.lv-paper h3{margin:0;font-size:14px}.lv-backed{min-height:22px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px;color:var(--text-tertiary)}
+.lv-text{flex:1;min-height:0;overflow:hidden;margin-top:8px;border-top:1px solid var(--border);padding-top:8px;font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.55}
+.lv-sn{border-radius:4px;transition:background .3s}.lv-sn.chk{background:var(--accent-soft)}.lv-sn.bad{background:var(--pill-rejected-bg);color:var(--pill-rejected-fg);text-decoration:line-through;text-decoration-thickness:2px}
+.lv-why{display:block;font:600 11px/1.5 var(--f-ui);color:var(--pill-rejected-fg);margin:2px 0 4px}
+.lv-stamp{position:absolute;right:14px;bottom:14px;font-size:12px;font-weight:700;color:var(--ok-fg);background:#fff;border:2px solid currentColor;border-radius:8px;padding:2px 10px;transform:rotate(-8deg);animation:lvstamp .35s cubic-bezier(.2,.9,.3,1.5)}.lv-stamp.warn{color:var(--low-fg)}
+@keyframes lvstamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}}
+.lv-conf{position:absolute;z-index:3;top:-10px;width:6px;height:10px;border-radius:2px;animation:lvconf 1.6s ease-in forwards;pointer-events:none}@keyframes lvconf{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lv-pill,.lv-tag,.lv-stamp,.lvb-l i{animation:none}.lv-paper,.lv-paper.on,.lv-fly,.lvb-ring .fg{transition:none}}
 
 /* Agent office: an isometric room built from CSS 3D planes. A robot works one desk per step,
    sits on its chair while it types, and rests on the sofa between searches. */
@@ -626,6 +730,36 @@ body.wizopen{overflow:hidden}
 .bub.warn div{border:2px solid var(--warning)}
 .offpill{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok-fg);transition:background-color 200ms ease,color 200ms ease}
 .offpill.work::before{animation:glow 2s ease-in-out infinite}
+.offprog{--p:0;padding:56px 26px 34px;margin:0 0 4px}.offprog[hidden]{display:none}
+.optrack{position:relative;height:8px;border-radius:4px;background:var(--surface-alt)}
+.opfill{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(-45deg,var(--accent) 0 8px,color-mix(in srgb,var(--accent) 72%,var(--surface)) 8px 16px);background-size:22.63px 22.63px;clip-path:inset(0 calc((1 - var(--p))*100%) 0 0 round 4px);transition:clip-path .8s cubic-bezier(.2,.8,.2,1);animation:opstripe .9s linear infinite}
+@keyframes opstripe{to{background-position:22.63px 0}}
+.opbot{position:absolute;bottom:18px;left:clamp(44px,calc(var(--p)*100%),calc(100% - 44px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--accent);transition:left .8s cubic-bezier(.2,.8,.2,1);z-index:1}
+.opbot svg{width:30px;height:38px;overflow:visible}.opbot svg *{transform-box:view-box}
+.opbot .run{--d:.42s;animation:opbounce calc(var(--d)/2) ease-in-out infinite alternate}@keyframes opbounce{to{transform:translateY(-2.5px)}}
+.opbot .l1,.opbot .l2{transform-origin:14px 24px}.opbot .a1,.opbot .a2{transform-origin:16.6px 14px}
+.opbot .l1,.opbot .a2{animation:opswing var(--d) ease-in-out infinite alternate}.opbot .l2,.opbot .a1{animation:opswing var(--d) ease-in-out infinite alternate-reverse}
+@keyframes opswing{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+.opbot .fig{transform-origin:14px 38px;transition:transform .8s ease}.opbot .sweat{opacity:0}
+.opbot.tired .run{--d:1.1s}.opbot.tired .fig{transform:rotate(9deg) translateY(1.5px)}.opbot.tired .sweat{animation:opsweat 1.2s ease-in infinite}
+@keyframes opsweat{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(-4px,8px)}}
+.opbot b{white-space:nowrap;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent);color:#fff;box-shadow:var(--shadow-1)}
+.opsteps{list-style:none;margin:0;padding:0}.opsteps li{position:absolute;top:-7px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.75rem;color:var(--text-tertiary);white-space:nowrap}
+.opsteps i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:2px solid var(--border-strong);transition:background .3s,border-color .3s,color .3s}.opsteps i svg{width:12px;height:12px}
+.opsteps li.done i{background:var(--accent);border-color:var(--accent);color:#fff}.opsteps li.done{color:var(--text-secondary)}
+.opsteps li.on i{border-color:var(--accent);color:var(--accent);animation:opring 1.4s ease-out infinite}.opsteps li.on{color:var(--accent);font-weight:600}
+.opbot .dust circle{opacity:0;animation:opdust var(--d,.42s) ease-out infinite}.opbot .dust circle+circle{animation-delay:calc(var(--d,.42s)/2)}
+@keyframes opdust{0%{opacity:.5;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-9px,-3px) scale(1.4)}}
+.opbot.tired .dust,.opbot.win .dust{display:none}
+.opbot.jump svg{animation:opjump .6s cubic-bezier(.3,1.6,.5,1)}@keyframes opjump{45%{transform:translateY(-12px) rotate(-10deg)}}
+.opsteps li.pop i{animation:oppop .6s cubic-bezier(.3,1.8,.5,1)}@keyframes oppop{40%{transform:scale(1.45)}}
+.opsteps li.pop i::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;color:var(--accent);box-shadow:0 -16px,14px -8px,14px 8px,0 16px,-14px 8px,-14px -8px;animation:opburst .6s ease-out forwards}.opsteps i{position:relative}
+@keyframes opburst{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+.opbot.win .run,.opbot.win .l1,.opbot.win .l2,.opbot.win .a1,.opbot.win .a2{animation:none}.opbot.win .a1{transform:rotate(-105deg)}.opbot.win .a2{transform:rotate(100deg)}.opbot.win .a1,.opbot.win .a2{transition:transform .3s}
+.opbot.win svg{animation:opjump .6s cubic-bezier(.3,1.6,.5,1) .2s 4}.opbot.win b{background:var(--success)}
+@media (max-width:600px){.opsteps li:not(.on) span{visibility:hidden}}
+@keyframes opring{from{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.45)}to{box-shadow:0 0 0 9px rgba(var(--accent-rgb),0)}}
+@media (prefers-reduced-motion:reduce){.opfill,.opbot *,.opsteps li.on i{animation:none!important}.opfill,.opbot{transition:none}}
 .offpill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .offpill.work{background:var(--accent-soft);color:var(--accent)} .offpill.warn{background:var(--pill-interview-bg);color:var(--pill-interview-fg)}
 #off-note{margin:-8px 0 12px;color:var(--text-tertiary);font-size:.9375rem}
@@ -635,6 +769,7 @@ body.wizopen{overflow:hidden}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .aiprog{display:grid;gap:6px;font-weight:400}
 .aiprog b{font-weight:600;color:var(--text)}
+.manualdl{display:flex;flex-direction:column;gap:6px;padding:14px 16px;margin-top:10px}.manualdl a{font-weight:600;word-break:break-all}
 .aiprog progress{width:100%;max-width:420px;height:8px;accent-color:var(--accent)}
 .aiprog .sub{font-size:.875rem;color:var(--text-tertiary)}
 /* Language switch (setup wizard) */
@@ -738,8 +873,8 @@ body.wizopen{overflow:hidden}
 .mkcta .ic{width:40px;height:40px;border-radius:50%;background:var(--surface);color:var(--accent);display:grid;place-items:center;flex:none}
 .mkcta .ic svg{width:20px;height:20px}
 .mkcta b{display:block;font-weight:600}.mkcta p{margin:2px 0 12px;font-size:.875rem;color:var(--text-secondary)}
-.mkov{position:fixed;inset:0;z-index:45;background:rgba(var(--bg-rgb),.72);backdrop-filter:blur(4px);overflow:auto;padding:28px 16px 48px;display:flex;justify-content:center;align-items:flex-start}
-.mkov[hidden]{display:none}
+.mkov{background:rgba(var(--bg-rgb),.72);backdrop-filter:blur(4px);overflow:auto;padding:28px 16px 48px}
+.mkov[open]{display:flex;justify-content:center;align-items:flex-start}
 .mkbox{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:clamp(20px,4vw,30px);display:flex;flex-direction:column;gap:18px;box-shadow:0 12px 40px rgba(16,24,40,.16);margin:auto}
 .mkhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .mkhead h2{margin:0;font-size:1.125rem;font-weight:700}.mkhead p{margin:2px 0 0;font-size:.875rem;color:var(--text-tertiary)}
@@ -774,6 +909,112 @@ body.wizopen{overflow:hidden}
 .mksaved svg{width:18px;height:18px;flex:none}
 .gmnudge{display:flex;gap:10px;align-items:center;padding:10px 14px;margin-top:10px;border:1px dashed var(--border-strong);border-radius:10px;font-size:.875rem;color:var(--text-secondary)}
 .gmnudge svg{width:18px;height:18px;flex:none;color:var(--text-tertiary)}.gmnudge a{margin-left:auto;font-weight:600;white-space:nowrap}
+/* Your job hunt (dashboard-design skill: quiet surfaces, one accent, warm only for what needs you) */
+.hunt,.hunt2{display:flex;flex-direction:column;gap:16px;margin-bottom:28px;font-variant-numeric:tabular-nums}
+.hhd{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.hhd h2{margin:0 auto 0 0;font-size:1.25rem}
+.hseg{display:inline-flex;background:var(--surface-alt);border-radius:10px;padding:3px}
+.hseg button,.htabs button{border:0;background:transparent;color:var(--text-tertiary);border-radius:8px;padding:0 12px;min-height:34px;font:500 .8125rem var(--f-ui);cursor:pointer}
+.hseg button[aria-pressed=true],.htabs button[aria-selected=true]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-1)}
+.hpill{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font:500 .8125rem var(--f-ui);cursor:pointer}
+.hpill[aria-pressed=true]{background:var(--accent-soft);border-color:rgba(var(--accent-rgb),.3);color:var(--accent)}
+.hbox{background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.hkpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--border)}
+.hk{border:0;border-right:1px solid var(--border);background:transparent;padding:8px;text-align:left;color:inherit;font:inherit;cursor:pointer}.hk:last-child{border-right:0}
+.hk>span{display:flex;flex-direction:column;gap:2px;height:100%;border-radius:12px;padding:10px 12px;transition:background .15s}
+.hk:hover>span{background:var(--surface-hover)}.hk[aria-pressed=true]>span{background:var(--accent-soft);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.2)}
+.hk small{font-size:.8125rem;color:var(--text-tertiary)}.hk[aria-pressed=true] small{color:var(--text)}
+.hk b{font-size:1.625rem;font-weight:600;letter-spacing:-.03em;color:var(--text-secondary)}.hk[aria-pressed=true] b{color:var(--text)}
+.hk em{font-style:normal;font-size:.75rem;font-weight:500;min-height:18px;color:var(--text-tertiary)}.hk em.up{color:var(--ok-fg)}.hk em.down{color:var(--pill-rejected-fg)}.hk em i{font-style:normal;font-weight:400;color:var(--text-tertiary)}
+.hchart{padding:18px 20px 14px}
+.hhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:12px}.hhead small{color:var(--text-tertiary)}.hhead b{font-size:1.25rem}
+.hlg{margin-left:auto;display:flex;gap:14px;font-size:.75rem;color:var(--text-tertiary)}.hlg span{display:inline-flex;align-items:center;gap:6px}
+.hlg i{width:10px;height:10px;border-radius:3px}.hlg .a{background:rgba(var(--accent-rgb),.25);box-shadow:inset 0 2px 0 var(--accent)}.hlg .p{border:1.5px dashed #98A2B3}
+.hplotw{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;height:200px}
+.hy{display:flex;flex-direction:column;justify-content:space-between;font-size:.6875rem;color:var(--text-tertiary);text-align:right}.hy span{line-height:1}
+.hplot{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--border);background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--surface-alt) calc(25% - 1px) 25%)}
+.hplot button{flex:1;height:100%;position:relative;border:0;padding:0;background:transparent;cursor:pointer}
+.hplot i{position:absolute;bottom:0;border-radius:6px 6px 2px 2px;transition:height .35s var(--ease-in-out)}
+.hplot .g{left:0;right:0;border:1.5px dashed #98A2B3;border-bottom:0}.hplot .b{left:16%;right:16%;background:rgba(var(--accent-rgb),.25);box-shadow:inset 0 3px 0 var(--accent)}
+.hplot .b.now{background:rgba(var(--accent-rgb),.06);border:1.5px dashed var(--accent);box-shadow:none}.hplot .b.dim{opacity:.4}
+.hplot button[aria-pressed=true] .b{background:rgba(var(--accent-rgb),.4)}
+.hxl{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;margin-top:6px}.hxl>div{display:flex;gap:6px;font-size:.6875rem;color:var(--text-tertiary)}.hxl span{flex:1;min-width:0;text-align:center;white-space:nowrap}
+.hcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hres{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#F5F8FF;font-size:.8125rem;color:var(--text-secondary)}.hres b{color:var(--accent-hover);font-weight:600}
+.hcard.l .hres{margin:6px 12px 8px}.hres.g{background:#F3FBF7}.hres .up{color:var(--ok-fg)}
+.hchip{font-size:.75rem;padding:2px 10px;border-radius:999px;background:var(--surface-alt);color:var(--text-secondary);cursor:help}
+.hfc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center}
+.hfcl{background:#F5F8FF;border-radius:14px;padding:16px 18px;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.1);display:grid;gap:4px}
+.hfcl small{font-size:.8125rem;color:var(--text-tertiary)}.hfcl p{margin:0;display:flex;align-items:baseline;gap:8px}.hfcl p b{font-size:2.5rem;font-weight:600;letter-spacing:-.03em;color:var(--accent-hover);line-height:1.1}
+.hfcl label{display:grid;gap:2px;margin-top:12px;font-size:.8125rem;color:var(--text-secondary)}.hfcl label>span{display:flex;justify-content:space-between}.hfcl input{accent-color:var(--accent);width:100%;min-height:28px}
+.hfcl em{justify-self:start;margin-top:8px;font-style:normal;font-size:.8125rem;font-weight:500;color:var(--ok-fg);background:var(--ok-bg);padding:3px 10px;border-radius:999px}.hfcl em.down{color:var(--low-fg);background:var(--low-bg)}
+.hhist{height:120px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--border)}.hhist i{flex:1;border-radius:3px 3px 0 0;background:var(--border)}.hhist i.in{background:rgba(var(--accent-rgb),.55)}.hhist i.m{background:var(--accent)}
+.hhx{display:flex;justify-content:space-between;font-size:.6875rem;color:var(--text-tertiary);margin-top:6px}
+.hseg button:disabled{opacity:.45;cursor:not-allowed}
+.hx1.top{background:#FAFBFF}.hwhy{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--accent-hover)}.hwhy svg{width:14px;height:14px}
+.hfit{flex:none;align-self:center;font-size:.8125rem;color:var(--accent-hover);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+.hbasis{margin:0;padding:10px 12px 4px;font-size:.75rem;color:var(--text-tertiary)}
+.hrs{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:12px;margin-bottom:14px}.hrs>span:first-child{font-weight:500}
+.hsp{display:flex;align-items:flex-end;gap:2px;height:26px}.hsp i{flex:1;border-radius:2px;background:#D0D5DD}.hrs.rise .hsp i{background:rgba(6,118,71,.45)}.hrs.fall .hsp i{background:rgba(180,35,24,.35)}
+.hrd{display:flex;flex-direction:column;align-items:flex-end;gap:1px}.hrd b{font-size:.875rem;color:var(--text-tertiary)}.hrd small{font-size:.6875rem;color:var(--text-tertiary)}
+.hrs.rise .hrd b,.hrs.rise .hrd small{color:var(--ok-fg)}.hrs.fall .hrd b,.hrs.fall .hrd small{color:var(--pill-rejected-fg)}
+.hci{display:grid;grid-template-columns:minmax(40px,1fr) 34px 64px;align-items:center;gap:8px;text-align:left!important}.hci b{text-align:right}.hci small{font-size:.75rem;color:var(--text-tertiary)}
+.hcit{position:relative;height:20px}.hcit:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--surface-alt)}
+.hcit .avg{position:absolute;top:0;bottom:0;border-left:1.5px dashed #98A2B3}.hcit .wh{position:absolute;top:8px;height:4px;border-radius:2px;background:rgba(var(--accent-rgb),.25)}
+.hcit .dot{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--accent);transform:translateX(-50%)}
+.hbr.best{background:#F5F8FF;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.12)}
+.hlgd{margin:0;padding:10px 12px 0;font-size:.75rem;color:var(--text-tertiary);display:flex;gap:16px;flex-wrap:wrap}.hlgd i{display:inline-block;width:14px;border-top:1.5px dashed #98A2B3;margin-right:6px;vertical-align:middle}.hgrow{display:grid;gap:16px}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hgrid.g75{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.hgrid.g32{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}
+.hcard{padding:18px 20px}.hcard.l{padding:8px}.hct{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}.hcard.l .hct{padding:10px 12px 2px;margin:0}
+.hct h3{margin:0;font-size:.9375rem;font-weight:600}.hct>span{font-size:.8125rem;color:var(--text-tertiary)}
+.hmut{margin:0 0 14px;font-size:.8125rem;color:var(--text-tertiary)}.hempty{padding:12px}
+.hx1{display:flex;align-items:flex-start;gap:12px;padding:12px;border-top:1px solid var(--surface-alt)}
+.hring{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.9375rem;color:var(--text-secondary);
+  background:radial-gradient(var(--surface) 62%,transparent 63%),conic-gradient(#667085 calc(var(--p)*1%),var(--border) 0)}
+.hring.hi{color:var(--accent);background:radial-gradient(var(--surface) 62%,transparent 63%),conic-gradient(var(--accent) calc(var(--p)*1%),var(--border) 0)}
+.hx1 .hb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.ht{display:flex;align-items:baseline;gap:10px}.ht .linkbtn{font-weight:500;text-align:left;color:var(--text)}
+.hs{font-size:.8125rem;color:var(--text-tertiary)}.hc{display:flex;flex-wrap:wrap;gap:4px}
+.hc i{font-style:normal;font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-hover)}.hc i.gap{background:transparent;border:1px dashed var(--border-strong);color:var(--text-tertiary)}
+.hage{margin-left:auto;flex:none;font-size:.8125rem;color:var(--text-tertiary)}.hage.late{color:var(--low-fg);background:var(--low-bg);font-weight:500;padding:1px 8px;border-radius:999px}
+.ha{flex:none;align-self:center}
+.hw{display:grid;grid-template-columns:1fr auto;gap:6px 8px;margin-bottom:14px}.hw b{font-weight:600}.hw .hbar{grid-column:1/-1}
+.hbar{display:block;height:10px;border-radius:4px;background:var(--surface-alt);position:relative;overflow:hidden}.hbar.tall{height:22px;border-radius:6px}.hbar.big{height:12px}
+.hbar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:rgba(var(--accent-rgb),.22);box-shadow:inset -3px 0 0 var(--accent);transition:width .3s var(--ease-out)}
+.hbar i.off{background:var(--border-strong);box-shadow:none}.hbar i.now{background:#98A2B3;box-shadow:none}
+.hgl{display:grid;gap:2px}.hgl label{display:grid;grid-template-columns:22px minmax(80px,140px) 1fr 52px;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.hgl input{width:18px;height:18px;margin:0;accent-color:var(--accent)}.hgl b{text-align:right}.hgl small{font-size:.75rem;color:var(--text-tertiary);margin-top:4px}
+.hproj{background:var(--surface-hover);border-radius:12px;padding:18px;display:grid;gap:10px}.hproj small{font-size:.8125rem;color:var(--text-tertiary)}
+.hproj p{margin:0;display:flex;align-items:baseline;gap:10px}.hproj p b{font-size:1.875rem;font-weight:600;letter-spacing:-.03em}.hproj p span{font-size:.8125rem;color:var(--text-tertiary)}.hproj em{font-style:normal;font-size:.8125rem;font-weight:500;color:var(--ok-fg)}
+.happs{list-style:none;margin:0;padding:0 12px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.happs li{display:grid;grid-template-columns:22px 32px minmax(0,1fr) auto 40px;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--surface-alt)}
+.hn{font-size:.8125rem;color:var(--text-tertiary)}.hav{width:32px;height:32px;border-radius:8px;background:var(--accent-soft);color:var(--accent-hover);display:grid;place-items:center;font-weight:600;font-size:.8125rem}
+.happs .hb{min-width:0;display:flex;flex-direction:column}.happs .linkbtn{font-weight:500;color:var(--text);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.happs .hs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm{text-align:right;font-weight:600}
+.hst{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;white-space:nowrap;color:var(--text-secondary)}.hst .hage{margin-left:4px}
+.hst>i{width:9px;height:9px;border-radius:50%;border:2px solid var(--text-tertiary)}.hst.interview>i,.hst.offer>i{border:0;background:var(--accent)}.hst.interview,.hst.offer{color:var(--accent);font-weight:500}
+.hst.rejected>i{border:0;border-radius:1px;height:2px;background:#98A2B3}.hst.rejected{color:var(--text-tertiary)}
+.hfun{list-style:none;margin:0;padding:0;display:grid;gap:12px}.hfun li{display:grid;grid-template-columns:80px 1fr 84px;align-items:center;gap:12px}.hfun li>span:last-child{text-align:right}.hfun small{color:var(--text-tertiary)}
+.hseg2{display:flex;gap:4px;height:28px}.hseg2 i{border-radius:6px}.hseg2 i.hatch{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 2px,transparent 2px 6px)}
+.hdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px 16px;margin-top:16px}.hdl span{display:flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--text-secondary)}
+.hdl i{width:10px;height:10px;border-radius:3px;flex:none}.hdl b{margin-left:auto;color:var(--text)}
+#hDe .hmut{margin:16px 0 0}.hmut .in{color:var(--accent)}.hmut .out{color:var(--low-fg)}
+.htabs{display:inline-flex;background:var(--surface-alt);border-radius:10px;padding:3px}
+.hbr{display:grid;grid-template-columns:minmax(96px,1.2fr) minmax(0,1.6fr) 64px 64px minmax(180px,2fr);gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--surface-alt);padding:0 12px}
+.hbr>*:nth-child(n+3){text-align:right}.hbr.hh{min-height:32px;font-size:.75rem;color:var(--text-tertiary)}.hbr .few{color:var(--text-tertiary)}
+.hheat{display:grid;grid-template-columns:120px repeat(7,minmax(0,1fr));gap:5px;font-size:.75rem}
+.hheat .hd{text-align:center;color:var(--text-tertiary)}.hheat .hr{align-self:center;font-size:.8125rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcell{height:32px;border-radius:8px;display:grid;place-items:center;font-weight:500;background:rgba(var(--accent-rgb),var(--a))}
+.eline{position:fixed;left:248px;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px clamp(16px,4vw,56px);background:var(--pill-rejected-bg);border-top:1px solid #FECDCA;color:#7A271A}
+.eline svg{width:18px;height:18px;flex:none}.eline p{margin:0;flex:1;min-width:0}.eline .btn{flex:none}
+.eline .x{width:40px;height:40px;flex:none;border:0;border-radius:8px;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+@media (max-width:1100px){.eline{left:216px}}
+@media (max-width:760px){.hkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hk{border-bottom:1px solid var(--border)}
+  .hgrid,.hgrid.g75,.hgrid.g32,.happs{grid-template-columns:1fr}.hcard{padding:16px}
+  .hx1{flex-wrap:wrap}.hx1 .hb{flex:1 1 calc(100% - 58px)}.ha{width:100%;padding-left:58px}.ha .btn{width:100%}
+  .hbr{grid-template-columns:minmax(76px,1fr) 40px minmax(150px,2.4fr);gap:8px;padding:0 8px}.hbr>:nth-child(2),.hbr>:nth-child(3){display:none}.hfc{grid-template-columns:1fr}.hci{grid-template-columns:minmax(30px,1fr) 32px 58px}.hheat{grid-template-columns:84px repeat(7,minmax(0,1fr));gap:4px}
+  .eline{left:0;bottom:calc(57px + env(safe-area-inset-bottom,0px));flex-wrap:wrap;row-gap:4px}.eline p{flex:1 1 calc(100% - 100px)}.eline .x{order:2}.eline .btn{order:3;margin-left:30px}.hlg{margin-left:0}
+  .hxl span{overflow:hidden}.hxl span.odd{visibility:hidden}
+  .happs li{grid-template-columns:22px 32px minmax(0,1fr) 36px;row-gap:2px;padding:8px 0}.happs .hst{grid-column:3;grid-row:2;flex-wrap:wrap}.happs .hm{grid-column:4;grid-row:1/3}.happs .hn,.happs .hav{grid-row:1/3}}
+@media (prefers-reduced-motion:reduce){.hplot i,.hbar i,.hk>span{transition:none}}
 </style>
 </head>
 <body>
@@ -782,17 +1023,17 @@ body.wizopen{overflow:hidden}
   <aside class="side">
     <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 20l8-4 8 4z"/></svg></span><b>Stellenpilot</b></div>
     <nav class="nav" aria-label="Main">
-      <a href="#home" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>Home</a>
+      <a href="#home" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>Today</a>
       <a href="#jobs" data-page="jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Jobs<span class="n" id="navJobs"></span></a>
       <a href="#apps" data-page="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>Applications<span class="n" id="navApps"></span></a>
       <a href="#cv" data-page="cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>My CV</a>
-      <a href="#settings" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+      <a href="#settings" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Settings</a>
     </nav>
     <div class="sidefoot">
       <div id="lastrun"><div class="live"><i></i>Automatic search off</div></div>
       <button class="linkbtn" id="guideBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Run setup again</button>
-      <a class="linkbtn" id="bugLink" href="https://github.com/srvskr1/stellenpilot/issues/new?template=bug_report.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M9 6l-2-3M15 6l2-3M3 13h5M16 13h5M4 8l4 2M20 8l-4 2M4 19l4-2M20 19l-4-2"/></svg>Report a bug</a>
-      <a class="linkbtn" id="starLink" href="https://github.com/srvskr1/stellenpilot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Star on GitHub</a>
+      <a class="linkbtn" id="bugLink" href="https://github.com/RoWe90/stellenpilot/issues/new?template=bug_report.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M9 6l-2-3M15 6l2-3M3 13h5M16 13h5M4 8l4 2M20 8l-4 2M4 19l4-2M20 19l-4-2"/></svg>Report a bug</a>
+      <a class="linkbtn" id="starLink" href="https://github.com/RoWe90/stellenpilot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Star on GitHub</a>
     </div>
   </aside>
 
@@ -818,37 +1059,40 @@ body.wizopen{overflow:hidden}
     </section>
     <section class="page-x" id="setPanel" aria-labelledby="set-h" hidden>
       <header class="phead">
-        <div><h1 id="set-h">Settings</h1><p>What to search, where, and who writes your documents.</p></div>
-        <div class="btnrow"><a class="btn sec" href="https://github.com/srvskr1/stellenpilot/issues/new?template=bug_report.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M9 6l-2-3M15 6l2-3M3 13h5M16 13h5M4 8l4 2M20 8l-4 2M4 19l4-2M20 19l-4-2"/></svg>Report a bug</a><button class="btn sec" type="button" data-setup>Run setup again</button></div>
+        <div><h1 id="set-h">Settings</h1><p>Changes save by themselves.</p></div>
+        <div class="btnrow"><a class="btn sec" href="https://github.com/RoWe90/stellenpilot/issues/new?template=bug_report.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M9 6l-2-3M15 6l2-3M3 13h5M16 13h5M4 8l4 2M20 8l-4 2M4 19l4-2M20 19l-4-2"/></svg>Report a bug</a><button class="btn sec" type="button" data-setup>Run setup again</button></div>
       </header>
       <div class="setwrap">
-        <nav class="setnav" aria-label="Settings sections" id="setNav">
-          <a href="#settings" data-sec="s-lang">Language</a><a href="#settings" data-sec="s-search">Job search</a><a href="#settings" data-sec="s-sources">Job sources</a><a href="#settings" data-sec="s-ai">AI model</a>
-          <a href="#settings" data-sec="s-docs">Documents</a><a href="#settings" data-sec="s-auto">Automatic search</a><a href="#settings" data-sec="s-icon">Desktop icon</a><a href="#settings" data-sec="s-gmail">Email</a>
+        <nav class="setnav settabs" aria-label="Settings sections" id="setNav" role="tablist">
+          <button type="button" role="tab" data-tab="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="tx"><b>What I'm looking for</b><span id="st-search"></span></span><em id="sb-search"></em></button><button type="button" role="tab" data-tab="sources"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="tx"><b>Where jobs come from</b><span id="st-sources"></span></span><em id="sb-sources"></em></button><button type="button" role="tab" data-tab="ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span class="tx"><b>AI</b><span id="st-ai"></span></span><em id="sb-ai"></em></button><button type="button" role="tab" data-tab="docs"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span class="tx"><b>CV and letters</b><span id="st-docs"></span></span><em id="sb-docs"></em></button><button type="button" role="tab" data-tab="auto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tx"><b>Daily search</b><span id="st-auto"></span></span><em id="sb-auto"></em></button><button type="button" role="tab" data-tab="gmail"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="tx"><b>Email</b><span id="st-gmail"></span></span><em id="sb-gmail"></em></button><button type="button" role="tab" data-tab="app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="tx"><b>App</b><span id="st-app"></span></span><em id="sb-app"></em></button>
         </nav>
         <div class="setcol">
         <form class="addform setform" id="setForm">
           <section class="box scard" id="s-lang"><h2>Language</h2><p class="hint">The language of Stellenpilot itself. Your CVs and cover letters have their own setting under Documents.</p>
             <div class="g3"><label>Show Stellenpilot in
               <select class="input" name="language"><option value="auto">Automatic (browser)</option><option value="en" lang="en" translate="no">English</option><option value="de" lang="de" translate="no">Deutsch</option></select></label></div>
+            <p id="forkInfo" class="hint"></p>
+            <a href="https://github.com/RoWe90/stellenpilot/releases" target="_blank" rel="noopener">RoWe90 releases and update notes</a>
             <label class="check"><input type="checkbox" name="check_updates"> Tell me when a new version is out <span class="muted">Asks GitHub once a day. Nothing about you is sent.</span></label>
             <label class="check"><input type="checkbox" name="visa_hints"> Show Blue Card hints <span class="muted">For people who need a work visa: says if a job's pay is enough for an EU Blue Card.</span></label>
           </section>
-          <section class="box scard" id="s-search"><h2>Job search</h2><p class="hint">What you are looking for and where.</p>
-            <label>Job titles <span class="muted">One per line, written the way companies write them.</span><textarea class="input lines" name="keywords" placeholder="Werkstudent Data&#10;Junior Data Engineer"></textarea></label>
-            <div class="g3">
+          <section class="box scard" id="s-search"><h2>What I'm looking for</h2><p class="hint">Stellenpilot searches for these jobs every time.</p>
+            <div class="q"><label for="kwAdd">Job titles</label><p class="qh">Written the way companies write them.</p>
+              <textarea name="keywords" hidden></textarea><div class="chipbox" data-chips="keywords" data-add="Add a title"></div></div>
+            <div class="q g2">
               <label>City <input class="input" name="city" placeholder="Essen"></label>
-              <label>Distance from the city (km) <input class="input" name="radius_km" type="number" min="0" max="1000"></label>
-              <label>Country code <input class="input" name="country" maxlength="2" placeholder="de"></label>
+              <label>Country <select class="input" name="country"><option value="de">Germany</option><option value="at">Austria</option><option value="ch">Switzerland</option><option value="nl">Netherlands</option></select></label>
             </div>
-            <label class="check"><input type="checkbox" name="include_remote"> Also remote jobs anywhere in the country</label>
-            <div class="g2">
-              <label>Only ads from the last ... days <input class="input" name="max_age_days" type="number" min="1" max="60"></label>
-              <label>Skip titles with these words <span class="muted">One per line.</span><textarea class="input lines" name="exclude_title_words" placeholder="senior&#10;lead"></textarea></label>
-            </div>
+            <div class="q"><label for="radIn">How far from the city</label><p class="qh">Jobs farther away are left out.</p>
+              <div class="slide"><input id="radIn" name="radius_km" type="range" min="0" max="200" step="5"><output id="radOut" for="radIn"></output></div>
+              <label class="check sw"><input type="checkbox" name="include_remote"><span class="t"><b>Also show remote jobs</b><span>Anywhere in the country.</span></span></label></div>
+            <div class="q"><span class="ql" id="ageLab">How new should the ads be</span><p class="qh">Older ads often have many applicants already.</p>
+              <input name="max_age_days" type="hidden"><div class="seg" id="ageSeg" role="radiogroup" aria-labelledby="ageLab"></div></div>
+            <div class="q"><label for="exAdd">Never show titles with these words</label><p class="qh">For example senior roles or jobs outside your field.</p>
+              <textarea name="exclude_title_words" hidden></textarea><div class="chipbox neg" data-chips="exclude_title_words" data-add="Add a word"></div></div>
           </section>
 
-          <section class="box scard" id="s-sources"><h2>Job sources</h2><p class="hint">Where jobs come from. The first two work without any key. Saved keys are never shown again; leave a key box empty to keep it.</p>
+          <section class="box scard" id="s-sources"><h2>Where jobs come from</h2><p class="hint">The first two work without any key. Saved keys are never shown again; leave a key box empty to keep it.</p>
             <div class="srcrow"><label class="check sw"><input type="checkbox" name="arbeitsagentur"><span class="t"><b>Bundesagentur für Arbeit</b><span>The biggest German job board. Free, no key.</span></span></label></div>
             <div class="srcrow"><label class="check sw"><input type="checkbox" name="arbeitnow"><span class="t"><b>Arbeitnow</b><span>Many English speaking jobs in Germany. Free, no key.</span></span></label></div>
             <div class="srcrow"><label class="check sw"><input type="checkbox" name="adzuna"><span class="t"><b>Adzuna</b><span>Collects ads from many sites. Free key, about 3 minutes to get.</span></span></label>
@@ -915,15 +1159,17 @@ body.wizopen{overflow:hidden}
               <li>Add a little credit under <b>Billing</b>. A daily search usually costs a few cents.</li>
               <li>Open <b>API keys</b>, create a key, paste it below with a model name, and press <b>Save and test</b>.</li></ol></div>
             <label data-for="anthropic">Anthropic API key <span class="keyset" data-key="ANTHROPIC_API_KEY"></span><input class="input" name="ANTHROPIC_API_KEY" type="password" autocomplete="off" placeholder="sk-ant-..."></label>
-            <div class="howto" data-for="opencode"><b>OpenCode Go</b><ol><li>Copy your API key from <a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a>.</li><li>Use a chat-completions model such as <code>deepseek-v4.1-flash</code> (not a Responses or Anthropic Messages-only model).</li><li>The Go API is intended for coding agents, so access for job-search tasks may be restricted.</li></ol></div>
+            <div class="howto" data-for="opencode"><b>OpenCode Go</b>
+              <p>Use a chat completions model. Leave the address empty for the Go endpoint. Check that your plan allows this use.</p>
+              <a href="https://opencode.ai" target="_blank" rel="noopener">OpenCode</a></div>
             <label data-for="opencode">OpenCode API key <span class="keyset" data-key="OPENCODE_API_KEY"></span><input class="input" name="OPENCODE_API_KEY" type="password" autocomplete="off" placeholder="OpenCode API key"></label>
             <label data-for="openai">OpenAI API key <span class="keyset" data-key="OPENAI_API_KEY"></span><input class="input" name="OPENAI_API_KEY" type="password" autocomplete="off" placeholder="sk-..."></label>
-            <label data-for="local llamacpp vllm lmstudio ollama">Server address <span class="muted">Leave empty for the usual one.</span><input class="input" name="base_url" placeholder="http://localhost:11434"></label>
+            <label data-for="local llamacpp vllm lmstudio ollama opencode">Server address <span class="muted">Leave empty for the usual one.</span><input class="input" name="base_url" placeholder="http://localhost:11434"></label>
             <div class="btnrow" data-for="ollama lmstudio anthropic openai opencode llamacpp vllm local"><button type="button" class="btn sec" id="aiTest">Save and test</button><span id="aiTestMsg" role="status"></span></div>
             <div id="rereadBox" hidden><div class="btnrow" style="margin-top:12px;align-items:center"><span id="rereadMsg" role="status">Your profile has no jobs or projects yet. The AI can read your CV again and fill them in.</span><button type="button" class="btn sec" id="rereadBtn">Read my CV again</button></div></div>
           </section>
 
-          <section class="box scard" id="s-docs"><h2>Documents and German</h2><p class="hint">When CVs and letters are made, and in which language.</p>
+          <section class="box scard" id="s-docs"><h2>CV and letters</h2><p class="hint">When CVs and letters are made, and in which language.</p>
             <div class="g3">
               <label>My German level
                 <select class="input" name="my_german_level"><option value="">From my CV</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
@@ -932,6 +1178,7 @@ body.wizopen{overflow:hidden}
                 <select class="input" name="letter_language"><option value="auto">Automatic</option><option value="en">Always English</option><option value="de">Always German</option></select></label>
               <label>CV layout
                 <select class="input" name="cv_style"><option value="modern">Modern, dates on the right</option><option value="classic">Classic, one column</option><option value="compact">Compact, fits more on a page</option><option value="lebenslauf">Modern German Lebenslauf, ATS-friendly</option></select></label>
+              <p class="hint">Focus and education apply to the German Lebenslauf layout.</p>
               <label>CV detail
                 <select class="input" name="cv_focus"><option value="balanced">Balanced (recommended)</option><option value="full">Full work history</option><option value="concise">Concise</option></select></label>
               <label>Education detail
@@ -940,7 +1187,7 @@ body.wizopen{overflow:hidden}
             <p class="hint">Match goes from 0 to 100. Automatic writes German letters only if your German is B2 or better.</p>
           </section>
 
-          <section class="box scard" id="s-auto"><h2>Automatic search</h2><p class="hint">Search for new jobs every day without opening Stellenpilot.</p>
+          <section class="box scard" id="s-auto"><h2>Daily search</h2><p class="hint">Search for new jobs every day without opening Stellenpilot.</p>
             <label class="check sw"><input type="checkbox" name="enabled"><span class="t"><b>Search every day</b><span>The dashboard does not need to be open.</span></span></label>
             <div class="g3"><label>At <input class="input" name="time" type="time" value="08:45"></label></div>
             <p class="state" id="schedState"></p>
@@ -950,7 +1197,7 @@ body.wizopen{overflow:hidden}
             <p class="state" id="iconState"></p>
             <div class="btnrow"><button type="button" class="btn sec" id="iconBtn">Put the icon on my desktop</button></div>
           </section>
-          <div class="savebar" id="saveBar"><span id="setMsg" role="status">No changes yet.</span><button class="btn" type="submit" id="setSave">Save changes</button></div>
+          <p class="setmsg" id="setMsg" role="status"></p>
         </form>
 
         <section class="box scard" id="s-gmail" aria-labelledby="gm-h2"><h2 id="gm-h2">Email</h2>
@@ -999,37 +1246,60 @@ body.wizopen{overflow:hidden}
       <div class="upd" id="upd" role="status" hidden></div>
       <p class="runmsg" id="runMsg" role="status"></p>
       <div class="box strip" id="strip" role="status"><span class="muted">No search yet. Press Search now to find your first jobs.</span></div>
-      <section aria-labelledby="off-h">
+      <section class="hunt" id="hunt" aria-labelledby="hunt-h">
+        <div class="hhd"><h2 id="hunt-h">Your job hunt</h2><div class="hseg" id="hRange" role="group" aria-label="Range"></div><button type="button" class="hpill" id="hCmp" aria-pressed="true">Compare</button></div>
+        <div class="hbox"><div class="hkpis" id="hKpis"></div>
+          <div class="hchart"><div class="hhead" id="hHead" aria-live="polite"></div>
+            <div class="hplotw"><div class="hy" id="hY" aria-hidden="true"></div><div class="hplot" id="hPlot"></div></div>
+            <div class="hxl" aria-hidden="true"><span></span><div id="hX"></div></div></div></div>
+        <section class="hbox hcard" aria-labelledby="hfc-h"><div class="hct"><h3 id="hfc-h">When could an offer come</h3><span class="hchip" id="hFcEst">Estimate</span></div><div class="hfc" id="hFc"></div></section>
+        <div class="hgrid g75">
+          <section class="hbox hcard l" aria-labelledby="hn-h"><div class="hct"><h3 id="hn-h">Apply next <span class="hs" id="hnCnt"></span></h3><div class="hseg" id="hMode" role="group" aria-label="Order"></div></div><p class="hres" id="hNextRes" hidden></p><div id="hNext"></div><p class="hbasis" id="hNextBasis"></p></section>
+          <div class="hcol"><section class="hbox hcard" aria-labelledby="hr-h"><div class="hct"><h3 id="hr-h">Skills in demand</h3><span>Share of matches · 12 weeks</span></div><p class="hres g" id="hRiseRes" hidden></p><div id="hRise"></div></section>
+          <section class="hbox hcard" aria-labelledby="hw-h"><div class="hct"><h3 id="hw-h">Why your CV misses jobs</h3></div><p class="hmut" id="hwN" title="Jobs Stellenpilot found that scored under your match line. A job can have more than one reason."></p><div id="hWhy"></div></section></div>
+        </div>
+        <section class="hbox hcard" aria-labelledby="hg-h"><div class="hct"><h3 id="hg-h">Grow your market value</h3><span>Tick what you would learn</span></div><div class="hgrid g32" id="hGrow"></div></section>
+      </section>
+      <section aria-labelledby="off-h" id="offSec">
         <div class="sechead"><h2 id="off-h">Agent office</h2><span class="offpill" id="off-state">Loading</span></div>
         <p id="off-note"></p>
-        <div class="office" id="office" role="img" aria-label="Agent office"></div>
-      </section>
-      <section aria-labelledby="af-h" id="afSec" hidden>
-        <div class="sechead"><h2 id="af-h">Apply first</h2><span>Good matches you could lose soon</span></div>
-        <div class="box af" id="applyFirst"></div>
+        <div class="offprog" id="offProg" hidden><div class="optrack" id="offBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Search progress"><i class="opfill"></i><span class="opbot" id="offBot"><b id="offEta"></b><svg viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="run"><g class="fig"><circle cx="19" cy="6" r="4"/><path d="M18 10 14 24"/><path class="a1" d="M16.6 14 21 19l3.5-3"/><path class="a2" d="M16.6 14 12 18.5 8.5 16.5"/><path class="l1" d="M14 24l4.5 7-2 7"/><path class="l2" d="M14 24l-4 7-5 3.5"/></g></g><g class="dust" stroke="none" fill="currentColor"><circle cx="9" cy="38" r="1.8"/><circle cx="6" cy="37" r="1.3"/></g><g class="sweat" stroke="none" fill="currentColor"><path d="M12 1c1.6 2 1.6 3.6 0 4-1.6-.4-1.6-2 0-4z"/><path d="M9 6c1.2 1.5 1.2 2.7 0 3-1.2-.3-1.2-1.5 0-3z"/></g></svg></span><ol class="opsteps" id="offSteps"><li data-s="collect" style="left:25%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></i><span>Sources</span></li><li data-s="score" style="left:50%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><span>Scoring</span></li><li data-s="tailor" style="left:85%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></i><span>CV + letters</span></li><li data-s="gmail" style="left:100%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span>Email</span></li></ol></div></div>
+        <div class="offwrap"><div class="office" id="office" role="img" aria-label="Agent office"></div><aside class="lv-paper" id="lvPaper" aria-hidden="true"></aside></div>
+        <div class="lv-cnt" id="lvCnt"></div>
+        <div class="lv-src" id="lvSrc"></div>
       </section>
       <section aria-labelledby="ready-h">
         <div class="sechead"><h2 id="ready-h">Ready to apply</h2><span>Read your documents, then send them yourself</span></div>
         <div id="ready"></div>
       </section>
-      <div class="two">
-        <section aria-labelledby="soon-h"><div class="sechead"><h2 id="soon-h">Coming up</h2></div><div id="soon"></div></section>
+      <section aria-labelledby="soon-h"><div class="sechead"><h2 id="soon-h">Coming up</h2></div><div id="soon"></div></section>
+      <section aria-labelledby="sw-h" id="swSec" hidden>
+        <div class="sechead"><h2 id="sw-h">Review new jobs</h2><span id="swCnt"></span></div>
+        <div class="swd">
+          <div class="sw-prog" id="swProg" aria-hidden="true"></div>
+          <div class="sw-deck" id="swDeck" tabindex="0" aria-label="Job cards. Right arrow if you like the job, left arrow if not."></div>
+          <div class="sw-hint" id="swHint" aria-hidden="true"><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Not for me</span><span class="y">I like it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+          <div class="sw-btns"><button type="button" class="sw-rb" id="swNo" aria-label="Not for me"></button><button type="button" class="sw-rb u" id="swUndo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" class="sw-rb" id="swYes" aria-label="I like this job"></button></div>
+          <div class="sw-why" id="swWhy"></div>
+          <p class="sw-msg" id="swMsg" role="status" aria-atomic="true"></p>
+        </div>
+      </section>
+      <section class="hunt2" id="hunt2" aria-label="Your applications and the market">
+        <section class="hbox hcard l" aria-labelledby="ha-h"><div class="hct"><h3 id="ha-h">Applications ranked <span class="hs" id="haCnt"></span></h3><div class="hseg" id="hSort" role="group" aria-label="Rank by"></div></div><ol class="happs" id="hApps"></ol></section>
+        <div class="hgrid">
+          <section class="hbox hcard" aria-labelledby="hf-h"><div class="hct"><h3 id="hf-h">Where applications stop</h3></div><ol class="hfun" id="hFun" role="img"></ol></section>
+          <section class="hbox hcard" aria-labelledby="hde-h"><div class="hct"><h3 id="hde-h">German asked for</h3><span id="hDeMe"></span></div><div id="hDe"></div></section>
+        </div>
+        <section class="hbox hcard l" aria-labelledby="hbr-h"><div class="hct"><h3 id="hbr-h">Breakdown</h3><div class="htabs" id="hTabs" role="tablist" aria-label="Break down by"></div></div><p class="hres" id="hBrRes" hidden></p><div id="hBr" role="table" aria-label="Breakdown"></div></section>
+        <section class="hbox hcard" aria-labelledby="hp-h"><div class="hct"><h3 id="hp-h">When jobs are posted</h3><span>Matches</span></div><div class="hheat" id="hHeat"></div></section>
+      </section>
+      <details class="history more" id="moreSec"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>More</span><span class="cnt">Newest matches</span></summary>
         <section aria-labelledby="new-h"><div class="sechead"><h2 id="new-h">Newest matches</h2><a href="#jobs" id="seeAll"></a></div><div class="box rows" id="fresh"></div></section>
-      </div>
       <section aria-labelledby="today-h" id="todaySec" hidden>
         <div class="sechead"><h2 id="today-h">Also needs a look</h2><span id="today-count"></span></div>
         <div class="panel" id="today"></div>
       </section>
-      <section aria-labelledby="ins-h">
-        <div class="sechead"><h2 id="ins-h">Insights</h2><span>What works and what to learn next</span></div>
-        <div class="insights ins">
-          <article class="panel ic c-wide" style="--i:0"><header class="ih"><div><h3>Where your applications stop</h3></div></header><div id="diag"></div></article>
-          <article class="panel ic" style="--i:1"><header class="ih"><div><h3>Hidden German</h3></div></header><div id="deRing"></div></article>
-          <article class="panel ic c-wide" style="--i:2"><header class="ih"><div><h3>What to learn next</h3><p class="hint">Jobs from the last 90 days this skill would lift over your match line.</p></div></header><div id="gapsBox"></div></article>
-          <article class="panel ic wk" style="--i:3"><header class="ih"><div><h3>Weekly summary</h3></div></header><div id="weekly"><p class="muted">The first weekly summary arrives on Sunday evening.</p></div></article>
-          <article class="panel ic c-full" style="--i:4"><header class="ih"><div><h3>Reply rate by channel</h3><p class="hint">Replies count interviews, offers and rejections out of applications sent.</p></div></header><div id="chan"></div></article>
-        </div>
-      </section>
+      </details>
       <details class="history"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Search history</span><span class="cnt" id="runsCount"></span></summary>
         <div class="runs"><table>
           <thead><tr><th>When</th><th>Found</th><th>Shortlisted</th><th>Docs</th><th>Gmail</th><th>Notes</th></tr></thead>
@@ -1086,7 +1356,7 @@ body.wizopen{overflow:hidden}
     </section>
   </main>
 </div>
-<div class="wiz" id="setup" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
+<dialog class="wiz" id="setup" aria-labelledby="wTitle">
   <div class="wtop">
     <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 20l8-4 8 4z"/></svg></span><b>Stellenpilot</b></div>
     <div class="right"><div class="wlang" role="group" aria-label="Language" id="wLang"><button type="button" data-lang="en" lang="en" translate="no">English</button><button type="button" data-lang="de" lang="de" translate="no">Deutsch</button></div><span id="wCount">Step 1 of 4</span><button class="linkbtn" type="button" id="wLater">Finish later</button></div>
@@ -1186,9 +1456,10 @@ body.wizopen{overflow:hidden}
     </div>
   </div>
   <p class="wfoot">Stellenpilot never applies for you and never contacts companies.</p>
-</div>
+</dialog>
+<div class="eline" id="eline" role="alert" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><p id="elineTx"></p><button type="button" class="btn sec" id="elineFix">Try again</button><button type="button" class="x" id="elineX" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="toast" id="toast" hidden></div>
-<div class="mkov" id="mockOv" role="dialog" aria-modal="true" aria-label="Mock interview" hidden><div class="mkbox" id="mockBox"></div></div>
+<dialog class="mkov" id="mockOv" aria-label="Mock interview"><div class="mkbox" id="mockBox"></div></dialog>
 <footer class="credits">Job data from <a href="https://www.arbeitsagentur.de/jobsuche/" target="_blank" rel="noopener">Bundesagentur für Arbeit</a>, <a href="https://www.arbeitnow.com" target="_blank" rel="noopener">Arbeitnow</a>, <a href="https://www.adzuna.de" target="_blank" rel="noopener">The Adzuna API</a>, <a href="https://theirstack.com" target="_blank" rel="noopener">TheirStack</a>, <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://www.workingstudentjobs.de" target="_blank" rel="noopener">workingstudentjobs.de</a> and <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, depending on which sources you enable.</footer>
 
 <script>
@@ -1203,11 +1474,46 @@ const LANG=UI_CHOICE==="de"||(UI_CHOICE==="auto"&&/^de\b/i.test(navigator.langua
 document.documentElement.lang=LANG;
 const LOC=LANG==="de"?"de-DE":"en-GB";
 const DE={
+"OpenCode Go (API key)":"OpenCode Go (API-Schlüssel)",
+"OpenCode API key":"OpenCode-API-Schlüssel",
+"Use a chat completions model. Leave the address empty for the Go endpoint. Check that your plan allows this use.":"Verwende ein Modell für Chat Completions. Für den Go-Endpunkt bleibt die Adresse leer. Prüfe, ob dein Tarif diese Nutzung erlaubt.",
+"Focus and education apply to the German Lebenslauf layout.":"Fokus und Ausbildung gelten für das deutsche Lebenslauf-Layout.",
+"Modern German Lebenslauf, ATS-friendly":"Moderner deutscher Lebenslauf, für Bewerbungsportale geeignet",
+"CV detail":"Lebenslauf-Fokus",
+"Education detail":"Ausbildung",
+"Balanced (recommended)":"Ausgewogen (empfohlen)",
+"Full work history":"Alle Berufsstationen",
+"Concise":"Kurzfassung",
+"Compact, keep all":"Kompakt, alle Einträge",
+"Expanded, keep all":"Ausführlich, alle Einträge",
+"Only completed qualifications":"Nur abgeschlossene Ausbildungen",
+"RoWe90 releases and update notes":"RoWe90-Versionen und Update-Hinweise",
+"Docker deployment":"Docker-Installation",
+"Desktop installation":"Desktop-Installation",
+"Unraid scheduler active daily at {x}.":"Die Unraid-Suche läuft täglich um {x} Uhr.",
+"Unraid scheduler inactive. Enable the scheduler profile in Compose.":"Die Unraid-Suche ist aus. Aktiviere das Profil scheduler in Compose.",
+"CV (DOCX)":"Lebenslauf (DOCX)",
+"Cover letter (DOCX)":"Anschreiben (DOCX)",
+"Open folder / ZIP":"Ordner öffnen / ZIP",
+"Downloading documents as ZIP":"ZIP mit Bewerbungsunterlagen wird heruntergeladen",
+"Downloading document":"Dokument wird heruntergeladen",
+"Opening document":"Dokument wird geöffnet",
+"Checking the documents":"Unterlagen werden geprüft",
+"Document check passed":"Dokumentenprüfung bestanden",
+"Document check failed":"Dokumentenprüfung fehlgeschlagen",
+"Back up your data and check the fork release notes before updating.":"Sichere deine Daten und lies vor dem Update die Versionshinweise des Forks.",
+"Show the fork command. Docker only pulls the image.":"Befehl für den Fork anzeigen. Docker lädt nur das Image herunter.",
+"Release {v}":"Version {v}",
+"A search is already running.":"Eine Suche läuft bereits.",
+"OpenCode Go needs an API key. Enter OPENCODE_API_KEY in Settings under AI.":"Hinterlege den OpenCode-API-Schlüssel in den KI-Einstellungen.",
+"Applications a week":"Bewerbungen pro Woche","Best fit for your CV":"Passt am besten zu deinem Lebenslauf","By match":"Nach Passung","Clear fall":"Klar fallend","Clear rise":"Klar steigend","Few applications means a wide range":"Wenige Bewerbungen heißt große Spanne","For you":"Für dich","How likely you keep it, from your swipes":"Wie wahrscheinlich du ihn behältst, aus deinen Wischgesten","Learned from {n} swipes: {l} kept, {p} passed":"Gelernt aus {n} Bewertungen: {l} behalten, {p} aussortiert","Like {n} you kept: {f}":"Wie {n}, die du behalten hast: {f}","Most likely":"Am wahrscheinlichsten","Most replies":"Die meisten Antworten","Needs 8 likes and 8 passes in Review new jobs. You have {l} and {p}.":"Braucht 8 Likes und 8 Absagen bei Neue Jobs prüfen. Du hast {l} und {p}.","No skill is clearly rising yet":"Noch steigt keine Fähigkeit klar","Order":"Reihenfolge","Rising now":"Steigt gerade","Share of matches · 12 weeks":"Anteil der Treffer · 12 Wochen","Skills in demand":"Gefragte Fähigkeiten","Skills in demand needs 6 weeks with matches.":"Gefragte Fähigkeiten braucht 6 Wochen mit Treffern.","Sorted by how well your CV fits":"Sortiert danach, wie gut dein Lebenslauf passt","Steady":"Gleichbleibend","The forecast needs 10 sent applications. You have {n}.":"Die Prognose braucht 10 verschickte Bewerbungen. Du hast {n}.","Too early":"Zu früh","Top pick for you":"Top Tipp für dich","Weeks until a first offer: most likely {m}, likely {a} to {b}":"Wochen bis zu einem ersten Angebot: am wahrscheinlichsten {m}, wahrscheinlich {a} bis {b}","When could an offer come":"Wann könnte ein Angebot kommen","You passed {n} like this: {f}":"Du hast {n} ähnliche aussortiert: {f}","likely {a} to {b} weeks":"wahrscheinlich {a} bis {b} Wochen","more German than you have":"mehr Deutsch als du hast","needs {s}":"braucht {s}","now":"jetzt","weeks":"Wochen","your average {p}":"dein Durchschnitt {p}","your pace now: {n}":"dein Tempo jetzt: {n}","{n} waiting":"{n} warten","{n} weeks later than at your pace":"{n} Wochen später als bei deinem Tempo","{n} weeks sooner than at your pace":"{n} Wochen früher als bei deinem Tempo","{n} wk":"{n} Wo.","{r} replies of {a} applications. Few applications pull the rate toward your average of {p}.":"{r} Antworten auf {a} Bewerbungen. Wenige Bewerbungen ziehen die Quote zu deinem Durchschnitt von {p}.","{r} simulated job hunts from your pace and your funnel ({s} sent, {i} interviews, {o} offers). Until 3 interviews have an answer, an offer rate of about 25% per interview is assumed.":"{r} simulierte Jobsuchen aus deinem Tempo und deinem Trichter ({s} verschickt, {i} Gespräche, {o} Angebote). Bis 3 Gespräche eine Antwort haben, wird eine Angebotsquote von etwa 25% pro Gespräch angenommen.","{s}: in {a}% of matches this week, {b}% 12 weeks ago":"{s}: in {a}% der Treffer diese Woche, {b}% vor 12 Wochen",
+"Interviews from applications sent in this range":"Gespräche aus Bewerbungen, die in diesem Zeitraum verschickt wurden","Average score of every job found":"Durchschnittliche Bewertung aller gefundenen Jobs","Copy follow-up":"Nachfrage kopieren","Estimate":"Schätzung","From the gaps in jobs of the last 90 days. Overlap between skills is taken out.":"Aus den Lücken in Jobs der letzten 90 Tage. Überschneidungen zwischen Fähigkeiten sind herausgerechnet.","Jobs a week each would lift over your line":"Jobs pro Woche, die jede über deine Linie heben würde","Jobs at or over your match line of {m}. This week is not finished.":"Jobs ab deiner Passungslinie von {m}. Diese Woche ist noch nicht vorbei.","Match score":"Passung","Matches":"Treffer","Matches a week":"Treffer pro Woche","No matches in this range yet.":"In diesem Zeitraum noch keine Treffer.","No new match over your line right now. The next search adds them here.":"Gerade kein neuer Treffer über deiner Linie. Die nächste Suche fügt sie hier hinzu.","No single skill would lift a job over your line yet.":"Noch keine einzelne Fähigkeit würde einen Job über deine Linie heben.","Open Settings":"Einstellungen öffnen","Period before":"Zeitraum davor","Reply":"Antwort","Skills to learn":"Fähigkeiten zum Lernen","This period":"Dieser Zeitraum","Too few jobs under your line in this range to tell.":"Zu wenige Jobs unter deiner Linie in diesem Zeitraum, um etwas zu sagen.","Week of {d}":"Woche vom {d}","You: {l}":"Du: {l}","above":"darüber","not finished":"nicht abgeschlossen","now {n}":"jetzt {n}","pts":"Pkt.","top {k} of {n}":"Top {k} von {n}","vs before":"zum Zeitraum davor","was {n}":"vorher {n}","within your level":"in deinem Niveau","{c} of {n} jobs":"{c} von {n} Jobs","{n} d":"{n} T","{n} jobs under your line":"{n} Jobs unter deiner Linie","{n} waiting · by match":"{n} warten · nach Passung","{n} weeks":"{n} Wochen","{r} replies of {a} applications":"{r} Antworten auf {a} Bewerbungen","{r} replies out of {a} applications":"{r} Antworten auf {a} Bewerbungen","New matches":"Neue Treffer","Reply rate":"Antwortquote","Average match":"Durchschnittliche Passung","Interviews":"Gespräche","Replied":"Geantwortet","A1–A2":"A1–A2","B1":"B1","B2":"B2","C1–C2":"C1–C2","Job type":"Jobart","Internship":"Praktikum","Part time":"Teilzeit","Stage":"Stufe","Waiting":"Wartezeit","Your job hunt":"Deine Jobsuche","Apply next":"Als Nächstes bewerben","Why your CV misses jobs":"Warum dein Lebenslauf Jobs verpasst","Grow your market value":"Steigere deinen Marktwert","Tick what you would learn":"Hake an, was du lernen würdest","Applications ranked":"Bewerbungen im Ranking","Where applications stop":"Wo Bewerbungen stehen bleiben","German asked for":"Verlangtes Deutsch","Breakdown":"Aufschlüsselung","When jobs are posted":"Wann Jobs erscheinen","Compare":"Vergleichen","Range":"Zeitraum","Rank by":"Sortieren nach","Break down by":"Aufschlüsseln nach","Jobs Stellenpilot found that scored under your match line. A job can have more than one reason.":"Jobs, die Stellenpilot gefunden hat und die unter deiner Passungslinie lagen. Ein Job kann mehrere Gründe haben.",
+"Cannot reach Stellenpilot. It may have closed; start it again.":"Stellenpilot ist nicht erreichbar. Vielleicht wurde es geschlossen; starte es neu.","Something went wrong":"Etwas ist schiefgelaufen",
 // navigation and page heads
-"Home":"Start","Applications":"Bewerbungen","My CV":"Mein Lebenslauf","Settings":"Einstellungen",
+"Home":"Start","Today":"Heute","More":"Mehr","Newest matches, insights":"Neueste Treffer, Einblicke","Searching now":"Suche läuft","Starting the daily search":"Die tägliche Suche startet","Watch live":"Live zusehen","Searching":"Suche","searching":"sucht","new job":"neuer Job","new jobs":"neue Jobs","Asking {n} job sources":"Fragt {n} Jobquellen","{s} did not answer":"{s} hat nicht geantwortet","{s}: {n} jobs":"{s}: {n} Jobs","{s}: 1 job":"{s}: 1 Job","Shortlist {n}":"Auswahl {n}","Not a match {n}":"Passt nicht {n}","{n} jobs found in {s} sources":"{n} Jobs in {s} Quellen gefunden","{n} not reached":"{n} nicht erreicht","Review new jobs":"Neue Jobs ansehen","Swipe right if you like it, left if not.":"Wische nach rechts, wenn dir der Job gefällt, sonst nach links.","Job cards. Right arrow if you like the job, left arrow if not.":"Jobkarten. Pfeil rechts, wenn dir der Job gefällt, Pfeil links, wenn nicht.","I like this job":"Dieser Job gefällt mir","Undo":"Rückgängig","{a} of {b}":"{a} von {b}","German {l}":"Deutsch {l}","CV and cover letter ready":"Lebenslauf und Anschreiben fertig","{a} liked, {b} passed":"{a} gefallen dir, {b} nicht","The next AI scoring learns from these choices.":"Die nächste KI Bewertung lernt aus dieser Auswahl.","Your choices are saved. The scoring uses them once an AI model is set up in Settings.":"Deine Auswahl ist gespeichert. Die Bewertung nutzt sie, sobald in den Einstellungen ein KI Modell eingerichtet ist.","{c}: your CV and cover letter are under Ready to apply.":"{c}: Lebenslauf und Anschreiben findest du unter Bereit zum Bewerben.","{c}: noted as a job you like.":"{c}: als Job gemerkt, der dir gefällt.","{c}: noted as not for you.":"{c}: als nicht passend gemerkt.","Why not {c}? You can skip this.":"Warum nicht {c}? Du kannst das überspringen.","Too far":"Zu weit weg","Needs German":"Braucht Deutsch","Wrong role":"Falsche Stelle","Pay too low":"Zu wenig Gehalt","Not this company":"Nicht diese Firma","Got it. The AI scoring takes that into account from the next search.":"Verstanden. Die KI Bewertung berücksichtigt das ab der nächsten Suche.","Got it, saved.":"Verstanden, gespeichert.","Back to {c}.":"Zurück zu {c}.","Replay":"Noch einmal ansehen","Live search":"Suche live","Shortlist":"Auswahl","This letter names only tools and numbers your CV shows.":"Dieses Anschreiben nennt nur Werkzeuge und Zahlen, die dein Lebenslauf zeigt.","Not a match":"Passt nicht","Reading the ad":"Liest die Anzeige","Company watchlist":"Firmen Watchlist","Asking your job sources for new jobs":"Fragt deine Jobquellen nach neuen Jobs","Searching {n} sources":"Durchsucht {n} Quellen","{s}: {n} jobs found":"{s}: {n} Jobs gefunden","Reading {a} at {b}":"Liest {a} bei {b}","Checking your CV":"Vergleicht mit deinem Lebenslauf","Scoring the match":"Bewertet die Passung","{a} at {b}: {m}% match, shortlisted":"{a} bei {b}: {m}% Passung, in der Auswahl","{a} at {b}: {m}% match":"{a} bei {b}: {m}% Passung","Documents {a} of {b}":"Unterlagen {a} von {b}","Writing your CV and cover letter":"Schreibt Lebenslauf und Anschreiben","Writing your CV and cover letter for {b}":"Schreibt Lebenslauf und Anschreiben für {b}","Writing the cover letter":"Schreibt das Anschreiben","Writing the letter again":"Schreibt das Anschreiben neu","Not in your CV: {x}":"Steht nicht in deinem Lebenslauf: {x}","Backed by your CV:":"Durch deinen Lebenslauf belegt:","The truth guard stopped this draft":"Die Wahrheitsprüfung hat diesen Entwurf gestoppt","The draft named things your CV does not show ({x}), so it is not used.":"Der Entwurf nennt Dinge, die dein Lebenslauf nicht zeigt ({x}), deshalb wird er nicht verwendet.","Truth checked":"Wahrheit geprüft","Letter ready":"Anschreiben fertig","Template letter":"Vorlage","A safe template letter is used instead":"Stattdessen wird eine sichere Vorlage verwendet","CV and cover letter ready for {b}":"Lebenslauf und Anschreiben für {b} sind fertig","Reply from {b}":"Antwort von {b}","Moved to {s}":"Verschoben nach {s}","{a} new jobs, {b} shortlisted, {c} documents made":"{a} neue Jobs, {b} in der Auswahl, {c} Unterlagen erstellt","Applications":"Bewerbungen","My CV":"Mein Lebenslauf","Settings":"Einstellungen",
 "Automatic search off":"Automatische Suche aus","Automatic search on":"Automatische Suche an","Every day at {x}":"Jeden Tag um {x}",
 "Turn it on in Settings":"In den Einstellungen einschalten","Run setup again":"Einrichtung erneut starten","Report a bug":"Fehler melden","Star on GitHub":"Stern auf GitHub geben",
-"Main":"Hauptmenü","Language":"Sprache",
+"Main":"Hauptmenü","1 job title near {c}":"1 Jobtitel bei {c}","Connected":"Verbunden","On":"An","Switched on here, but the task is missing on your computer. Switch it off and on again to create it.":"Hier eingeschaltet, aber die Aufgabe fehlt auf deinem Computer. Schalte sie aus und wieder ein, um sie neu anzulegen.","Changes save by themselves.":"Änderungen werden von selbst gespeichert.","What I'm looking for":"Was ich suche","Stellenpilot searches for these jobs every time.":"Nach diesen Jobs sucht Stellenpilot jedes Mal.","Written the way companies write them.":"So geschrieben, wie Firmen sie schreiben.","Country":"Land","Germany":"Deutschland","Austria":"Österreich","Switzerland":"Schweiz","Netherlands":"Niederlande","How far from the city":"Wie weit von der Stadt entfernt","Jobs farther away are left out.":"Jobs, die weiter weg sind, werden weggelassen.","Also show remote jobs":"Auch Remote Jobs zeigen","Anywhere in the country.":"Überall im Land.","How new should the ads be":"Wie neu sollen die Anzeigen sein","Older ads often have many applicants already.":"Ältere Anzeigen haben oft schon viele Bewerbungen.","Never show titles with these words":"Titel mit diesen Wörtern nie zeigen","For example senior roles or jobs outside your field.":"Zum Beispiel Senior Stellen oder Jobs außerhalb deines Fachs.","Add a title":"Titel hinzufügen","Add a word":"Wort hinzufügen","Remove {x}":"{x} entfernen","Where jobs come from":"Woher die Jobs kommen","CV and letters":"Lebenslauf und Anschreiben","Daily search":"Tägliche Suche","App":"App","AI":"KI","Saving…":"Wird gespeichert…","{n} job titles near {c}":"{n} Jobtitel bei {c}","{a} of {b} sources on":"{a} von {b} Quellen an","Not switched on":"Nicht eingeschaltet","Off":"Aus","Not connected":"Nicht verbunden","Language, updates, desktop icon":"Sprache, Updates, Desktop Symbol","3 days":"3 Tage","1 week":"1 Woche","2 weeks":"2 Wochen","1 month":"1 Monat","{n} days":"{n} Tage","Language":"Sprache",
 // My CV
 "Every score, CV and cover letter is made from this. Nothing else is ever added.":"Jede Bewertung, jeder Lebenslauf und jedes Anschreiben entsteht daraus. Nichts anderes wird je hinzugefügt.",
 "Upload a new CV":"Neuen Lebenslauf hochladen","Check these before saving":"Prüfe das vor dem Speichern","Your CV text, to copy from":"Dein Lebenslauftext zum Kopieren",
@@ -1241,7 +1547,7 @@ const DE={
 "What you are looking for and where.":"Was du suchst und wo.","Job titles":"Jobtitel","One per line, written the way companies write them.":"Einer pro Zeile, so geschrieben, wie Firmen sie schreiben.",
 "Distance from the city (km)":"Entfernung zur Stadt (km)","Country code":"Ländercode","Also remote jobs anywhere in the country":"Auch Remote Jobs im ganzen Land",
 "Only ads from the last ... days":"Nur Anzeigen der letzten ... Tage","Skip titles with these words":"Titel mit diesen Wörtern überspringen",
-"Where jobs come from. The first two work without any key. Saved keys are never shown again; leave a key box empty to keep it.":"Woher die Jobs kommen. Die ersten zwei gehen ohne Schlüssel. Gespeicherte Schlüssel werden nie wieder angezeigt; lass ein Feld leer, um den Schlüssel zu behalten.",
+"The first two work without any key. Saved keys are never shown again; leave a key box empty to keep it.":"Woher die Jobs kommen. Die ersten zwei gehen ohne Schlüssel. Gespeicherte Schlüssel werden nie wieder angezeigt; lass ein Feld leer, um den Schlüssel zu behalten.",
 "The biggest German job board. Free, no key.":"Die größte deutsche Jobbörse. Kostenlos, ohne Schlüssel.","Many English speaking jobs in Germany. Free, no key.":"Viele englischsprachige Jobs in Deutschland. Kostenlos, ohne Schlüssel.",
 "Collects ads from many sites. Free key, about 3 minutes to get.":"Sammelt Anzeigen von vielen Seiten. Kostenloser Schlüssel, in etwa 3 Minuten erstellt.",
 "How to get your free Adzuna keys":"So bekommst du deine kostenlosen Adzuna Schlüssel","Open":"Öffne",
@@ -1320,7 +1626,7 @@ const DE={
 "About twice as fast, simpler writing. For older computers or 8 GB of memory.":"Etwa doppelt so schnell, schreibt einfacher. Für ältere Computer oder 8 GB Arbeitsspeicher.","✓ Downloaded":"✓ Heruntergeladen",
 "Downloading the AI engine":"Die KI Engine wird heruntergeladen","Unpacking the engine":"Die Engine wird entpackt","Downloading the AI model":"Das KI Modell wird heruntergeladen",": {a} of {b} MB":": {a} von {b} MB",
 "You can keep using Stellenpilot.":"Du kannst Stellenpilot weiter nutzen.","✓ Ready. It starts by itself when a search needs it.":"✓ Bereit. Sie startet von selbst, wenn eine Suche sie braucht.",
-"Test speed":"Tempo testen","Remove the AI files":"KI Dateien entfernen","Download ({n} GB)":"Herunterladen ({n} GB)",
+"Test speed":"Tempo testen","Remove the AI files":"KI Dateien entfernen","Download ({n} GB)":"Herunterladen ({n} GB)","Try again ({n} GB)":"Noch einmal versuchen ({n} GB)","It continues where it stopped.":"Der Download macht dort weiter, wo er aufgehört hat.","Or download it in your browser":"Oder lade die Datei im Browser herunter","Leave it in your Downloads folder, then press Try again. Stellenpilot checks the file and uses it.":"Lass sie im Ordner Downloads und klicke dann auf Noch einmal versuchen. Stellenpilot prüft die Datei und verwendet sie.",
 "Downloaded once from llama.cpp on GitHub and Qwen on Hugging Face, then everything runs offline.":"Einmal von llama.cpp auf GitHub und Qwen auf Hugging Face geladen, danach läuft alles offline.",
 "Starting the AI and measuring. The first start can take a minute…":"Die KI startet und misst. Der erste Start kann eine Minute dauern…",
 "On this computer: about <b>{a} seconds</b> to score a job and <b>{b} minutes</b> for a CV with cover letter. A daily search takes about <b>{c} minutes</b>.":"Auf diesem Computer: etwa <b>{a} Sekunden</b>, um einen Job zu bewerten, und <b>{b} Minuten</b> für einen Lebenslauf mit Anschreiben. Eine tägliche Suche dauert etwa <b>{c} Minuten</b>.",
@@ -1377,7 +1683,7 @@ const DE={
 "You answered {a} of {b}.":"Du hast {a} von {b} beantwortet.","Saved with this job, so you can come back before the interview":"Beim Job gespeichert, damit du vor dem Gespräch zurückkommen kannst","Practise the weak ones":"Die schwachen üben","Close":"Schließen",
 "Good start. Keep going.":"Guter Anfang. Weiter so.","Good. Add a concrete result.":"Gut. Nenn ein konkretes Ergebnis.","Strong answer.":"Starke Antwort.","Good.":"Gut.","Write an answer first.":"Schreib zuerst eine Antwort.",
 "Connect Gmail and interview invites show up here on their own.":"Verbinde Gmail, dann erscheinen Einladungen zu Gesprächen hier von selbst.",
-"Rate this match":"Diesen Treffer bewerten","Is this a good match for you?":"Passt dieser Job zu dir?","Yes":"Ja","Not for me":"Nicht für mich",
+"Rate this match":"Diesen Treffer bewerten","Is this a good match for you?":"Passt dieser Job zu dir?","Yes":"Ja","Not for me":"Nicht für mich","Done!":"Fertig!","Sources":"Quellen","Scoring":"Bewertung","less than a minute left":"noch weniger als eine Minute","about {n} min left":"noch etwa {n} Min.","Search progress":"Fortschritt der Suche","I like it":"Gefällt mir",
 "Contact person, salary, what they said on the phone":"Ansprechperson, Gehalt, was am Telefon gesagt wurde","Marked applied on Home":"Auf der Startseite als beworben markiert",
 "You can view this board but not change it":"Du kannst diese Übersicht ansehen, aber nicht ändern","Could not save. Try again in a moment.":"Speichern ging nicht. Versuch es gleich noch einmal.",
 "Marked as a good match":"Als guter Treffer markiert","Marked as not for you":"Als nicht passend markiert","Rating removed":"Bewertung entfernt","Moved to Applications":"Zu Bewerbungen verschoben",
@@ -1499,7 +1805,7 @@ const DE_RX=[
  [/^nothing answers at (\S+)\. Start the model server, then test again\.(.*)$/,"Unter $1 antwortet nichts. Starte den Modellserver und teste dann erneut.$2"],
  [/^(\S+) at (\S+), model (.+) ready$/,"$1 unter $2, Modell $3 bereit"],
  [/^(\S+) is running, but model '(.+)' is not installed\. Available: (.*?)\.(?: Run: (.+))?$/,(m,p,mod,av,run)=>`${p} läuft, aber das Modell '${mod}' ist nicht installiert. Verfügbar: ${av==="none"?"keins":av}.`+(run?` Führe aus: ${run}`:"")],
- [/^Searching (.+)$/,"Durchsucht $1"],[/^Scoring (\d+) new jobs against your CV$/,"$1 neue Jobs werden mit deinem Lebenslauf verglichen"],
+ [/^Searching (.+)$/,"Durchsucht $1"],[/^Could not download the AI (engine|model)\. The download from (.+?) started but the connection kept dropping\..*$/,"Die KI konnte nicht geladen werden. Der Download von $2 hat begonnen, aber die Verbindung ist immer wieder abgebrochen. Klicke auf Noch einmal versuchen, der Download macht dort weiter, wo er aufgehört hat."],[/^Could not download the AI (engine|model)\. Your internet works, but this network cannot reach (.+?)\. .*$/,"Die KI konnte nicht geladen werden. Dein Internet funktioniert, aber dieses Netz erreicht $2 nicht. Eine Firewall, ein VPN, ein Virenschutz oder das Netz selbst blockiert die Seite. Nimm ein anderes Netz wie einen Handy Hotspot, schalte dein VPN aus oder ein, oder lade die Datei im Browser herunter."],[/^Could not download the AI (engine|model)\. This computer is not connected to the internet.*$/,"Die KI konnte nicht geladen werden. Dieser Computer ist gerade nicht mit dem Internet verbunden. Prüfe WLAN oder Netzwerkkabel und klicke dann auf Noch einmal versuchen."],[/^Scoring (\d+) new jobs against your CV$/,"$1 neue Jobs werden mit deinem Lebenslauf verglichen"],
  [/^Scoring (\d+) new jobs; the AI reads the (\d+) most promising$/,"$1 neue Jobs werden bewertet; die KI liest die $2 vielversprechendsten"],
  [/^Scoring new jobs with the AI on this computer \((\d+) of (\d+)\)$/,"Neue Jobs werden mit der KI auf diesem Computer bewertet ($1 von $2)"],
  [/^Tailoring CV (\d+) of (\d+): (.+)$/,"Lebenslauf $1 von $2 wird angepasst: $3"],[/^Preparing your (.+) interview$/,"Dein Gespräch bei $1 wird vorbereitet"]];
@@ -1635,7 +1941,7 @@ function renderDetail(){
     </div>`:""}
     ${m>0?payCard(j):""}
     ${j.summaryEn?`<details class="xtra"><summary>English summary of this German ad</summary><div class="prepbody"><p>${esc(j.summaryEn)}</p></div></details>`:""}
-    ${m>0?`<div><h3>Your documents</h3>${j.folder?`<div class="btnrow"><button class="btn sec" data-doc="cv" data-id="${esc(j._id)}">Open CV</button><button class="btn sec" data-doc="letter" data-id="${esc(j._id)}">Open cover letter</button><button class="linkbtn" data-open-folder="${esc(j._id)}">Open folder</button></div>`
+    ${m>0?`<div><h3>Your documents</h3>${j.folder?`<div class="btnrow"><button class="btn sec" data-doc="cv" data-id="${esc(j._id)}">Open CV</button><button class="btn sec" data-doc="letter" data-id="${esc(j._id)}">Open cover letter</button><button class="btn sec" data-doc="cv-docx" data-id="${esc(j._id)}">CV (DOCX)</button><button class="btn sec" data-doc="letter-docx" data-id="${esc(j._id)}">Cover letter (DOCX)</button><button class="linkbtn" data-open-folder="${esc(j._id)}">Open folder / ZIP</button></div>`
       :`<div class="btnrow"><button class="btn sec" data-make="${esc(j._id)}" ${dis}>Make CV and cover letter</button></div><p class="small" style="margin-top:6px">Takes a few seconds, or a minute or two with a local AI.</p>`}</div>`:""}
     ${m>0||j.prep?prepCard(j):""}
     <div class="dfoot"><label>Status <select class="status input" data-id="${esc(j._id)}" aria-label="Status for ${esc(j.title)}" ${dis}>${STAGES.map(([k,l])=>`<option value="${k}" ${j.status===k?"selected":""}>${l}</option>`).join("")}</select></label>
@@ -1655,10 +1961,11 @@ function renderRuns(){
 function renderStrip(run){
   const r=[...runs].sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0],el=$("strip");
   const ok=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
-  if(run&&run.running){el.innerHTML=`<span class="ok run">Searching now. This takes a few minutes, watch the office below.</span>`;return}
+  const o=officeState();
+  if(run&&run.running||o.st!=="break"&&!o.warn&&!localGmail){el.innerHTML=`<span class="ok run">${t("Searching now")}</span><span>${esc(o.st==="break"?t("Starting the daily search"):o.note)}</span><button type="button" class="linkbtn" data-watch>${t("Watch live")}</button>`;return}
   if(!r)return;
   const today=r.date===new Date().toLocaleDateString("en-CA");
-  el.innerHTML=`<span class="ok">${ok}${today?"Today's search is done":"Last search "+esc(fmtDate(r.date))}</span><span>${esc(r.found??0)} jobs checked</span><span>${esc(r.shortlisted??0)} good matches</span><span>${esc(r.docsMade??0)} CVs and letters made</span>${Number(r.gmailUpdates)?`<span>${esc(r.gmailUpdates)} update${Number(r.gmailUpdates)>1?"s":""} from Gmail</span>`:""}`;
+  el.innerHTML=`<span class="ok">${ok}${today?"Today's search is done":"Last search "+esc(fmtDate(r.date))}</span><span>${esc(r.found??0)} jobs checked</span><span>${esc(r.shortlisted??0)} good matches</span><span>${esc(r.docsMade??0)} CVs and letters made</span>${Number(r.gmailUpdates)?`<span>${esc(r.gmailUpdates)} update${Number(r.gmailUpdates)>1?"s":""} from Gmail</span>`:""}<button type="button" class="linkbtn" data-replay>${t("Replay")}</button>`;
 }
 const ICO={
  up:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>`,
@@ -1699,19 +2006,6 @@ function readyCard(j){const m=Number(j.match)||0,id=esc(j._id);
 const MON=d=>d.toLocaleDateString(LOC,{month:"short"}),DAYN=d=>d.getDate();
 const eur=n=>new Intl.NumberFormat(LOC,{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
 const daysTo=s=>{const d=new Date(s+"T00:00:00");if(isNaN(d))return null;const n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/86400000)};
-/* Apply first: strong new matches with a reason not to wait. Deadline from the ad, else the posting age. */
-function applyReason(j){const left=j.deadline?daysTo(j.deadline):null,age=ageOf(j);
-  if(left!=null&&left>=0&&left<=14)return {k:"urgent",o:left,ic:ICO.clock,t:left===0?t("Closes today"):left===1?t("Closes tomorrow"):t("Closes in {n} days ({d})",{n:left,d:fmtDate(j.deadline)})};
-  if(age<=1)return {k:"fresh",o:100+age,ic:ICO.spark,t:t(age===0?"New today, early applicants get read first":"Posted yesterday, early applicants get read first")};
-  if(age>=21&&age<=45)return {k:"old",o:200-age,ic:ICO.hour,t:t("Online for {n} days, may be filled soon",{n:age})};
-  return null}
-function renderApplyFirst(){
-  const list=jobs.filter(j=>j.status==="new"&&!j.closed&&seen(j)&&Number(j.match)>=70).map(j=>({j,r:applyReason(j)})).filter(x=>x.r)
-    .sort((a,b)=>a.r.o-b.r.o||(b.j.match||0)-(a.j.match||0)).slice(0,3);
-  $("afSec").hidden=!list.length;
-  $("applyFirst").innerHTML=list.map(({j,r},i)=>`<div class="job"><div><b>${esc(j.title)}</b> <span class="m">· <strong>${esc(j.match)}</strong> ${t("match")}</span>
-    <span class="co">${metaLine(j)}</span><div class="why ${r.k}">${r.ic}<span>${esc(r.t)}</span></div></div>
-    <button class="btn${i?" sec":""}" data-make="${esc(j._id)}" ${canWrite?"":"disabled"}>${t("Get my CV ready")}</button></div>`).join("")}
 /* Pay card: is the pay fair, and (if switched on) is it enough for a Blue Card. Source and date folded away. */
 function payCard(j){const p=j.pay,h=j.payHint,bc=blueCard;if(!p&&!h)return "";
   const bcLine=bc&&visaHints;let o="";
@@ -1770,9 +2064,9 @@ function openMock(id){const j=jobs.find(x=>x._id===id);if(!j||!j.prep)return;
   const qs=mockQuestions(j);if(!qs.length)return;const d=mockData(j);
   let idx=qs.findIndex((q,i)=>!(d.answers[i]&&d.answers[i].a));if(idx<0)idx=0;
   mk={id,idx,phase:d.answers[idx]&&d.answers[idx].a?"feedback":"answer",draft:(d.answers[idx]||{}).a||""};
-  $("mockOv").hidden=false;document.body.classList.add("wizopen");renderMock();
+  $("mockOv").showModal();renderMock();
   const ta=$("mockBox").querySelector("textarea");if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}
-function closeMock(){mk=null;$("mockOv").hidden=true;document.body.classList.remove("wizopen");renderDetail&&renderDetail()}
+function closeMock(){$("mockOv").close()}
 function mockSave(){const j=jobs.find(x=>x._id===mk.id);return save(mk.id,{mock:j.mock})}
 function setAns(j,i,patch){const d=mockData(j);d.answers[i]={...(d.answers[i]||{}),...patch};j.mock=JSON.stringify(d);return d;}
 const chk=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -1827,7 +2121,7 @@ function renderMock(){if(!mk)return;const j=jobs.find(x=>x._id===mk.id);if(!j)re
   body+=`<div class="btnrow"><button class="btn" data-mknext>${last?t("See summary"):t("Next question")}</button><button class="btn sec" data-mkretry>${t("Try again")}</button></div>`;
   B.innerHTML=body;}
 
-function renderHome(){
+function renderHome(){renderSwipe();
   const live=j=>!j.closed, ready=jobs.filter(j=>j.status==="ready"&&live(j)).sort((a,b)=>(b.match||0)-(a.match||0));
   const ints=jobs.filter(j=>j.status==="interview").sort((a,b)=>String(a.interviewAt||"9").localeCompare(String(b.interviewAt||"9")));
   const h=new Date().getHours(), hi=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
@@ -1846,15 +2140,13 @@ function renderHome(){
   $("seeAll").textContent=fresh.length?`See all ${fresh.length}`:"";
   $("fresh").innerHTML=top.length?top.map(j=>`<button type="button" class="rowlink" data-go="${esc(j._id)}" style="${tone(Number(j.match))}"><span class="sc">${esc(j.match)}</span><span class="tx"><b>${esc(j.title)}</b><span>${metaLine(j)}</span></span>${ARROW}</button>`).join("")
     :`<div class="empty" style="border:0">No new matches waiting. The next search adds them here.</div>`;
-  renderToday();renderApplyFirst();
+  renderToday();
 }
 function renderToday(){
   const items=[], live=j=>!j.closed;
   jobs.filter(j=>j.closed&&(j.status==="new"||j.status==="ready")).forEach(j=>items.push({c:"closed",ic:ICO.x,
     t:`<b>${esc(j.company)}</b> closed the posting for ${esc(j.title)}`,s:j.closedAt?"Noticed "+fmtDate(j.closedAt):"",
     a:`<button class="mini" data-skip="${esc(j._id)}">Move to skipped</button>`}));
-  const unrated=jobs.filter(j=>Number(j.match)>0&&seen(j)&&j.status==="new"&&live(j)&&!j.rating);
-  if(unrated.length)items.push({c:"rate",ic:ICO.star,t:`Rate <b>${unrated.length}</b> new match${unrated.length>1?"es":""}`,s:"Yes or Not for me on each job teaches the scoring what you like",a:`<button class="mini" data-go="${esc(unrated[0]._id)}">Start rating</button>`});
   $("todaySec").hidden=!items.length;$("today-count").textContent=items.length?`${items.length} to do`:"";
   $("today").innerHTML=items.map(i=>`<div class="todo ${i.c}"><span class="ic">${i.ic}</span><div class="tx">${i.t}<small>${i.s}</small></div><div class="acts">${i.a}</div></div>`).join("");
 }
@@ -1887,70 +2179,241 @@ function ring(size,sw,segs,center,d){const r=(size-sw)/2,C=2*Math.PI*r,cx=size/2
   const arcs=segs.filter(g=>g.v>0).map(g=>{const len=Math.max(0,Math.min(1,g.v))*C,o=off;off+=len;
     return `<circle class="rf" cx="${cx}" cy="${cx}" r="${r}" stroke-width="${sw}" stroke="${g.c}" stroke-linecap="${segs.length>1?"butt":"round"}" style="--c:${C.toFixed(1)};--d:${d||0};stroke-dasharray:${len.toFixed(1)} ${C.toFixed(1)};stroke-dashoffset:${(-o).toFixed(1)}"/>`}).join("");
   return `<div class="rg" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="rb" cx="${cx}" cy="${cx}" r="${r}" stroke-width="${sw}"/>${arcs}</svg><div class="rc">${center}</div></div>`}
-function renderInsights(){
-  const sent=jobs.filter(j=>SENT.includes(j.status));
-  const sig=JSON.stringify([diagData,unlocksData,weekly,sent.map(j=>[j.id,j.status,j.source,j.cvStyle]),LANG]);
-  if(sig===insSig)return; // the dashboard refreshes often; rebuild and animate only when something changed
-  const box=document.querySelector(".ins");insSig=sig;
-  const d=diagData;
-  if(d){
-    const st=[["sent",d.sent,"var(--b1)"],["answered",d.answered,"var(--b2)"],["interviews",d.interviews,"var(--b3)"],["offers",d.offers,"var(--b4)"]];
-    const conv=st.map((x,k)=>k&&st[k-1][1]?x[1]/st[k-1][1]:null);
-    const worst=d.sent>=10?conv.reduce((w,r,k)=>r!==null&&(w<0||r<conv[w])?k:w,-1):-1;
-    const fun=st.map(([k,v,c],x)=>`<div class="fst" role="listitem">${ring(96,10,[{v:d.sent?v/d.sent:0,c:x===worst?"var(--hi)":c}],`<b data-n="${v}">${v}</b>`,x)}
-      <span class="lb">${esc(t(k))}</span>${x===worst?`<span class="fdrop">${esc(t("biggest drop"))}: ${Math.round(conv[x]*100)}%</span>`:""}</div>`).join("");
-    const fu=(d.followUps||[]).map(q=>{const draft=(LANG==="de"?FOLLOWUP.de:FOLLOWUP.en).replace("{title}",q.title);
-      return `<details class="fu"><summary>${esc(t("{c}: no news for {n} days after the interview",{c:q.company,n:q.days}))}</summary><p>${esc(draft)}</p><button type="button" class="btn sec" data-copy="${esc(draft)}">${esc(t("Copy"))}</button></details>`}).join("");
-    $("diag").innerHTML=`<div class="fring" role="list" aria-label="${esc(t("Application funnel"))}">${fun}</div>
-      <div class="call ${esc(d.stage)}" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CALLICON[d.stage]||CALLICON.early}</svg><span>${esc(t(d.text))}</span></div>`
-      +(fu?`<p class="hint">${esc(t("A short follow up after two quiet weeks is normal in Germany."))}</p>`+fu:"");
-    $("diag").querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.copy);b.textContent=t("Copied")}catch{}});
-    const n=d.englishAds||0,k=d.englishAskB2||0,pct=n?Math.round(k/n*100):0;
-    $("deRing").innerHTML=n?`<div class="dering">${ring(140,14,[{v:k/n,c:"var(--hi)"}],`<b><span data-n="${pct}">${pct}</span>%</b><small>${esc(t("of English ads"))}</small>`,2)}
-      <p>${esc(t("{k} of {n} English ads ask for German B2+",{k,n}))}</p></div>`:`<p class="muted">${esc(t("No English ads in the last 90 days yet."))}</p>`;
-  }
-  const u=unlocksData||{rows:[]};
-  if(!u.enough)$("gapsBox").innerHTML=`<p class="muted">${esc(t("Not enough jobs yet: {n} of {m} scored jobs in the last 90 days.",{n:u.jobs||0,m:u.need||10}))}</p>`;
-  else if(!u.rows.length)$("gapsBox").innerHTML=`<p class="muted">${esc(t("No single skill would lift a job over your match line yet."))}</p>`;
-  else{const max=Math.max(...u.rows.map(r=>r.jobs)),cur=u.rows.find(r=>r.skill===openSkill);
-    $("gapsBox").innerHTML=(u.jobs<u.steady?`<p class="hint">${esc(t("Based on {n} jobs. This will shift as more come in.",{n:u.jobs}))}</p>`:"")
-      +`<div class="lg"><span><i style="background:var(--b1)"></i>${esc(t("ads require it"))}</span><span><i style="background:var(--b4)"></i>${esc(t("nice to have"))}</span><span>${esc(t("Tap a skill to see its jobs"))}</span></div><div class="skg">`
-      +u.rows.map((r,x)=>`<button type="button" class="st" data-skill="${esc(r.skill)}" aria-pressed="${openSkill===r.skill}" aria-controls="skx" aria-label="${esc(r.skill+": "+plural(r.jobs,"{n} job","{n} jobs")+(r.must?", "+t("{m} require it",{m:r.must}):""))}">${ring(76,9,[{v:r.must/max,c:"var(--b1)"},{v:(r.jobs-r.must)/max,c:"var(--b4)"}],`<b data-n="${r.jobs}">${r.jobs}</b>`,x)}
-        <span class="nmk">${esc(r.skill)}</span></button>`).join("")
-      +`</div><div class="skx${cur?" open":""}" id="skx"><div>${cur?`<ul><li><b>${esc(cur.skill)}</b></li>${cur.examples.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`:""}</div></div>`;
-    $("gapsBox").querySelectorAll(".st").forEach(b=>b.onclick=()=>{const sk=b.dataset.skill,on=openSkill!==sk;openSkill=on?sk:"";
-      $("gapsBox").querySelectorAll(".st").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.skill===openSkill)));
-      const r=u.rows.find(z=>z.skill===openSkill),pane=$("skx");
-      if(r)pane.firstElementChild.innerHTML=`<ul><li><b>${esc(r.skill)}</b></li>${r.examples.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`;
-      pane.classList.toggle("open",!!r)});}
-  // reply rates: one view at a time, bars sorted high to low, a line for your overall rate,
-  // and rows with fewer than 3 applications greyed out because one reply swings them to 100%
-  const grp=(fn)=>{const m={};sent.forEach(j=>{const k=fn(j);if(!k)return;(m[k]??={n:0,r:0}).n++;if(REPLY.includes(j.status))m[k].r++});
-    return Object.entries(m).map(([k,x])=>({k,n:x.n,r:x.r,v:x.n?x.r/x.n:0})).sort((a,b)=>(b.n>=3)-(a.n>=3)||b.v-a.v||b.n-a.n)};
-  const views=[["Source",j=>SRC(j.source||"")],["Role type",j=>/full/i.test(j.jobType||"")?"Full time":/werk|student/i.test((j.jobType||"")+" "+(j.title||""))?"Working student":null],
-    ["Location",j=>/remote/i.test(j.location||"")?"Remote":j.location?"On site or hybrid":null],["CV layout",j=>({modern:"Modern",classic:"Classic",compact:"Compact",lebenslauf:"Lebenslauf"})[j.cvStyle]||null]]
-    .map(([h,fn])=>[h,grp(fn)]).filter(([,rs])=>rs.length);
-  if(!sent.length)$("chan").innerHTML=`<p class="muted">${esc(t("No applications sent yet."))}</p>`;
-  else{
-    const rep=sent.filter(j=>REPLY.includes(j.status)).length,avg=rep/sent.length;
-    if(!views.some(([h])=>h===chanTab))chanTab=views[0][0];
-    const best=views.flatMap(([,rs])=>rs).filter(r=>r.n>=3).sort((a,b)=>b.v-a.v)[0];
-    const rows=(views.find(([h])=>h===chanTab)||views[0])[1];
-    $("chan").innerHTML=`<div class="rsum"><div><b><span data-n="${Math.round(avg*100)}">${Math.round(avg*100)}</span>%</b><span>${esc(t("of your {n} applications got a reply",{n:sent.length}))}</span></div>`
-      +(best?`<div><b class="rbest">${esc(t(best.k))}</b><span>${esc(t("replies most: {p}% ({r} of {n})",{p:Math.round(best.v*100),r:best.r,n:best.n}))}</span></div>`:"")+`</div>`
-      +`<div class="rtabs" role="tablist" aria-label="${esc(t("Group replies by"))}">${views.map(([h])=>`<button type="button" role="tab" aria-selected="${h===chanTab}" data-tab="${esc(h)}">${esc(t(h))}</button>`).join("")}</div>`
-      +`<div class="rlist" role="tabpanel" style="--avg:${(avg*100).toFixed(1)}%">`+rows.map((r,x)=>`<div class="rrow${r.n<3?" few":""}"${r.n<3?` title="${esc(t("Too few applications to tell"))}"`:""}><span class="rk">${esc(t(r.k))}</span><span class="rtr"><i style="--d:${x};width:${Math.max(r.v*100,1)}%"></i><u aria-hidden="true"></u></span><b>${Math.round(r.v*100)}%</b><em>${esc(t("{r} of {n}",{r:r.r,n:r.n}))}</em></div>`).join("")+`</div>`
-      +`<div class="rlg"><span><u></u>${esc(t("your average"))}</span>${rows.some(r=>r.n<3)?`<span><i></i>${esc(t("fewer than 3 applications, too few to tell"))}</span>`:""}</div>`;
-    $("chan").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{chanTab=b.dataset.tab;insSig="";insQuiet=true;renderInsights();$("chan").querySelector(`[data-tab="${CSS.escape(chanTab)}"]`)?.focus()});
-  }
-  const w=[...weekly].sort((a,b)=>String(b.weekOf).localeCompare(String(a.weekOf)))[0];
-  if(w)$("weekly").innerHTML=`<p class="hint">${esc(t("Week of"))} ${esc(fmtDate(w.weekOf))}</p><div class="nums"><div><b data-n="${+(w.applied??0)}">${esc(w.applied??0)}</b><span>${esc(t("applied"))}</span></div><div><b data-n="${+(w.replies??0)}">${esc(w.replies??0)}</b><span>${esc(t("replies"))}</span></div><div><b data-n="${+(w.interviews??0)}">${esc(w.interviews??0)}</b><span>${esc(t("interviews"))}</span></div></div>${w.topGap?`<p>${esc(t("Top gap:"))} <b>${esc(w.topGap)}</b></p>`:""}${w.summary?`<p>${esc(w.summary)}</p>`:""}`;
-  if(insQuiet){insQuiet=false;box?.classList.remove("anim");return} // switching a tab should not replay the whole section
-  if(box&&!reduce){box.classList.remove("anim");
-    // play when the section scrolls into view, not while it is off screen
-    insObs?.disconnect();insObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){insObs.disconnect();void box.offsetWidth;box.classList.add("anim");countUp(box)}},{threshold:.15});insObs.observe(box)}
+/* ---------- Small statistics for the job hunt page. Plain functions, no library; checked against scipy. ---------- */
+// ln Gamma (Lanczos), regularized incomplete beta (continued fraction), Beta quantile by bisection
+const lnG=x=>{const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];
+  let y=x,tmp=x+5.5;tmp-=(x+.5)*Math.log(tmp);let s=1.000000000190015;for(const k of c)s+=k/++y;return -tmp+Math.log(2.5066282746310005*s/x)};
+function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;
+  for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lnG(a+b)-lnG(a)-lnG(b)+a*Math.log(x)+b*Math.log(1-x));
+  return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+function betaQ(a,b,q){let lo=0,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2;ibeta(m,a,b)<q?lo=m:hi=m}return (lo+hi)/2}
+// Reply rate of a group, pulled toward the overall rate p0 with the weight of k applications (empirical Bayes). 80% range.
+function shrunk(r,a,p0,k=10){const A=r+k*p0+.5,B=a-r+k*(1-p0)+.5;return {est:A/(A+B),lo:betaQ(A,B,.1),hi:betaQ(A,B,.9)}}
+// Mann-Kendall trend test on a short series; normal approximation, two sided p
+const ncdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+function mannKendall(y){const n=y.length;let S=0;for(let i=0;i<n-1;i++)for(let j=i+1;j<n;j++)S+=Math.sign(y[j]-y[i]);
+  const ties={};y.forEach(v=>ties[v]=(ties[v]||0)+1);let v=n*(n-1)*(2*n+5);for(const t of Object.values(ties))v-=t*(t-1)*(2*t+5);v/=18;
+  const z=v>0?(S>0?(S-1)/Math.sqrt(v):S<0?(S+1)/Math.sqrt(v):0):0;return {S,z,p:2*(1-ncdf(Math.abs(z)))}}
+// Benjamini-Hochberg adjusted p values, in the input order
+function bh(ps){const n=ps.length,o=ps.map((p,i)=>[p,i]).sort((a,b)=>a[0]-b[0]),q=Array(n);let m=1;
+  for(let k=n-1;k>=0;k--){m=Math.min(m,o[k][0]*n/(k+1));q[o[k][1]]=m}return q}
+// Seeded random numbers, so the forecast does not jump on every refresh
+function rng(seed){let s=seed>>>0||1;return ()=>((s=Math.imul(s^s>>>15,1|s),s^=s+Math.imul(s^s>>>7,61|s),((s^s>>>14)>>>0)/4294967296))}
+const gammaR=(k,r)=>{if(k<1)return gammaR(k+1,r)*Math.pow(r(),1/k);const d=k-1/3,c=1/Math.sqrt(9*d);
+  for(;;){let x,v;do{const u1=r(),u2=r();x=Math.sqrt(-2*Math.log(u1||1e-12))*Math.cos(2*Math.PI*u2);v=1+c*x}while(v<=0);v=v*v*v;const u=r();
+    if(u<1-.0331*x*x*x*x||Math.log(u)<.5*x*x+d*(1-v+Math.log(v)))return d*v}};
+const betaR=(a,b,r)=>{const x=gammaR(a,r);return x/(x+gammaR(b,r))};
+const poisR=(l,r)=>{let k=0,p=Math.exp(-l),s=p,u=r();while(u>s&&k<200){k++;p*=l/k;s+=p}return k};
+// Weeks until a first offer, simulated. Each run draws its own pace and funnel rates, so the spread shows what is not known yet.
+function offerForecast({apps8,sent,interviews,ivDone,offers,lagWeeks,pace},runs=4000){
+  const r=rng(sent*7919+interviews*31+offers),wk=[];let none=0;
+  for(let i=0;i<runs;i++){const lam=pace??gammaR(1+apps8,r)/8,pi=betaR(1+interviews,1+sent-interviews,r),po=betaR(1+offers,3+ivDone-offers,r),lam2=lam*pi*po;
+    let w=-1;for(let k=0;k<52;k++)if(poisR(lam2,r)>0){w=k;break}
+    if(w<0)none++;else wk.push(w+lagWeeks[Math.floor(r()*lagWeeks.length)])}
+  wk.sort((a,b)=>a-b);const q=p=>{const i=Math.floor(p*runs);return i<wk.length?wk[i]:null}; // null: no offer within a year in that share of runs
+  const hist=Array(27).fill(0);wk.forEach(w=>hist[Math.min(26,Math.round(w))]++);
+  return {p10:q(.1),p50:q(.5),p90:q(.9),late:none/runs,hist}}
+// Logistic regression with an L2 penalty, plain gradient descent. Rows: [{x:{feature:1,...}, y:0|1}]
+function logit(rows,l2=1,iters=400,lr=.3){const w={},b0={v:0};const f=x=>{let s=b0.v;for(const k in x)s+=(w[k]||0)*x[k];return 1/(1+Math.exp(-s))};
+  for(let it=0;it<iters;it++){const g={};let gb=0;for(const r of rows){const e=f(r.x)-r.y;gb+=e;for(const k in r.x)g[k]=(g[k]||0)+e*r.x[k]}
+    b0.v-=lr*gb/rows.length;for(const k in g)w[k]=(w[k]||0)-lr*(g[k]/rows.length+l2*(w[k]||0)/rows.length)}
+  return {w,b:b0.v,predict:f}}
+/* ---------- The four models on the job hunt page (designs approved 5 Dec 2026) ---------- */
+let hModeUser=null,hPace=null,hFit=null,hFitSig="";
+const fitFeat=j=>{const x={["type:"+typeOf(j)]:1,["city:"+hCity(j)]:1,["src:"+hSrc(j.source||"")]:1,m:(Number(j.match)||0)/100};
+  (j.skills||[]).forEach(s=>x["skill:"+s]=1);(j.gapTags||[]).forEach(g=>{if(g!=="German")x["gap:"+g]=1});
+  if(lvIdx(j.germanLevel)>lvIdx(myGerman))x["de:above"]=1;return x};
+const featLabel=k=>k==="de:above"?t("more German than you have"):k.startsWith("gap:")?t("needs {s}",{s:k.slice(4)}):t(k.split(":").slice(1).join(":"));
+function fitModel(){const rated=jobs.filter(j=>j.rating===1||j.rating===-1),likes=rated.filter(j=>j.rating===1).length,passes=rated.length-likes;
+  const sig=rated.map(j=>j._id+j.rating).join();if(sig!==hFitSig){hFitSig=sig;hFit=null;
+    if(likes>=8&&passes>=8)hFit=logit(rated.map(j=>({x:fitFeat(j),y:j.rating===1?1:0})))}
+  return {m:hFit,likes,passes,rated}}
+function fitWhy(j,F){const x=fitFeat(j);let best=null;
+  for(const k in x){if(k==="m")continue;const c=(F.m.w[k]||0)*x[k];if(!best||Math.abs(c)>Math.abs(best[1]))best=[k,c]}
+  if(!best||Math.abs(best[1])<.05)return "";
+  const same=F.rated.filter(r=>fitFeat(r)[best[0]]&&r.rating===(best[1]>0?1:-1)).length;
+  return best[1]>0?t("Like {n} you kept: {f}",{n:same,f:featLabel(best[0])}):t("You passed {n} like this: {f}",{n:same,f:featLabel(best[0])})}
+function renderModels(W,s,sR,from){
+  // 1. When could an offer come
+  const sentAll=jobs.filter(j=>SENT.includes(j.status)),iv=sentAll.filter(isInt),off=sentAll.filter(j=>j.status==="offer"||j.reached==="offer").length;
+  const ivDone=iv.filter(j=>j.status==="rejected"||j.status==="offer").length,apps8=s.applied.slice(16).reduce((a,b)=>a+b,0),own=Math.max(1,Math.round(apps8/8));
+  const lags=iv.map(j=>{const a=Date.parse(sentOn(j)),b=Date.parse(j.interviewAt||j.statusUpdatedAt);return a&&b&&b>a?(b-a)/DAY/7+2:null}).filter(x=>x!=null);
+  const inp={apps8,sent:sentAll.length,interviews:iv.length,ivDone,offers:off,lagWeeks:lags.length?lags:[4]};
+  if(sentAll.length<10){$("hFc").innerHTML=`<p class="muted">${esc(t("The forecast needs 10 sent applications. You have {n}.",{n:sentAll.length}))}</p>`}
+  else{const base=offerForecast({...inp,pace:null}),f=hPace!=null&&hPace!==own?offerForecast({...inp,pace:hPace}):base,wk=v=>v==null?"52+":String(Math.round(v));
+    const gain=f!==base&&f.p50!=null&&base.p50!=null?Math.round(base.p50-f.p50):0,mx=Math.max(1,...f.hist);
+    $("hFc").innerHTML=`<div class="hfcl" aria-live="polite"><small>${esc(t("Most likely"))}</small><p><b>${wk(f.p50)}</b><span>${esc(t("weeks"))}</span></p>
+      <small>${esc(t("likely {a} to {b} weeks",{a:wk(f.p10),b:wk(f.p90)}))}</small>
+      <label><span><span>${esc(t("Applications a week"))}</span><b>${hPace??own}</b></span><input type="range" min="1" max="15" step="1" value="${hPace??own}" id="hPace" aria-label="${esc(t("Applications a week"))}"></label>
+      <small>${esc(t("your pace now: {n}",{n:own}))}</small>${gain?`<em class="${gain>0?"":"down"}">${esc(gain>0?t("{n} weeks sooner than at your pace",{n:gain}):t("{n} weeks later than at your pace",{n:-gain}))}</em>`:""}</div>
+      <div><div class="hhist" role="img" aria-label="${esc(t("Weeks until a first offer: most likely {m}, likely {a} to {b}",{m:wk(f.p50),a:wk(f.p10),b:wk(f.p90)}))}">${f.hist.map((v,w)=>`<i class="${f.p10!=null&&w>=f.p10&&(f.p90==null||w<=f.p90)?(w===Math.round(f.p50)?"m":"in"):""}" style="height:${100*v/mx}%"></i>`).join("")}</div>
+      <div class="hhx"><span>${esc(t("now"))}</span><span>${esc(t("{n} wk",{n:6}))}</span><span>${esc(t("{n} wk",{n:12}))}</span><span>${esc(t("{n} wk",{n:18}))}</span><span>${esc(t("{n} wk",{n:26}))}+</span></div></div>`;
+    $("hFcEst").title=t("{r} simulated job hunts from your pace and your funnel ({s} sent, {i} interviews, {o} offers). Until 3 interviews have an answer, an offer rate of about 25% per interview is assumed.",{r:"4,000",s:sentAll.length,i:iv.length,o:off})}
+  // 2. Skills in demand: share of matches per week, 12 weeks, Mann-Kendall with Benjamini-Hochberg
+  const W12=W.slice(12),ix=Object.fromEntries(W12.map((k,i)=>[k,i])),tot=Array(12).fill(0),cnt={};
+  jobs.forEach(j=>{const i=ix[wkOf(j.foundAt)];if(i==null||Number(j.match)<matchLine)return;tot[i]++;
+    new Set([...(j.skills||[]),...(j.gapTags||[]).filter(g=>g!=="German")]).forEach(k=>{(cnt[k]??=Array(12).fill(0))[i]++})});
+  const cand=Object.entries(cnt).map(([k,c])=>[k,c,c.reduce((a,b)=>a+b,0)]).sort((a,b)=>b[2]-a[2]).slice(0,12);
+  if(tot.filter(Boolean).length<6||!cand.length){$("hRise").innerHTML=`<p class="muted">${esc(t("Skills in demand needs 6 weeks with matches."))}</p>`;$("hRiseRes").hidden=true}
+  else{const sh=cand.map(([k,c])=>c.map((v,i)=>tot[i]?100*v/tot[i]:0)),mk=sh.map(mannKendall),q=bh(mk.map(m=>m.p));
+    const rows=cand.map(([k,,n],i)=>{const y=sh[i],a=(y[0]+y[1]+y[2]+y[3])/4,b=(y[8]+y[9]+y[10]+y[11])/4,tag=q[i]<.1&&mk[i].S>0?"rise":q[i]<.1&&mk[i].S<0?"fall":n<20?"early":"steady";
+      return {k,y,tag,z:mk[i].z,n,d:a?Math.round(100*(b-a)/a):null}}).sort((a,b)=>({rise:0,fall:1,steady:2,early:3})[a.tag]-({rise:0,fall:1,steady:2,early:3})[b.tag]||Math.abs(b.z)-Math.abs(a.z)).slice(0,5);
+    const TAG={rise:"Clear rise",fall:"Clear fall",steady:"Steady",early:"Too early"},up=rows.filter(r=>r.tag==="rise");
+    $("hRiseRes").hidden=false;$("hRiseRes").innerHTML=up.length?`${esc(t("Rising now"))} <b class="up">${esc(up.map(r=>r.k+(r.d!=null?" ▲ "+r.d+"%":"")).join(" · "))}</b>`:esc(t("No skill is clearly rising yet"));
+    $("hRise").innerHTML=rows.map(r=>{const m=Math.max(...r.y,1);return `<div class="hrs ${r.tag}" title="${esc(t("{s}: in {a}% of matches this week, {b}% 12 weeks ago",{s:r.k,a:Math.round(r.y[11]),b:Math.round(r.y[0])}))}">
+      <span>${esc(r.k)}</span><span class="hsp" role="img" aria-label="${esc(r.k+": "+t(TAG[r.tag]))}">${r.y.map(v=>`<i style="height:${100*v/m}%"></i>`).join("")}</span>
+      <span class="hrd"><b>${r.d==null?"—":(r.d>0?"▲ ":r.d<0?"▼ ":"")+Math.abs(r.d)+"%"}</b><small>${esc(t(TAG[r.tag]))}</small></span></div>`}).join("")}
+  // 4. Reply rates with their likely range, pulled toward your average (empirical Bayes)
+  const rA=sR.length,rR=sR.filter(j=>REPLY.includes(j.status)).length,p0=rA?rR/rA:0;
+  return {p0,overall:rA>=5?shrunk(rR,rA,p0,0):null}}
+/* ---------- Your job hunt: apply, analyse, grow (dashboard-design skill: wordless, honest, one baseline per number) ---------- */
+let matchLine=70,myGerman="A2",hN=8,hM="matches",hCmp=true,hWk=null,hTab="Source",hSort="match",hGrow=null;
+const DAY=864e5,wkOf=s=>{const d=new Date(String(s||"").slice(0,10)+"T00:00:00");if(isNaN(d))return "";d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toLocaleDateString("en-CA")};
+const wkLabel=k=>{const d=new Date(k+"T00:00:00");return d.toLocaleDateString(LOC,{day:"numeric",month:"short"})};
+const GLV=["A1","A2","B1","B2","C1","C2"],lvIdx=l=>GLV.indexOf(String(l||"").toUpperCase());
+const sentOn=j=>j.appliedAt||((j.reached||REPLY.includes(j.status))?j.statusUpdatedAt:"");
+const isInt=j=>["interview","offer"].includes(j.status)||j.reached==="interview"||j.reached==="offer";
+const pctOf=(a,b)=>b<5?"—":Math.round(100*a/b)+"%";
+const hSrc=s=>/company site|watchlist/i.test(s)?"Company sites":/bundesagentur|arbeitsagentur/i.test(s)?"Arbeitsagentur":SRC(s);
+const hCity=j=>j.remote||/remote/i.test(j.location||"")?"Remote":String(j.location||"").split(/[,(]/)[0].trim()||"Other";
+const typeOf=j=>/werk|student/i.test((j.jobType||"")+" "+(j.title||""))?"Working student":/intern|prakt/i.test((j.jobType||"")+" "+(j.title||""))?"Internship":/part/i.test(j.jobType||"")?"Part time":"Full time";
+function hWeeks(){const out=[],d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);
+  for(let i=23;i>=0;i--){const x=new Date(d.getTime()-i*7*DAY);out.push(x.toLocaleDateString("en-CA"))}return out}
+function hSeries(){const W=hWeeks(),ix=Object.fromEntries(W.map((k,i)=>[k,i])),z=()=>W.map(()=>0);
+  const s={matches:z(),applied:z(),replies:z(),interviews:z(),sum:z(),cnt:z()};
+  for(const j of jobs){const m=Number(j.match)||0,f=ix[wkOf(j.foundAt)];
+    if(f!=null&&m>0){s.sum[f]+=m;s.cnt[f]++;if(m>=matchLine)s.matches[f]++}
+    // replies and interviews count against the week the application was sent, so the tiles agree with the funnel
+    const a=ix[wkOf(sentOn(j))];if(a!=null){s.applied[a]++;if(REPLY.includes(j.status))s.replies[a]++;if(isInt(j))s.interviews[a]++}}
+  return {W,s}}
+const HM={matches:"New matches",applied:"Applied",rate:"Reply rate",avg:"Average match",interviews:"Interviews"};
+function renderHunt(){if(!$("hunt"))return;
+  const {W,s}=hSeries(),n=hN,cut=(k,p)=>s[k].slice(24-n*(p?2:1),24-(p?n:0)),sum=a=>a.reduce((x,y)=>x+y,0);
+  const val=(k,p)=>k==="rate"?(sum(cut("applied",p))?100*sum(cut("replies",p))/sum(cut("applied",p)):null)
+    :k==="avg"?(sum(cut("cnt",p))?sum(cut("sum",p))/sum(cut("cnt",p)):null):sum(cut(k,p));
+  const show=(k,v)=>v==null?"—":k==="rate"?Math.round(v)+"%":k==="avg"?String(Math.round(v)):Number(v).toLocaleString(LOC);
+  const delta=k=>{const a=val(k,0),b=val(k,1);
+    if(k==="rate"){if(sum(cut("applied",1))<5||a==null)return["",""];const d=Math.round(a-b);return[(d>=0?"▲ ":"▼ ")+Math.abs(d)+" "+t("pts"),d>=0?"up":"down"]}
+    if(k==="avg"){if(a==null||b==null)return["",""];const d=Math.round(a-b);return[d?(d>0?"▲ ":"▼ ")+Math.abs(d):"±0",d>0?"up":d<0?"down":"flat"]}
+    if(b<5)return[t("was {n}",{n:b}),"was"];const d=Math.round(100*(a-b)/b);
+    return[d?(d>0?"▲ ":"▼ ")+Math.abs(d)+"%":"±0%","flat"]}; // counts include this unfinished week, so they stay grey (dashboard skill: partial period is neutral)
+  $("hRange").innerHTML=[4,8,12].map(r=>`<button type="button" aria-pressed="${r===n}" data-hn="${r}">${esc(t("{n} weeks",{n:r}))}</button>`).join("");
+  $("hCmp").setAttribute("aria-pressed",String(hCmp));
+  $("hKpis").innerHTML=Object.keys(HM).map(k=>{const [d,c]=delta(k),tip=k==="rate"?t("{r} replies out of {a} applications",{r:sum(cut("replies",0)),a:sum(cut("applied",0))}):k==="interviews"?t("Interviews from applications sent in this range")
+      :k==="matches"?t("Jobs at or over your match line of {m}. This week is not finished.",{m:matchLine}):k==="avg"?t("Average score of every job found"):"";
+    return `<button type="button" class="hk" aria-pressed="${k===hM}" data-hm="${k}"${tip?` title="${esc(tip)}"`:""}><span><small>${esc(t(HM[k]))}</small><b>${esc(show(k,val(k,0)))}</b><em class="${c}">${esc(d)}${d&&c!=="was"?" <i>"+esc(t("vs before"))+"</i>":""}</em></span></button>`}).join("");
+  const ser=p=>cut(hM==="rate"?"applied":hM==="avg"?"cnt":hM,p).map((_,i)=>{const o=24-n*(p?2:1)+i;
+    return hM==="rate"?(s.applied[o]?100*s.replies[o]/s.applied[o]:0):hM==="avg"?(s.cnt[o]?s.sum[o]/s.cnt[o]:0):s[hM][o]});
+  const cur=ser(0),prv=ser(1),mx=Math.max(1,...cur,...(hCmp?prv:[])),step=[1,2,5,10,20,25,50,100,200,500].find(x=>x*4>=mx)||1000,top=step*4,wk=W.slice(24-n);
+  if(hWk!=null&&hWk>=n)hWk=null;
+  $("hHead").innerHTML=`<small>${esc(hWk==null?t(HM[hM])+", "+t("{n} weeks",{n}):t("Week of {d}",{d:wkLabel(wk[hWk])})+(hWk===n-1?" "+t("so far"):""))}</small><b>${esc(hWk==null?show(hM,val(hM,0)):show(hM,cur[hWk]))}</b>
+    <span class="hlg"><span><i class="a"></i>${esc(t("This period"))}</span>${hCmp?`<span><i class="p"></i>${esc(t("Period before"))}</span>`:""}</span>`;
+  $("hY").innerHTML=[4,3,2,1,0].map(i=>`<span>${step*i}${hM==="rate"?"%":""}</span>`).join("");
+  $("hPlot").innerHTML=cur.map((v,i)=>{const last=i===n-1,on=hWk===i;
+    return `<button type="button" aria-pressed="${on}" data-hw="${i}" aria-label="${esc(t("Week of {d}",{d:wkLabel(wk[i])})+": "+show(hM,v)+(last?", "+t("not finished"):""))}">${hCmp?`<i class="g" style="height:${100*prv[i]/top}%"></i>`:""}<i class="b${last?" now":""}${hWk!=null&&!on?" dim":""}" style="height:${v?Math.max(2,100*v/top):0}%"></i></button>`}).join("");
+  $("hX").innerHTML=wk.map((k,i)=>`<span class="${i%2?"odd":""}">${n>8&&i%2?"":esc(wkLabel(k))}</span>`).join("");
+  const from=W[24-n],inR=d=>{const k=wkOf(d);return k&&k>=from};
+  // Apply next
+  const F=fitModel(),hMode=hModeUser==="you"&&F.m||hModeUser==null&&F.m?"you":"match"; // For you once it can, unless you picked By match
+  const next=jobs.filter(j=>j.status==="new"&&!j.closed&&seen(j)&&Number(j.match)>=matchLine).map(j=>({j,p:hMode==="you"?F.m.predict(fitFeat(j)):0}))
+    .sort((a,b)=>b.p-a.p||(b.j.match||0)-(a.j.match||0)).map(x=>(x.j._p=x.p,x.j));
+  $("hnCnt").textContent=next.length?t("{n} waiting",{n:next.length}):"";
+  $("hMode").innerHTML=[["match","By match"],["you","For you"]].map(([k,l])=>`<button type="button" aria-pressed="${k===hMode}" data-hmode="${k}" ${k==="you"&&!F.m?`disabled title="${esc(t("Needs 8 likes and 8 passes in Review new jobs. You have {l} and {p}.",{l:F.likes,p:F.passes}))}"`:""}>${esc(t(l))}</button>`).join("");
+  $("hNextRes").hidden=!next.length;
+  if(next.length)$("hNextRes").innerHTML=hMode==="you"?`${esc(t("Top pick for you"))} <b>${esc(next[0].company||next[0].title)} · ${Math.round(100*next[0]._p)}%</b>`:`${esc(t("Best fit for your CV"))} <b>${esc(next[0].company||next[0].title)} · ${esc(next[0].match)}</b>`;
+  $("hNextBasis").textContent=hMode==="you"?t("Learned from {n} swipes: {l} kept, {p} passed",{n:F.likes+F.passes,l:F.likes,p:F.passes}):t("Sorted by how well your CV fits");
+  $("hNext").innerHTML=next.length?next.slice(0,6).map((j,i)=>{const m=Number(j.match),age=ageOf(j),gaps=(j.gapTags||[]).map(g=>g==="German"&&j.germanLevel?"German "+j.germanLevel:g).slice(0,2),why=hMode==="you"?fitWhy(j,F):"";
+    return `<div class="hx1${i?"":" top"}"><span class="hring${m>=85?" hi":""}" style="--p:${m}" title="${esc(t("Match score"))}">${m}</span>
+      <span class="hb"><span class="ht"><button type="button" class="linkbtn" data-go="${esc(j._id)}">${esc(j.title)}</button><span class="hage${age>=5&&age<9999?" late":""}">${age>=9999?"":age===0?esc(t("today")):esc(t("{n} d",{n:age}))}</span></span>
+      <span class="hs">${esc([j.company,j.location].filter(Boolean).join(" · "))}</span>
+      <span class="hc">${(j.skills||[]).slice(0,3).map(x=>`<i>${esc(x)}</i>`).join("")}${gaps.map(x=>`<i class="gap">${esc(x)}</i>`).join("")}</span>
+      ${why?`<span class="hwhy">${ICO.up||""}${esc(why)}</span>`:""}</span>
+      ${hMode==="you"?`<b class="hfit" title="${esc(t("How likely you keep it, from your swipes"))}">${Math.round(100*j._p)}%</b>`:""}
+      <span class="ha"><button class="btn" data-make="${esc(j._id)}" ${canWrite?"":"disabled"}>${esc(t("Get my CV ready"))}</button></span></div>`}).join("")
+    :`<p class="muted hempty">${esc(t("No new match over your line right now. The next search adds them here."))}</p>`;
+  // Why your CV misses jobs: the gaps of jobs that scored under the line in the range
+  const under=jobs.filter(j=>inR(j.foundAt)&&Number(j.match)>0&&Number(j.match)<matchLine),cnt={};
+  under.forEach(j=>new Set((j.gapTags||[]).map(g=>g==="German"?(lvIdx(j.germanLevel)>lvIdx(myGerman)?"German "+j.germanLevel+"+":""):g)).forEach(g=>{if(g)cnt[g]=(cnt[g]||0)+1}));
+  const why=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),wmax=why[0]?.[1]||1;
+  $("hwN").textContent=under.length?t("{n} jobs under your line",{n:under.length.toLocaleString(LOC)}):"";
+  $("hWhy").innerHTML=under.length<10?`<p class="muted">${esc(t("Too few jobs under your line in this range to tell."))}</p>`
+    :why.map(([g,c])=>`<div class="hw" title="${esc(t("{c} of {n} jobs",{c,n:under.length}))}"><span>${esc(g)}</span><b>${Math.round(100*c/under.length)}%</b><span class="hbar"><i style="width:${100*c/wmax}%"></i></span></div>`).join("");
+  // Grow: what learning a skill would add, from unlocks() (last 90 days)
+  const u=unlocksData||{rows:[]},rows=(u.rows||[]).slice(0,5);if(hGrow==null&&rows.length)hGrow=new Set([rows[0].skill]);const HG=hGrow||new Set();
+  if(!u.enough||!rows.length)$("hGrow").innerHTML=`<p class="muted">${esc(u.enough?t("No single skill would lift a job over your line yet."):t("Not enough jobs yet: {n} of {m} scored jobs in the last 90 days.",{n:u.jobs||0,m:u.need||10}))}</p>`;
+  else{const per=r=>r.jobs*7/90,pick=rows.filter(r=>HG.has(r.skill)),nowWk=Math.round(sum(cut("matches",0))/n),
+      add=pick.reduce((a,r)=>a+per(r),0)*(pick.length>1?.85:1),proj=Math.round(sum(cut("matches",0))/n+add),gmx=Math.max(...rows.map(per)),pm=Math.max(proj,nowWk,1);
+    $("hGrow").innerHTML=`<div class="hgl" role="group" aria-label="${esc(t("Skills to learn"))}">${rows.map(r=>`<label><input type="checkbox" data-hg="${esc(r.skill)}" ${HG.has(r.skill)?"checked":""}><span>${esc(r.skill)}</span><span class="hbar"><i class="${HG.has(r.skill)?"":"off"}" style="width:${100*per(r)/gmx}%"></i></span><b>+${(Math.round(per(r)*10)/10).toLocaleString(LOC)}</b></label>`).join("")}<small>${esc(t("Jobs a week each would lift over your line"))}</small></div>
+      <div class="hproj" aria-live="polite"><small>${esc(t("Matches a week"))}</small><p><b>${proj}</b><span>${esc(t("now {n}",{n:nowWk}))}</span>${proj>nowWk&&nowWk?`<em>+${Math.round(100*(proj-nowWk)/nowWk)}%</em>`:""}</p>
+      <span class="hbar big"><i class="now" style="width:${100*nowWk/pm}%"></i></span><span class="hbar big"><i style="width:${100*proj/pm}%"></i></span>
+      <small title="${esc(t("From the gaps in jobs of the last 90 days. Overlap between skills is taken out."))}">${esc(t("Estimate"))}</small></div>`}
+  // Applications ranked
+  const sent=jobs.filter(j=>SENT.includes(j.status)),stg={offer:4,interview:3,applied:2,rejected:1},days=j=>Math.max(0,Math.round((Date.now()-Date.parse(j.status==="applied"?sentOn(j):j.statusUpdatedAt))/DAY))||0;
+  const rk=[...sent].sort((a,b)=>hSort==="stage"?stg[b.status]-stg[a.status]||(b.match||0)-(a.match||0):hSort==="wait"?((a.status==="applied"?0:1)-(b.status==="applied"?0:1))||days(b)-days(a):(b.match||0)-(a.match||0)).slice(0,10);
+  $("hSort").innerHTML=[["match","Match"],["stage","Stage"],["wait","Waiting"]].map(([k,l])=>`<button type="button" aria-pressed="${k===hSort}" data-hs="${k}">${esc(t(l))}</button>`).join("");
+  $("haCnt").textContent=sent.length?t("top {k} of {n}",{k:rk.length,n:sent.length}):"";
+  $("hApps").innerHTML=sent.length?rk.map((j,i)=>{const d=days(j),late=j.status==="applied"&&d>=7,quiet=j.status==="interview"&&d>=14;
+    const draft=quiet?(LANG==="de"?FOLLOWUP.de:FOLLOWUP.en).replace("{title}",j.title):"";
+    return `<li><span class="hn">${i+1}</span><span class="hav" aria-hidden="true">${esc((j.company||"?")[0].toUpperCase())}</span>
+      <span class="hb"><button type="button" class="linkbtn" data-go="${esc(j._id)}">${esc(j.company||j.title)}</button><span class="hs">${esc(j.title)}</span></span>
+      <span class="hst ${j.status}"><i aria-hidden="true"></i>${esc(LABEL[j.status]||j.status)}<span class="hage${late||quiet?" late":""}">${esc(t("{n} d",{n:d}))}</span>${quiet?`<button type="button" class="mini" data-copy="${esc(draft)}">${esc(t("Copy follow-up"))}</button>`:""}</span>
+      <b class="hm" title="${esc(t("Match score"))}">${esc(j.match??"—")}</b></li>`}).join("")
+    :`<p class="muted hempty">${esc(t("No applications sent yet."))}</p>`;
+  // Funnel for applications sent in the range
+  const sR=sent.filter(j=>inR(sentOn(j))),fun=[["Applied",sR.length],["Replied",sR.filter(j=>REPLY.includes(j.status)).length],["Interview",sR.filter(isInt).length],["Offer",sR.filter(j=>j.status==="offer"||j.reached==="offer").length]];
+  $("hFun").innerHTML=fun.map(([l,v],i)=>`<li><span>${esc(t(l))}</span><span class="hbar tall"><i style="width:${fun[0][1]?Math.max(v?2:0,100*v/fun[0][1]):0}%"></i></span><span><b>${v}</b> <small>${i?esc(pctOf(v,fun[i-1][1])):""}</small></span></li>`).join("");
+  $("hFun").setAttribute("aria-label",fun.map(([l,v])=>t(l)+" "+v).join(", "));
+  // German asked for, in matches of the range
+  const mR=jobs.filter(j=>inR(j.foundAt)&&Number(j.match)>=matchLine),grp=[["None",j=>!j.germanLevel],["A1–A2",j=>lvIdx(j.germanLevel)>=0&&lvIdx(j.germanLevel)<=1],["B1",j=>lvIdx(j.germanLevel)===2],["B2",j=>lvIdx(j.germanLevel)===3],["C1–C2",j=>lvIdx(j.germanLevel)>=4]];
+  const gN=grp.map(([l,f])=>[l,mR.filter(f).length]),mine=lvIdx(myGerman),within=mR.filter(j=>!j.germanLevel||lvIdx(j.germanLevel)<=mine).length,COL=["#1D4ED8","#6E8EF0","#F5B66B","#E8913A","#B54708"];
+  const above=(l,i)=>i>0&&mine<i;
+  $("hDe").innerHTML=mR.length?`<div class="hseg2" role="img" aria-label="${esc(gN.map(([l,v])=>l+" "+v).join(", "))}">${gN.map(([l,v],i)=>v?`<i class="${above(l,i)?"hatch":""}" style="flex:${v};background-color:${COL[i]}" title="${esc(l+": "+v)}"></i>`:"").join("")}</div>
+    <div class="hdl">${gN.map(([l,v],i)=>`<span><i style="background:${COL[i]}"></i>${esc(t(l))}<b>${v}</b></span>`).join("")}</div>
+    <p class="hmut"><b class="in">${within}</b> ${esc(t("within your level"))} · <b class="out">${mR.length-within}</b> ${esc(t("above"))}</p>`:`<p class="muted">${esc(t("No matches in this range yet."))}</p>`;
+  $("hDeMe").textContent=t("You: {l}",{l:myGerman});
+  // Breakdown
+  const key={Source:j=>hSrc(j.source||""),"Job type":typeOf,City:hCity}[hTab],agg={};
+  mR.forEach(j=>{(agg[key(j)]??={m:0,a:0,r:0}).m++});sR.forEach(j=>{const x=agg[key(j)]??={m:0,a:0,r:0};x.a++;if(REPLY.includes(j.status))x.r++});
+  let br=Object.entries(agg).filter(([k])=>k!=="Other").sort((a,b)=>b[1].m-a[1].m||b[1].a-a[1].a);
+  const rest=[...br.slice(5),...(agg.Other?[["Other",agg.Other]]:[])];br=br.slice(0,5); // rows always add up to the tile
+  if(rest.length){const o={m:0,a:0,r:0};rest.forEach(([,x])=>{o.m+=x.m;o.a+=x.a;o.r+=x.r});br.push(["Other",o])}
+  const bmx=Math.max(1,...br.map(([,x])=>x.m));
+  $("hTabs").innerHTML=["Source","Job type","City"].map(k=>`<button type="button" role="tab" aria-selected="${k===hTab}" data-ht="${esc(k)}">${esc(t(k))}</button>`).join("");
+  const p0=sR.length?sR.filter(j=>REPLY.includes(j.status)).length/sR.length:0,ci=br.map(([,x])=>x.a?shrunk(x.r,x.a,p0):null),pc=v=>Math.round(100*v)+"%";
+  let bi=sR.length>=10?ci.reduce((b,c,i)=>c&&br[i][1].a>=5&&(b<0||c.est>ci[b].est)?i:b,-1):-1;if(bi>=0&&ci[bi].lo<=p0)bi=-1; // only a real lead: its whole range above your average
+  $("hBrRes").hidden=bi<0;if(bi>=0)$("hBrRes").innerHTML=`${esc(t("Most replies"))} <b>${esc(t(br[bi][0]))} · ${pc(ci[bi].est)}</b>`;
+  $("hBr").innerHTML=br.length?`<div class="hbr hh"><span>${esc(t(hTab))}</span><span></span><span>${esc(t("Matches"))}</span><span>${esc(t("Applied"))}</span><span>${esc(t("Reply rate"))}</span></div>`
+    +br.map(([k,x],i)=>`<div class="hbr${i===bi?" best":""}"><span>${esc(t(k))}</span><span class="hbar"><i style="width:${100*x.m/bmx}%"></i></span><b>${x.m}</b><span>${x.a}</span>`
+      +(ci[i]?`<span class="hci" title="${esc(t("{r} replies of {a} applications. Few applications pull the rate toward your average of {p}.",{r:x.r,a:x.a,p:pc(p0)}))}"><span class="hcit" aria-hidden="true"><i class="avg" style="left:${100*p0}%"></i><i class="wh" style="left:${100*ci[i].lo}%;width:${100*(ci[i].hi-ci[i].lo)}%"></i><i class="dot" style="left:${100*ci[i].est}%"></i></span><b>${pc(ci[i].est)}</b><small>${pc(ci[i].lo)}–${pc(ci[i].hi)}</small></span>`:`<span class="hci few">—</span>`)+`</div>`).join("")
+    +(sR.length?`<p class="hlgd"><span><i></i>${esc(t("your average {p}",{p:pc(p0)}))}</span><span>${esc(t("Few applications means a wide range"))}</span></p>`:"")
+    :`<p class="muted">${esc(t("No matches in this range yet."))}</p>`;
+  // When jobs are posted: top 4 sources by weekday
+  const srcs=Object.entries(mR.reduce((o,j)=>(o[hSrc(j.source||"")]=(o[hSrc(j.source||"")]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
+  const DN=[...Array(7)].map((_,i)=>new Date(2026,10,30+i).toLocaleDateString(LOC,{weekday:"short"}));
+  $("hHeat").innerHTML=srcs.length?`<span></span>${DN.map(d=>`<span class="hd">${esc(d)}</span>`).join("")}`+srcs.map(sn=>{const c=[0,0,0,0,0,0,0];
+      mR.filter(j=>hSrc(j.source||"")===sn).forEach(j=>{const d=new Date(String(j.postedAt||j.foundAt||"").slice(0,10)+"T00:00:00");if(!isNaN(d))c[(d.getDay()+6)%7]++});const m=Math.max(1,...c);
+      return `<span class="hr">${esc(sn)}</span>`+c.map((v,i)=>`<span class="hcell" style="--a:${[.05,.12,.22,.34][Math.min(3,Math.floor(4*v/(m+1)))]}" title="${esc(sn+", "+DN[i]+": "+v)}">${v}</span>`).join("")}).join("")
+    :`<p class="muted" style="grid-column:1/-1">${esc(t("No matches in this range yet."))}</p>`;
+  renderModels(W,s,sR,from);
 }
-function render(){renderPipe();renderList();renderHome();renderApps();renderInsights()}
+$("hunt").addEventListener("click",e=>{if(e.target.closest("[data-hmode]")){hModeUser=e.target.closest("[data-hmode]").dataset.hmode;renderHunt();document.querySelector(`[data-hmode="${hModeUser}"]`)?.focus();return}const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.hn){hN=+b.dataset.hn;hWk=null}else if(b.id==="hCmp")hCmp=!hCmp;else if(b.dataset.hm){hM=b.dataset.hm;hWk=null}
+  else if(b.dataset.hw!=null){const i=+b.dataset.hw;hWk=hWk===i?null:i}else return;renderHunt();if(b.id||b.dataset.hn||b.dataset.hm)document.querySelector(b.id?"#"+b.id:b.dataset.hn?`[data-hn="${b.dataset.hn}"]`:`[data-hm="${b.dataset.hm}"]`)?.focus()});
+$("hunt").addEventListener("input",e=>{if(e.target.id!=="hPace")return;hPace=+e.target.value;renderHunt();$("hPace")?.focus()});
+$("hGrow").addEventListener("change",e=>{const k=e.target.dataset.hg;if(!k)return;hGrow??=new Set();e.target.checked?hGrow.add(k):hGrow.delete(k);renderHunt();document.querySelector(`[data-hg="${CSS.escape(k)}"]`)?.focus()});
+$("hunt2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.hs){hSort=b.dataset.hs;renderHunt();document.querySelector(`[data-hs="${b.dataset.hs}"]`)?.focus();return}
+  if(b.dataset.ht){hTab=b.dataset.ht;renderHunt();document.querySelector(`[data-ht="${CSS.escape(hTab)}"]`)?.focus();return}
+  if(b.dataset.copy){try{navigator.clipboard.writeText(b.dataset.copy);b.textContent=t("Copied")}catch{}}});
+/* The error line: one plain sentence at the bottom, only for problems the user can fix. */
+function eline(msg,fix){const el=$("eline");if(!msg){el.hidden=true;return}
+  $("elineTx").textContent=msg;el.dataset.fix=fix||"";$("elineFix").textContent=t(fix==="settings"?"Open Settings":"Try again");el.hidden=false}
+$("elineFix").onclick=()=>{const f=$("eline").dataset.fix;$("eline").hidden=true;if(f==="settings")location.hash="#settings";else refresh()};
+$("elineX").onclick=()=>{$("eline").hidden=true;elineGone=$("elineTx").textContent};
+let elineGone="";
+function render(){renderPipe();renderList();renderHome();renderApps();renderHunt()}
 
 /* ---------- Board drag and drop ---------- */
 $("board").addEventListener("dragstart",e=>{const c=e.target.closest(".acard");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.drag);e.dataTransfer.effectAllowed="move";c.classList.add("dragging")});
@@ -1970,14 +2433,14 @@ function route(){
   if(page==="cv")loadCv();if(page==="settings")loadSettings();
   document.title=(page==="home"?"":document.querySelector(`.nav a[data-page="${page}"]`).textContent.replace(/\d+$/,"").trim()+" · ")+"Stellenpilot";
 }
-addEventListener("hashchange",()=>{route();scrollTo(0,0);if(goto){const t=goto;goto="";setTimeout(()=>$(t).scrollIntoView({block:"start"}),50)}});
+addEventListener("hashchange",()=>{route();scrollTo(0,0);if(goto){const t=goto;goto="";if(t.startsWith("s-"))setTabFor(t);setTimeout(()=>$(t).scrollIntoView({block:"start"}),50)}});
 let goto="";document.addEventListener("click",e=>{const a=e.target.closest("a[data-goto]");if(a)goto=a.dataset.goto});
 
 // Mock interview overlay
 const mockOv=$("mockOv");
 mockOv.addEventListener("input",e=>{if(e.target.id!=="mkAns"||!mk)return;mk.draft=e.target.value;
   const wc=$("mockBox").querySelector("#mkWc");if(wc)wc.firstChild.textContent=e.target.value.trim().split(/\s+/).filter(Boolean).length+" ";});
-mockOv.addEventListener("keydown",e=>{if(e.key==="Escape")closeMock()});
+mockOv.addEventListener("close",()=>{mk=null;renderDetail&&renderDetail()});
 mockOv.addEventListener("click",async e=>{
   if(e.target===mockOv)return closeMock();
   const b=e.target.closest("button");if(!b||!mk)return;
@@ -2027,13 +2490,13 @@ main.addEventListener("click",async e=>{
   if(b.dataset.skip){await save(b.dataset.skip,{status:"skipped",statusSource:"manual",statusUpdatedAt:new Date().toISOString(),statusNote:"Posting closed"},"Moved to skipped");return}
   if(b.dataset.openFolder){try{
     const r=await api("POST","/api/open-folder/"+encodeURIComponent(b.dataset.openFolder));
-    if(r.downloadUrl){window.location.assign(r.downloadUrl);toast("Downloading documents as ZIP")}
+    if(r.downloadUrl){window.location.assign(r.downloadUrl);toast(t("Downloading documents as ZIP"))}
     else toast("Folder opened")
   }catch(e){toast(e.message)}return}
   if(b.dataset.doc){try{
     const r=await api("POST","/api/open-doc/"+encodeURIComponent(b.dataset.id)+"/"+b.dataset.doc);
-    if(r.downloadUrl){window.location.assign(r.downloadUrl);toast("Downloading "+(b.dataset.doc==="cv"?"CV":"cover letter"))}
-    else toast("Opening the "+(b.dataset.doc==="cv"?"CV":"cover letter"))
+    if(r.downloadUrl){window.location.assign(r.downloadUrl);toast(t("Downloading document"))}
+    else toast(t("Opening document"))
   }catch(e){toast(e.message)}return}
   if(b.dataset.copytext){try{await navigator.clipboard.writeText(b.dataset.copytext);toast(t("Copied"))}catch{toast(t("Select it and copy"))}return}
   if(b.dataset.tick){const id=b.dataset.id,j=jobs.find(x=>x._id===id),i=Number(b.dataset.tick);if(!j)return;
@@ -2134,6 +2597,27 @@ function buildOffice(){
 }
 let offX=436,offY=476,offTimer=null,localGmail=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Search progress: each stage owns a slice of the bar, "i of n" in the stage note fills the slice.
+   The runner gets tired (slower, bent, sweating) after 20 s without progress, hops at each stop and cheers for 4.5 s at the end.
+   ponytail: the time left is elapsed/progress, so it is rough while the AI writes slow letters. */
+const OFF_SPAN={collect:[0,.25],score:[.25,.5],tailor:[.5,.85],gmail:[.85,1]};let offP=0,runStart=0,offTired=0,offWin=0;
+const offFlash=(c,ms)=>{const b=$("offBot");b.classList.remove(c);void b.offsetWidth;b.classList.add(c);setTimeout(()=>b.classList.remove(c),ms)};
+function offSet(p,on){$("offProg").style.setProperty("--p",p);$("offBar").setAttribute("aria-valuenow",Math.round(p*100));
+  document.querySelectorAll("#offSteps li").forEach(li=>{const y=OFF_SPAN[li.dataset.s][1],d=p>=y;
+    if(d&&!li.classList.contains("done")&&p<1){li.classList.add("pop");setTimeout(()=>li.classList.remove("pop"),700);offFlash("jump",700)}
+    li.classList.toggle("done",d);li.classList.toggle("on",li.dataset.s===on&&!d)})}
+function offProgress(){if(offWin)return;const r=[...runs].sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0],o=officeState(),sp=OFF_SPAN[o.st];
+  if(!sp||localGmail||!r){clearTimeout(offTired);offTired=0;
+    if(offP>0&&!$("offProg").hidden&&!o.warn){offWin=1;$("offBot").classList.remove("tired");$("offBot").classList.add("win");offSet(1,"");$("offEta").textContent=t("Done!");
+      offWin=setTimeout(()=>{offWin=0;offP=0;$("offBot").classList.remove("win");$("offProg").hidden=true},4500);return}
+    offP=0;$("offProg").hidden=true;return}
+  $("offProg").hidden=false;
+  const n=String(r.stageNote||""),m=n.match(/(\d+) of (\d+)/)||n.match(/Searching (\d+) sources, (\d+) done/),f=m?(/Searching/.test(n)&&!/ of /.test(n)?m[2]/m[1]:m[1]/m[2]):0;
+  const was=offP;offP=Math.max(offP,sp[0]+(sp[1]-sp[0])*Math.min(1,f));
+  if(offP>was||!offTired){$("offBot").classList.remove("tired");clearTimeout(offTired);offTired=setTimeout(()=>$("offBot").classList.add("tired"),20000)}
+  offSet(offP,o.st);
+  const el=runStart?(Date.now()-runStart)/1000:0,left=el*(1-offP)/offP,pc=Math.round(offP*100);
+  $("offEta").textContent=el>15&&offP>.1?(left<60?t("less than a minute left"):t("about {n} min left",{n:Math.ceil(left/60)})):pc+"%"}
 function officeState(){
   if(localGmail)return{st:"gmail",note:"Checking your Gmail right now"};
   const r=[...runs].sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
@@ -2148,10 +2632,12 @@ function officeState(){
 const chrAt=(x,y,z=0)=>`translate3d(${x}px,${y}px,${z}px)`;
 function renderOffice(){
   if(!$("chr"))buildOffice();
-  const s=officeState(),idx=OFF.findIndex(o=>o[0]===s.st),[,name,x,y]=OFF[idx],working=s.st!=="break";
+  const s=lvOn&&lvStage?{st:lvStage,note:""}:officeState(),idx=OFF.findIndex(o=>o[0]===s.st),[,name,x,y]=OFF[idx],working=s.st!=="break";
   OFF.forEach(([k],i)=>{$("stn-"+k).classList.toggle("on",i===idx&&working);const t=$("tag-"+k);t.classList.toggle("on",i===idx);t.classList.toggle("rest",i===idx&&!working);t.classList.toggle("done",working&&!localGmail&&i<idx&&k!=="break")});
+  $("offSec").hidden=!working&&!s.warn&&!lvOn; // the office is the live view of a search; between searches the page is about your job hunt
   const pill=$("off-state");pill.className="offpill"+(s.warn?" warn":working?" work":"");
   pill.textContent=s.warn?t("Search interrupted"):working?t("Working: {x}",{x:t(name)}):t("On a break");
+  offProgress();
   $("off-note").textContent=working&&s.since?`${t(OFF_NOTE[s.st]||name)}, ${t("since")} ${new Date(s.since).toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"})}`:"";
   const bub=$("bub"),chr=$("chr"),txt=t(s.note);bub.classList.toggle("warn",!!s.warn);
   $("office").setAttribute("aria-label",t("Agent office")+": "+txt);
@@ -2169,7 +2655,7 @@ function renderOffice(){
   offX=x;offY=y;
 }
 // Text changes in place: a 2px blur bridges the old and new words so they never read as two bubbles.
-function setBubble(txt){const d=$("bub").firstElementChild;if(d.textContent===txt)return;
+function setBubble(txt){if(lvOn)return;const d=$("bub").firstElementChild;if(d.textContent===txt)return;
   if(reduce||$("bub").classList.contains("away")){d.textContent=txt;return}
   d.classList.add("swap");setTimeout(()=>{d.textContent=txt;placeBub();d.classList.remove("swap")},120)}
 // The bubble is a flat layer above the 3D room, so walls and screens never cut through it.
@@ -2294,6 +2780,7 @@ async function importCv(file){
   finally{$("drop").style.pointerEvents="";$("cvFile").value=""}
 }
 $("cvFile").addEventListener("change",e=>importCv(e.target.files[0]));
+document.addEventListener("click",e=>{if(!e.target.closest("[data-watch]"))return;$("office").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})});
 $("drop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("cvFile").click()}});
 ["dragenter","dragover"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.add("over")}));
 ["dragleave","drop"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.remove("over")}));
@@ -2314,27 +2801,45 @@ $("setForm").addEventListener("change",e=>{if(e.target.closest(".srcrow"))showKe
 $("setForm").addEventListener("click",async e=>{const b=e.target.closest("[data-clear-key]");if(!b)return;e.preventDefault();
   if(!confirm(t("Remove this saved key from this computer?")))return;
   try{await api("POST","/api/settings",{clear_keys:[b.dataset.clearKey]});await loadSettings()}catch(err){$("setMsg").textContent=err.message}});
-function showProvider(){const f=$("setForm"),pv=f.provider.value; if(pv==="opencode"&&!f.model.value.trim())f.model.value="deepseek-v4.1-flash";f.querySelectorAll("[data-for]").forEach(el=>el.hidden=!el.dataset.for.split(" ").includes(pv));f.model.closest("label").hidden=pv==="none"||pv==="builtin";
+function showProvider(){const f=$("setForm"),pv=f.provider.value; f.base_url.placeholder=pv==="opencode"?"https://opencode.ai/zen/go/v1":"http://localhost:11434";if(pv==="opencode"&&!f.model.value.trim())f.model.value="deepseek-v4.1-flash";f.querySelectorAll("[data-for]").forEach(el=>el.hidden=!el.dataset.for.split(" ").includes(pv));f.model.closest("label").hidden=pv==="none"||pv==="builtin";
   if(pv==="builtin"){if(!["standard","light"].includes(f.model.value))f.model.value="standard";biLoad()}}
 async function loadSettings(){
   const f=$("setForm");
   try{
     const r=await api("GET","/api/settings");$("rereadBox").hidden=!r.rereadOffer;
-    for(const [sec,keys] of Object.entries(SETF))for(const k of keys){const el=f.elements[k],v=r[sec][k];if(el.type==="checkbox")el.checked=!!v;else el.value=Array.isArray(v)?v.join("\n"):v??""}
+    for(const [sec,keys] of Object.entries(SETF))for(const k of keys){const el=f.elements[k],v=r[sec][k];if(el===document.activeElement&&el.type!=="checkbox")continue;
+      if(el.tagName==="SELECT"&&v&&![...el.options].some(o=>o.value===String(v)))el.add(new Option(String(v).toUpperCase(),v));
+      if(el.type==="range"&&Number(v)>Number(el.max))el.max=v;
+      if(el.type==="checkbox")el.checked=!!v;else el.value=Array.isArray(v)?v.join("\n"):v??""}
     f.querySelectorAll(".keyset").forEach(el=>el.innerHTML=r.keys[el.dataset.key]?`Key saved <button type="button" class="linkbtn" data-clear-key="${esc(el.dataset.key)}">Remove</button>`:"");
-    f.querySelectorAll('input[type="password"],input[name="ADZUNA_APP_ID"]').forEach(el=>{el.value="";if(el.dataset.ph===undefined)el.dataset.ph=el.placeholder;el.placeholder=r.keys[el.name]?"saved, type to replace":el.dataset.ph});
+    f.querySelectorAll('input[type="password"],input[name="ADZUNA_APP_ID"]').forEach(el=>{if(el===document.activeElement)return;el.value="";if(el.dataset.ph===undefined)el.dataset.ph=el.placeholder;el.placeholder=r.keys[el.name]?"saved, type to replace":el.dataset.ph});
     showProvider();showKeys();
+    $("forkInfo").textContent="RoWe90 · "+r.version+" · "+(r.inDocker?t("Docker deployment"):t("Desktop installation"));
     const ss=$("schedState");
-    ss.textContent=r.inDocker?"Inside Docker this cannot be set up from here. See docs/docker.md.":r.schedule.enabled&&!r.scheduleActive?"Switched on here, but the task is missing on your computer. Press Save changes to create it again.":r.scheduleActive?t("✓ On: every day at {x}.",{x:r.schedule.time}):"Off right now.";
+    f.elements.time.disabled=r.inDocker;
+    if(r.inDocker){
+      r.scheduleActive=!!r.scheduler?.enabled;
+      r.schedule=r.scheduler||{enabled:false,time:""};
+      f.elements.enabled.checked=r.scheduleActive;
+      f.elements.time.value=r.schedule.time;
+    }
+    ss.textContent=r.inDocker?(r.scheduleActive?t("Unraid scheduler active daily at {x}.",{x:r.schedule.time}):t("Unraid scheduler inactive. Enable the scheduler profile in Compose.")):r.schedule.enabled&&!r.scheduleActive?"Switched on here, but the task is missing on your computer. Switch it off and on again to create it.":r.scheduleActive?t("✓ On: every day at {x}.",{x:r.schedule.time}):"Off right now.";
     ss.className="state"+(r.scheduleActive?" ok":r.schedule.enabled?" bad":"");
-    f.elements.enabled.disabled=r.inDocker;renderGmail(r.gmail);renderIcon(r.shortcut);setDirty(false);
+    f.elements.enabled.disabled=r.inDocker;renderGmail(r.gmail);renderIcon(r.shortcut);setFancy();setStatus(r);
   }catch(e){$("setMsg").textContent=e.message}
 }
 
-$("setForm").provider.addEventListener("change",showProvider);
+$("setForm").provider.addEventListener("change",()=>{
+  const f=$("setForm");
+  // A provider switch must never route a saved key to the previous provider's server.
+  f.base_url.value="";
+  f.model.value=f.provider.value==="anthropic"?"claude-haiku-4-5-20251001":"";
+  showProvider();
+});
 async function saveSettings(){
   const f=$("setForm"),body={keys:{}};
   for(const [sec,keys] of Object.entries(SETF)){body[sec]={};for(const k of keys){const el=f.elements[k];body[sec][k]=el.type==="checkbox"?el.checked:el.tagName==="TEXTAREA"?lines(el.value):el.value.trim()}}
+  if(f.elements.enabled.disabled)delete body.schedule;
   f.querySelectorAll(".keyset").forEach(el=>body.keys[el.dataset.key]=f.elements[el.dataset.key].value);
   const r=await api("POST","/api/settings",body);if(body.ui.language!==UI_CHOICE){location.reload();return r}await loadSettings();$("rereadBox").hidden=!r.rereadOffer;lastState="";refresh();return r;
 }
@@ -2344,26 +2849,53 @@ $("rereadBtn").addEventListener("click",async()=>{const b=$("rereadBtn"),m=$("re
   try{const r=await withProgress("cv",()=>api("POST","/api/cv/reread",{}),p=>{m.innerHTML=progressHtml(p,{slow:SLOW_CV})});cv=normCv(r.profile);if($("cvForm"))renderCv();
     m.textContent="✓ Your CV is read and saved. Check it under My CV.";b.hidden=true}
   catch(e){m.textContent=e.message;b.disabled=false}});
-$("setForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const f=e.target,m=$("setMsg"),b=$("setSave"),body={keys:{}};
-  for(const [sec,keys] of Object.entries(SETF)){body[sec]={};for(const k of keys){const el=f.elements[k];body[sec][k]=el.type==="checkbox"?el.checked:el.tagName==="TEXTAREA"?lines(el.value):el.value.trim()}}
-  f.querySelectorAll(".keyset").forEach(el=>body.keys[el.dataset.key]=f.elements[el.dataset.key].value);
-  b.disabled=true;m.textContent="";
-  try{const r=await api("POST","/api/settings",body);if(body.ui.language!==UI_CHOICE){location.reload();return}await loadSettings();m.textContent=t("Saved.")+" "+(r.scheduleNote?t("Automatic search: ")+r.scheduleNote:t("The next search uses these settings."));$("rereadBox").hidden=!r.rereadOffer;lastState="";refresh()}
-  catch(err){m.textContent=err.message}finally{b.disabled=false}
-});
-
+let setTimer=null;
+async function setAutosave(){const m=$("setMsg");m.className="setmsg busy";m.textContent=t("Saving…");
+  try{const r=await saveSettings();if(!r)return;m.className="setmsg";m.textContent="✓ "+t("Saved.")+(r.scheduleNote?" "+t("Automatic search: ")+r.scheduleNote:"")}
+  catch(err){m.className="setmsg bad";m.textContent=ts(err.message)}}
+$("setForm").addEventListener("submit",e=>{e.preventDefault();setAutosave()});
+$("setForm").addEventListener("change",e=>{if(e.target.matches(".chipbox input"))return;clearTimeout(setTimer);setTimer=setTimeout(setAutosave,500)});
 
 let sched={enabled:false,time:"08:45"};
 const schedText=()=>sched.enabled?`Automatic search daily at <b>${esc(sched.time)}</b>.`:"Automatic search is off (Settings).";
 const renderSched=()=>{$("lastrun").innerHTML=sched.enabled?`<div class="live on"><i></i>${t("Automatic search on")}</div><div>${t("Every day at {x}",{x:esc(sched.time)})}</div>`:`<div class="live"><i></i>Automatic search off</div><div><a href="#settings">Turn it on in Settings</a></div>`};
 /* ---------- Settings extras ---------- */
-function setDirty(on){$("saveBar").classList.toggle("dirty",on);if(on)$("setMsg").textContent=t("You have unsaved changes.");else if($("setMsg").textContent===t("You have unsaved changes."))$("setMsg").textContent=t("No changes yet.")}
-$("setForm").addEventListener("input",()=>setDirty(true));$("setForm").addEventListener("change",()=>setDirty(true));
+/* Tabs: one group of settings at a time. A tab can hold more than one card. */
+const SET_TABS={search:["s-search"],sources:["s-sources"],ai:["s-ai"],docs:["s-docs"],auto:["s-auto"],gmail:["s-gmail"],app:["s-lang","s-icon"]};
+let setTabNow="search";
+function setTab(k){setTabNow=SET_TABS[k]?k:"search";for(const [n,ids] of Object.entries(SET_TABS))ids.forEach(id=>$(id).classList.toggle("offtab",n!==setTabNow));
+  document.querySelectorAll("#setNav [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===setTabNow));$("setMsg").textContent=""}
+const setTabFor=id=>setTab(Object.keys(SET_TABS).find(k=>SET_TABS[k].includes(id)));
+// the short line under each tab, so you see how things are set without opening it
+function setStatus(r){const f=$("setForm"),opt=n=>f.elements[n].selectedOptions[0]?.textContent||"",put=(k,txt,badge="",ok=false)=>{$("st-"+k).textContent=txt;const b=$("sb-"+k);b.textContent=badge;b.className=ok?"ok":""};
+  const kw=r.search.keywords.length,src=SETF.sources.filter(k=>r.sources[k]).length+(r.watch.starter_list?1:0),g=r.gmail||{},mail=g.enabled&&g.connected;
+  put("search",t(kw===1?"1 job title near {c}":"{n} job titles near {c}",{n:kw,c:r.search.city}));
+  put("sources",t("{a} of {b} sources on",{a:src,b:SETF.sources.length+1}));
+  put("ai",opt("provider").replace(/\s*\(.*\)$/,""),r.llm.provider==="none"?t("Off"):"");
+  put("docs",opt("cv_style").split(",")[0]);
+  put("auto",r.scheduleActive?t("Every day at {x}",{x:r.schedule.time}):t("Not switched on"),t(r.scheduleActive?"On":"Off"),r.scheduleActive);
+  put("gmail",t(mail?"Connected":"Not connected"),t(mail?"On":"Off"),mail);
+  put("app",t("Language, updates, desktop icon"))}
+/* Friendlier inputs on top of the plain form fields: chips for lists, a slider, a row of choices. */
+const AGES=[[1,"Today"],[3,"3 days"],[7,"1 week"],[14,"2 weeks"],[30,"1 month"]];
+function setFancy(){const f=$("setForm");
+  f.querySelectorAll("[data-chips]").forEach(box=>{const ta=f.elements[box.dataset.chips],had=document.activeElement&&box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT";
+    box.innerHTML=lines(ta.value).map((w,i)=>`<span class="c2">${esc(w)}<button type="button" data-rm="${i}" aria-label="${esc(t("Remove {x}",{x:w}))}">×</button></span>`).join("")+`<input id="${box.dataset.chips==="keywords"?"kwAdd":"exAdd"}" placeholder="${esc(t(box.dataset.add))}" enterkeyhint="done">`;
+    if(had)box.querySelector("input").focus()});
+  $("radOut").textContent=f.elements.radius_km.value+" km";
+  const v=Number(f.elements.max_age_days.value),opts=AGES.some(a=>a[0]===v)||!v?AGES:[...AGES,[v,null]].sort((a,b)=>a[0]-b[0]);
+  $("ageSeg").innerHTML=opts.map(([d,l])=>`<button type="button" role="radio" aria-checked="${d===v}" data-days="${d}">${l?t(l):t("{n} days",{n:d})}</button>`).join("")}
+function chipSet(box,list){const ta=$("setForm").elements[box.dataset.chips];ta.value=[...new Set(list)].join("\n");setFancy();ta.dispatchEvent(new Event("change",{bubbles:true}))}
+function chipAdd(inp){const v=inp.value.trim();if(!v)return;const box=inp.closest("[data-chips]");chipSet(box,[...lines($("setForm").elements[box.dataset.chips].value),...v.split(",").map(x=>x.trim()).filter(Boolean)])}
+$("setForm").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]"),day=e.target.closest("[data-days]");
+  if(rm){const box=rm.closest("[data-chips]"),l=lines($("setForm").elements[box.dataset.chips].value);l.splice(Number(rm.dataset.rm),1);chipSet(box,l)}
+  if(day){const el=$("setForm").elements.max_age_days;el.value=day.dataset.days;setFancy();el.dispatchEvent(new Event("change",{bubbles:true}))}});
+$("setForm").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".chipbox input")){e.preventDefault();chipAdd(e.target)}});
+$("setForm").addEventListener("focusout",e=>{if(e.target.matches(".chipbox input"))chipAdd(e.target)});
+$("setForm").addEventListener("input",e=>{if(e.target.name==="radius_km")$("radOut").textContent=e.target.value+" km"});
 /* The Settings side menu. My CV has its own (#cvNav); querySelector(".setnav") used to find that one first. */
-$("setNav").addEventListener("click",e=>{const a=e.target.closest("[data-sec]");if(!a)return;e.preventDefault();
-  document.querySelectorAll("#setNav a").forEach(x=>x.classList.toggle("on",x===a));$(a.dataset.sec).scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
+$("setNav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)setTab(b.dataset.tab)});
+setTab("search");
 $("aiTest").addEventListener("click",async()=>{const m=$("aiTestMsg"),b=$("aiTest");b.disabled=true;m.className="state";m.textContent="Saving and testing…";
   try{await saveSettings();const r=await api("GET","/api/check"),c=r.checks.find(x=>x.step==="ai");m.className="state "+(c.ok?"ok":"bad");m.textContent=(c.ok?"✓ ":"")+ts(c.text.replace(/^AI model: /,"").replace(/\s*\(\w+\)$/,""))}
   catch(e){m.className="state bad";m.textContent=e.message}finally{b.disabled=false}});
@@ -2419,8 +2951,9 @@ function biHtml(){
   let action;
   if(d.active)action=`<div class="bar"><i style="width:${pct}%"></i></div><p class="small">${t(d.step==="engine"?"Downloading the AI engine":d.step==="unpack"?"Unpacking the engine":"Downloading the AI model")}${d.total?t(": {a} of {b} MB",{a:Math.round(d.done/1e6),b:Math.round(d.total/1e6)}):"…"}. ${t("You can keep using Stellenpilot.")}</p>`;
   else if(ready)action=`<p class="state ok">✓ Ready. It starts by itself when a search needs it.</p><div class="btnrow"><button type="button" class="btn sec" data-bitest>Test speed</button><button type="button" class="linkbtn" data-biremove>Remove the AI files</button></div>`;
-  else action=`<div class="btnrow"><button type="button" class="btn" data-bidl>${t("Download ({n} GB)",{n:bi.models[biKey].gb})}</button></div><p class="small">Downloaded once from llama.cpp on GitHub and Qwen on Hugging Face, then everything runs offline.</p>`;
-  const err=d.error?`<p class="state bad">${esc(d.error)}</p>`:"";
+  else action=`<div class="btnrow"><button type="button" class="btn" data-bidl>${t(d.error?"Try again ({n} GB)":"Download ({n} GB)",{n:bi.models[biKey].gb})}</button></div><p class="small">${d.error?"It continues where it stopped.":"Downloaded once from llama.cpp on GitHub and Qwen on Hugging Face, then everything runs offline."}</p>`;
+  const manual=d.error&&(d.manual||[]).length?`<div class="box manualdl"><b>Or download it in your browser</b>${d.manual.map(m=>`<a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">${esc(m.name)}</a>`).join("")}<p class="small">Leave it in your Downloads folder, then press Try again. Stellenpilot checks the file and uses it.</p></div>`:"";
+  const err=d.error?`<p class="state bad" role="alert">${esc(ts(d.error))}</p>${manual}`:"";
   const meas=biSpeed?(biSpeed.error?`<p class="state bad">${esc(biSpeed.error)}</p>`:biSpeed.busy?`<p class="small">Starting the AI and measuring. The first start can take a minute…</p>`
     :`<p class="meas">${t("On this computer: about <b>{a} seconds</b> to score a job and <b>{b} minutes</b> for a CV with cover letter. A daily search takes about <b>{c} minutes</b>.",{a:biSpeed.seconds_per_job,b:biSpeed.minutes_per_document,c:biSpeed.minutes_daily})}</p>`):"";
   const quick=`<p class="small">${t(biKey==="light"?"Speed on a typical laptop: 30 to 60 seconds per CV with cover letter, and 5 to 10 minutes for a daily search with the AI. It runs in the background.":"Speed on a typical laptop: 1 to 2 minutes per CV with cover letter, and 10 to 20 minutes for a daily search with the AI. It runs in the background.")}</p>`;
@@ -2432,7 +2965,7 @@ async function biLoad(){try{bi=await api("GET","/api/builtin");if(!biKeySet&&bi.
 let biKeySet=false;
 document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.speed"))biOpen=e.target.open},true);
 document.addEventListener("click",async e=>{
-  const m=e.target.closest("[data-bikey]");if(m){biKey=m.dataset.bikey;biKeySet=true;biSpeed=null;if($("setForm").provider.value==="builtin"){$("setForm").model.value=biKey;setDirty(true)}biRender();return}
+  const m=e.target.closest("[data-bikey]");if(m){biKey=m.dataset.bikey;biKeySet=true;biSpeed=null;if($("setForm").provider.value==="builtin"){$("setForm").model.value=biKey;$("setForm").model.dispatchEvent(new Event("change",{bubbles:true}))}biRender();return}
   if(e.target.closest("[data-bidl]")){try{bi=await api("POST","/api/builtin/download",{model:biKey});biRender();setTimeout(biLoad,800)}catch(err){toast(err.message)}return}
   if(e.target.closest("[data-bitest]")){biSpeed={busy:true};biRender();try{const r=await api("POST","/api/builtin/test",{model:biKey});biSpeed=r.speed}catch(err){biSpeed={error:err.message}}biRender();return}
   if(e.target.closest("[data-biremove]")){try{bi=await api("POST","/api/builtin/remove",{model:biKey});biSpeed=null;biRender();toast("The AI files were removed")}catch(err){toast(err.message)}return}
@@ -2465,7 +2998,7 @@ function wAiRender(){
   if(wz.ai==="builtin")biLoad();
 }
 async function openSetup(){
-  document.body.classList.add("wizopen");W("setup").hidden=false;wShow(0);
+  W("setup").showModal();wShow(0);
   try{
     const [st,c]=await Promise.all([api("GET","/api/settings"),api("GET","/api/cv")]);
     const s=st.search;wz.titles=c.isExample?[]:[...(s.keywords||[])];W("wCity").value=s.city||"";W("wKm").value=s.radius_km||50;W("wRemote").checked=!!s.include_remote;
@@ -2485,7 +3018,7 @@ async function openSetup(){
     wChipsRender();wKm();wAiRender();
   }catch(e){wMsg(e.message)}
 }
-function closeSetup(){W("setup").hidden=true;document.body.classList.remove("wizopen")}
+function closeSetup(){W("setup").close()}
 function wCvNote(kind,html){const o=W("wCvOut");o.className="wnote"+(kind?" "+kind:"");o.innerHTML=html}
 async function readFile(file){return new Promise((ok,bad)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(",")[1]||"");fr.onerror=()=>bad(new Error("Could not read the file"));fr.readAsDataURL(file)})}
 async function importAndSave(file,render){
@@ -2574,7 +3107,6 @@ W("wLang").addEventListener("click",async e=>{const b=e.target.closest("[data-la
 W("wNext").addEventListener("click",wNext);
 W("wBack").addEventListener("click",()=>wShow(Math.max(0,wz.step-1)));
 W("wLater").addEventListener("click",closeSetup);
-W("setup").addEventListener("keydown",e=>{if(e.key==="Escape")closeSetup()});
 W("wType").addEventListener("click",()=>{closeSetup();location.hash="#cv"});
 W("wFile").addEventListener("change",e=>wImport(e.target.files[0]));
 W("wDrop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();W("wFile").click()}});
@@ -2611,6 +3143,109 @@ $("runBtn").addEventListener("click",async()=>{
 });
 
 /* ---------- Local API ---------- */
+/* ---------- Review cards: swipe right for a job you like, left for one you do not ---------- */
+let swDone=[],swSig="",swDrag=false;
+const SW_WHY=[["far","Too far"],["german","Needs German"],["role","Wrong role"],["pay","Pay too low"],["company","Not this company"]];
+const swList=()=>jobs.filter(j=>Number(j.match)>0&&seen(j)&&(j.status==="new"||j.status==="ready")&&!j.closed&&!j.rating).sort((a,b)=>(b.match||0)-(a.match||0));
+const swHue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const swPatch=(id,body)=>api("PATCH","/api/jobs/"+encodeURIComponent(id),body).catch(()=>toast("Could not save. Try again in a moment."));
+function swCard(j,d){const h=swHue(j.company||""),R=2*Math.PI*24,m=Number(j.match)||0,chips=(a,c)=>a.slice(0,5).map(s=>`<span class="chip ${c}">${esc(s)}</span>`).join("");
+  return `<div class="sw-card${d?" b"+d:""}" data-id="${esc(j._id)}"><div class="sw-emo y" aria-hidden="true">${ICO.up}</div><div class="sw-emo n" aria-hidden="true">${ICO.down}</div>
+  <div class="sw-ring"><svg viewBox="0 0 58 58" aria-hidden="true"><circle class="bg" cx="29" cy="29" r="24"/><circle class="fg" cx="29" cy="29" r="24" stroke="${m>=70?"var(--success)":"var(--accent)"}" stroke-dasharray="${R}" stroke-dashoffset="${R*(1-m/100)}"/></svg><span>${m}%<small>${t("match")}</small></span></div>
+  <div class="sw-hd"><div class="sw-av" style="background:hsl(${h} 70% 93%);color:hsl(${h} 55% 30%)">${esc((j.company||"?").trim().slice(0,2))}</div><div><b>${esc(j.company)}</b><span>${esc(j.location||"")}</span></div></div>
+  <div class="sw-t">${esc(j.title)}</div>
+  <div class="sw-tiles">${[j.jobType,j.germanLevel?t("German {l}",{l:j.germanLevel}):langText(j),SRC(j.source)==="Other"?"":SRC(j.source)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+  ${j.skills&&j.skills.length?`<p class="sw-lab">${t("In your CV")}</p><div class="chips">${chips(j.skills,"ok")}</div>`:""}
+  ${j.gapTags&&j.gapTags.length?`<p class="sw-lab">${t("Not in your CV")}</p><div class="chips">${chips(j.gapTags,"gap")}</div>`:""}
+  ${j.status==="ready"?`<div class="sw-ready">${t("CV and cover letter ready")}</div>`:""}</div>`}
+function renderSwipe(){if(swDrag)return;
+  const L=swList(),sig=L.map(j=>j._id).join("|")+"#"+swDone.length+LANG;if(sig===swSig)return;swSig=sig;
+  $("swSec").hidden=!L.length&&!swDone.length;if($("swSec").hidden)return;
+  const n=swDone.length+L.length,D=$("swDeck");D.className="sw-deck"+(L.length?"":" end");$("swNo").hidden=$("swYes").hidden=!L.length;
+  $("swProg").innerHTML=n>24?"":swDone.map(d=>`<i class="${d.v>0?"l":"p"}"></i>`).join("")+L.map((_,k)=>`<i class="${k?"":"c"}"></i>`).join("");
+  $("swCnt").textContent=L.length?t("{a} of {b}",{a:swDone.length+1,b:n}):"";
+  $("swHint").hidden=swDone.length>0||!L.length;
+  if(!L.length){const y=swDone.filter(d=>d.v>0).length;
+    D.innerHTML=`<div class="sw-card sw-end"><i aria-hidden="true">${ICO.check}</i><b>${t("{a} liked, {b} passed",{a:y,b:swDone.length-y})}</b><span class="small">${t(aiOn?"The next AI scoring learns from these choices.":"Your choices are saved. The scoring uses them once an AI model is set up in Settings.")}</span></div>`;return}
+  D.innerHTML=L.slice(0,3).reverse().map((j,k,a)=>swCard(j,a.length-1-k)).join("");swBind(D.lastElementChild);
+  if(!swDone.length&&!swNudged){swNudged=true;D.lastElementChild.classList.add("nudge")}}
+let swNudged=false;
+function swFeel(c,x){const p=Math.max(-1,Math.min(1,x/110)),y=c.querySelector(".sw-emo.y"),n=c.querySelector(".sw-emo.n");
+  y.style.opacity=Math.max(0,p);y.style.transform=`scale(${.3+.7*Math.max(0,p)})`;n.style.opacity=Math.max(0,-p);n.style.transform=`scale(${.3+.7*Math.max(0,-p)})`;
+  c.style.borderColor=p>.15?"var(--success)":p<-.15?"var(--error)":"";$("swDeck").classList.toggle("y",p>.15);$("swDeck").classList.toggle("n",p<-.15)}
+function swBind(c){let sx=0,x=0,on=false;
+  c.addEventListener("pointerdown",e=>{on=swDrag=true;sx=e.clientX;x=0;c.setPointerCapture(e.pointerId);c.classList.add("drag")});
+  c.addEventListener("pointermove",e=>{if(!on)return;x=e.clientX-sx;c.style.transform=`translateX(${x}px) rotate(${x/14}deg)`;swFeel(c,x)});
+  const up=()=>{if(!on)return;on=false;c.classList.remove("drag");if(Math.abs(x)>90)swipe(x>0?1:-1);else{swDrag=false;c.style.transform="";swFeel(c,0)}};
+  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up)}
+function swipe(v){const j=swList()[0],c=$("swDeck").lastElementChild;if(!j||!c||c.classList.contains("sw-end")||c.dataset.gone)return;
+  c.dataset.gone=1;swDrag=true;c.classList.remove("drag");swFeel(c,v*140);c.style.transform=`translateX(${v*520}px) rotate(${v*28}deg)`;c.style.opacity=0;
+  j.rating=v;swDone.push({id:j._id,v});swPatch(j._id,{rating:v});$("swWhy").innerHTML="";
+  $("swMsg").textContent=v>0?t(j.status==="ready"?"{c}: your CV and cover letter are under Ready to apply.":"{c}: noted as a job you like.",{c:j.company}):t("{c}: noted as not for you.",{c:j.company});
+  setTimeout(()=>{swDrag=false;renderSwipe();if(v<0)swAsk(j)},reduce?0:330)}
+function swAsk(j){$("swWhy").innerHTML=`<span>${esc(t("Why not {c}? You can skip this.",{c:j.company}))}</span>`+SW_WHY.map(([k,l])=>`<button type="button" data-why="${k}">${t(l)}</button>`).join("");
+  $("swWhy").onclick=e=>{const b=e.target.closest("[data-why]");if(!b)return;j.ratingReason=b.dataset.why;swPatch(j._id,{ratingReason:b.dataset.why});$("swWhy").innerHTML="";$("swMsg").textContent=t(aiOn?"Got it. The AI scoring takes that into account from the next search.":"Got it, saved.")}}
+$("swYes").innerHTML=ICO.up;$("swNo").innerHTML=ICO.down;$("swYes").onclick=()=>swipe(1);$("swNo").onclick=()=>swipe(-1);
+$("swUndo").onclick=()=>{const d=swDone.pop();if(!d)return;const j=jobs.find(x=>x._id===d.id);if(j){j.rating=null;j.ratingReason=""}swPatch(d.id,{rating:null});$("swWhy").innerHTML="";$("swMsg").textContent=j?t("Back to {c}.",{c:j.company}):"";renderSwipe()};
+$("swDeck").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();swipe(1)}if(e.key==="ArrowLeft"){e.preventDefault();swipe(-1)}});
+
+/* ---------- Live search: plays the events of a running search (GET /api/events) inside the office ---------- */
+const LV_AT={start:"collect",source:"collect",reading:"score",job:"score",writing:"tailor",draft:"tailor",template:"tailor",quality:"tailor",docs:"tailor",mail:"gmail",done:"break"};
+let lvStage="",lvLast=0,lvQ=[],lvBusy=false,lvPoll=null,lvCur="",lvEnded=true,lvOn=false,lvN={s:0,x:0,found:0,src:0,bad:0};
+const LV_R=2*Math.PI*17,lvWait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,60):ms)),lvFast=()=>lvQ.length>8;
+const lvPaper=on=>{$("lvPaper").classList.toggle("on",on);setTimeout(placeBub,reduce?0:480)};
+function lvReset(){lvEnded=false;lvStage="";$("office").classList.add("live");lvOn=true;lvCur="";lvN={s:0,x:0,found:0,src:0,bad:0};$("lvSrc").innerHTML=$("lvCnt").innerHTML="";lvPaper(false);$("bub").classList.add("live")}
+// what the robot "says": a label, a title, a second line, and for a job its match ring and skill tags
+function lvSay(lbl,title,meta="",ring=false){const d=$("bub").firstElementChild;
+  d.innerHTML=`${lbl?`<span class="lvb-l"><i></i><span id="lvLbl">${esc(lbl)}</span></span>`:""}<span class="lvb-t${ring?" r":""}">${esc(title)}</span>${meta?`<span class="lvb-m">${esc(meta)}</span>`:""}${ring?`<span class="lvb-tags" id="lvTags"></span><span class="lvb-ring"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="bg" cx="21" cy="21" r="17"/><circle class="fg" id="lvFg" cx="21" cy="21" r="17" stroke-dasharray="${LV_R}" stroke-dashoffset="${LV_R}"/></svg><b id="lvPc"></b></span>`:""}`;
+  $("office").setAttribute("aria-label",t("Agent office")+": "+[lbl,title,meta].filter(Boolean).join(", "));placeBub()}
+function lvCount(ok){lvN[ok?"s":"x"]++;const id=ok?"lvCs":"lvCx";if(!$(id))$("lvCnt").insertAdjacentHTML(ok?"afterbegin":"beforeend",`<span class="lv-pill ${ok?"ok":""}" id="${id}"></span>`);
+  const p=$(id);p.textContent=t(ok?"Shortlist {n}":"Not a match {n}",{n:lvN[ok?"s":"x"]});p.classList.add("bump");setTimeout(()=>p.classList.remove("bump"),220);return p}
+function lvFly(e){const o=$("office").getBoundingClientRect(),f=$("bub").getBoundingClientRect(),p=lvCount(e.shortlisted);if(reduce)return;
+  const to=p.getBoundingClientRect(),c=document.createElement("span");c.className="lv-fly "+(e.shortlisted?"ok":"bad");c.textContent=`${e.match}% · ${e.company}`;
+  c.style.left=f.left-o.left+f.width/2-50+"px";c.style.top=f.top-o.top+f.height/2+"px";$("office").append(c);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${to.left-f.left-f.width/2+50}px,${to.top-f.top-f.height/2}px) scale(.6)`;c.style.opacity=.2}));setTimeout(()=>c.remove(),650)}
+async function lvType(el,txt){if(reduce||lvFast()){el.textContent=txt;return}const step=Math.max(1,Math.ceil(txt.length/36));for(let k=step;k<txt.length+step;k+=step){el.textContent=txt.slice(0,k);await lvWait(22)}}
+const lvName=n=>n==="watchlist"?t("Company watchlist"):SRC(n);
+const LV={
+  start(e){lvReset();$("lvSrc").innerHTML=e.sources.map(n=>`<div class="lv-card on" data-n="${esc(n)}"><b>${esc(lvName(n))}</b><strong>…</strong><span>${t("searching")}</span></div>`).join("");lvSay(t("Searching"),t("Asking {n} job sources",{n:e.sources.length}))},
+  async source(e){const el=[...$("lvSrc").children].find(x=>x.dataset.n===e.name);if(!el)return;lvN.src++;lvN.found+=e.count;if(e.error)lvN.bad++;
+    el.className="lv-card "+(e.error?"bad":"ok");el.querySelector("strong").textContent=e.error?"!":e.count;el.querySelector("span").textContent=e.error?ts(e.error):t(e.count===1?"new job":"new jobs");
+    lvSay(t("Searching"),e.error?t("{s} did not answer",{s:lvName(e.name)}):t(e.count===1?"{s}: 1 job":"{s}: {n} jobs",{s:lvName(e.name),n:e.count}),e.error?ts(e.error):"");await lvWait(lvFast()?60:500)},
+  async reading(e){lvCur=e.jobId;lvSay(t("Reading the ad"),e.title,[e.company,e.location].filter(Boolean).join(" · "),true);await lvWait(500)},
+  async job(e){if(lvFast()){lvCount(e.shortlisted);return lvWait(80)}
+    if(lvCur!==e.jobId){lvCur=e.jobId;lvSay(t("Reading the ad"),e.title,[e.company,e.location].filter(Boolean).join(" · "),true);await lvWait(800)}
+    $("lvLbl").textContent=t("Checking your CV");
+    for(const [x,c] of [...e.have.slice(0,3).map(x=>[x,"ok"]),...e.miss.slice(0,2).map(x=>[x,"no"])]){$("lvTags").insertAdjacentHTML("beforeend",`<span class="lv-tag ${c}">${esc(x)}</span>`);placeBub();await lvWait(170)}
+    $("lvLbl").textContent=t("Scoring the match");const fg=$("lvFg");fg.style.stroke=e.shortlisted?"var(--ok-fg)":"var(--s-skipped)";fg.style.strokeDashoffset=LV_R*(1-e.match/100);$("lvPc").textContent=e.match+"%";await lvWait(1100);
+    $("lvLbl").textContent=t(e.shortlisted?"Shortlisted":"Not a match");await lvWait(350);lvFly(e);await lvWait(600)},
+  async writing(e){lvCur="";lvSay(t("Documents {a} of {b}",{a:e.i,b:e.n}),t("Writing your CV and cover letter"),e.company);
+    $("lvPaper").innerHTML=`<h3>${esc(e.title)}</h3><span class="lvb-m">${esc(e.company)}</span><div class="lv-backed" id="lvBacked"></div><div class="lv-text" id="lvText"></div>`;lvPaper(true);await lvWait(700)},
+  async draft(e){const P=$("lvText");if(!P)return;P.innerHTML="";$("lvPaper").querySelector(".lv-stamp")?.remove();if($("lvLbl"))$("lvLbl").textContent=t(e.n>1?"Writing the letter again":"Writing the cover letter");
+    for(const s of e.sentences){const sp=document.createElement("span");sp.className="lv-sn";P.append(sp," ");await lvType(sp,s.text);P.scrollTop=P.scrollHeight;
+      if(!lvFast()){sp.classList.add("chk");await lvWait(380);sp.classList.remove("chk")}
+      if(s.bad.length){sp.classList.add("bad");sp.insertAdjacentHTML("afterend",`<span class="lv-why">${esc(t("Not in your CV: {x}",{x:s.bad.join(", ")}))}</span>`);P.scrollTop=P.scrollHeight;await lvWait(lvFast()?60:1300)}
+      else for(const b of s.backed)if(![...$("lvBacked").children].some(c=>c.textContent===b)){if(!$("lvBacked").children.length)$("lvBacked").textContent=t("Backed by your CV:")+" ";$("lvBacked").insertAdjacentHTML("beforeend",`<span class="lv-tag ok">${esc(b)}</span>`)}}
+    if(e.bad.length){if($("lvLbl"))$("lvLbl").textContent=t("The truth guard stopped this draft");await lvWait(lvFast()?100:1800)}
+    else{$("lvPaper").insertAdjacentHTML("beforeend",`<span class="lv-stamp">${t("Truth checked")}</span>`);if($("lvLbl"))$("lvLbl").textContent=t("Letter ready");await lvWait(1100)}},
+  async template(){if(!$("lvText"))return;$("lvText").textContent=t("A safe template letter is used instead");$("lvPaper").insertAdjacentHTML("beforeend",`<span class="lv-stamp warn">${t("Template letter")}</span>`);await lvWait(1200)},
+  async quality(e){lvSay("",t(e.ok?"Document check passed":"Document check failed"));await lvWait(600)},
+  async docs(e){lvSay("",t("CV and cover letter ready"),e.company);await lvWait(800);lvPaper(false);await lvWait(500)},
+  async mail(e){lvSay(t("Email"),t("Reply from {b}",{b:e.company}),t("Moved to {s}",{s:t(LABEL[e.to]||e.to)}));await lvWait(1800)},
+  async done(e){lvEnded=true;lvPaper(false);lvSay("",t("Today's search is done"),t("{a} new jobs, {b} shortlisted, {c} documents made",{a:e.found,b:e.shortlisted,c:e.docs}));
+    if(!reduce&&e.shortlisted)for(let k=0;k<22;k++){const c=document.createElement("i");c.className="lv-conf";c.style.left=Math.random()*100+"%";c.style.background=["#1D4ED8","#059669","#F59E0B","#7C3AED"][k%4];c.style.animationDelay=Math.random()*.5+"s";$("office").append(c);setTimeout(()=>c.remove(),2300)}
+    await lvWait(6000);if(lvEnded&&!lvQ.length){lvOn=false;lvStage="";$("bub").classList.remove("live");$("office").classList.remove("live");$("lvSrc").innerHTML=$("lvCnt").innerHTML="";$("bub").firstElementChild.textContent="";renderOffice()}}
+};
+async function lvPlay(){if(lvBusy)return;lvBusy=true;
+  while(lvQ.length){const e=lvQ.shift();if(lvEnded&&e.kind!=="start")lvReset();
+    // the robot walks to the desk of the step being played, so the room and the bubble always agree
+    const st=LV_AT[e.kind];if(st&&st!==lvStage){lvStage=st;renderOffice();if(!lvFast())await lvWait(900)}
+    try{if(LV[e.kind])await LV[e.kind](e)}catch(err){}}
+  lvBusy=false}
+async function lvFetch(){try{const r=await api("GET","/api/events?after="+lvLast);if(!r.events.length)return;for(const e of r.events){lvLast=e.id;lvQ.push(e);if(e.kind==="start")runStart=Date.parse(e.at)}lvPlay()}catch(e){}}
+function lvWatch(on){if(on&&!lvPoll){lvPoll=setInterval(lvFetch,1500);lvFetch()}else if(!on&&lvPoll){clearInterval(lvPoll);lvPoll=null;lvFetch()}}
+document.addEventListener("click",e=>{if(!e.target.closest("[data-replay]"))return;lvLast=0;lvQ=[];lvEnded=true;$("office").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});lvFetch()});
+
 /* ---------- live progress of slow AI work (reading a CV, writing documents) ---------- */
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function progressHtml(p,{slow=""}={}){
@@ -2634,9 +3269,11 @@ async function withProgress(task,work,render){
 }
 const SLOW_CV="Most CVs are sorted in a second. When the AI is needed, it takes 1 to 3 minutes on a laptop; keep this page open.";
 async function api(method,path,body){
-  const r=await fetch(path,{method,headers:{"Content-Type":"application/json","X-Jobhunt":"1"},body:body?JSON.stringify(body):undefined});
+  let r;
+  try{r=await fetch(path,{method,headers:{"Content-Type":"application/json","X-Jobhunt":"1"},body:body?JSON.stringify(body):undefined})}
+  catch(e){throw new Error(t("Cannot reach Stellenpilot. It may have closed; start it again."))}
   const data=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(data.error||`Request failed (${r.status})`);
+  if(!r.ok)throw new Error(data.error||t("Something went wrong")+` (${r.status})`);
   return data;
 }
 let lastState="";
@@ -2646,13 +3283,14 @@ async function refresh(){
     const sig=JSON.stringify(st);
     if(sig===lastState)return;
     lastState=sig;
-    jobs=st.jobs;blueCard=st.blueCard||null;visaHints=!!st.visaHints;runs=st.runs;runLog=st.history||[];weekly=st.weekly;unlocksData=st.unlocks;diagData=st.diagnosis;
+    jobs=st.jobs;blueCard=st.blueCard||null;visaHints=!!st.visaHints;runs=st.runs;runLog=st.history||[];weekly=st.weekly;unlocksData=st.unlocks;diagData=st.diagnosis;matchLine=st.matchLine??70;myGerman=st.myGerman||"A2";{const re=st.run&&st.run.error||"";eline(re&&re!==elineGone?re:"",/Settings/.test(re)?"settings":"retry")}
     searchCfg=st.search||{};fillFilters();
     $("gmailBtn").hidden=!st.gmailEnabled;$("gmHint").hidden=!!st.gmailEnabled;aiOn=!!st.aiEnabled;gmailOn=!!st.gmailEnabled;
     firstName=st.firstName||"";if(st.schedule)sched=st.schedule;renderSched();
     if(!st.profileReady&&!cvPrompted){cvPrompted=true;openSetup()}
     render();renderRuns();showRun(st.run);renderOffice();
-  }catch(e){if(!jobs.length){$("strip").innerHTML=`<span class="ok bad">Cannot reach Stellenpilot. Start it again with: stellenpilot serve</span>`}}
+    const o=officeState();lvWatch(!!(st.run&&st.run.running)||o.st!=="break"&&!o.warn&&!localGmail);
+  }catch(e){eline(t("Cannot reach Stellenpilot. It may have closed; start it again."),"retry");if(!jobs.length){$("strip").innerHTML=`<span class="ok bad">Cannot reach Stellenpilot. Start it again with: stellenpilot serve</span>`}}
 }
 route();refresh();setInterval(refresh,5000);
 (()=>{let k=null;try{k=sessionStorage.getItem("sp-setup");sessionStorage.removeItem("sp-setup")}catch{}
@@ -2664,11 +3302,11 @@ async function checkUpdate(){
   const box=$("upd");let later="";try{later=localStorage.getItem("updLater")||""}catch{}
   if(!u||!u.available||later===u.latest){box.hidden=true;return}
   // Download opens the installer in the browser; the installer itself updates the existing install.
-  box.innerHTML=`<span><b>${esc(t("Stellenpilot {v} is available.",{v:u.latest}))}</b> ${esc(t("Download it and run the installer. It updates your app, your jobs and settings stay as they are."))}</span><span class="sp"></span>
+  box.innerHTML=`<span><b>${esc(t("Stellenpilot {v} is available.",{v:u.latest}))}</b> ${esc(t("Back up your data and check the fork release notes before updating."))}</span><span class="sp"></span>
     <a href="${esc(u.page)}" target="_blank" rel="noopener">${esc(t("What is new"))}</a>
-    <a class="btn" href="${esc(u.download)}" target="_blank" rel="noopener">${esc(t("Download {v}",{v:u.latest}))}</a>
+    <a class="btn" href="${esc(u.download)}" target="_blank" rel="noopener">${esc(t("Release {v}",{v:u.latest}))}</a>
     <button class="btn sec" type="button" id="updLater">${esc(t("Later"))}</button>`
-    +(u.command?`<details class="updcmd"><summary>${esc(t("Installed with pip, Homebrew or Docker? Update with a command instead"))}</summary><code>${esc(u.command)}</code> <button class="btn sec" type="button" id="updCopy">${esc(t("Copy"))}</button></details>`:"");
+    +(u.command?`<details class="updcmd"><summary>${esc(t("Show the fork command. Docker only pulls the image."))}</summary><code>${esc(u.command)}</code> <button class="btn sec" type="button" id="updCopy">${esc(t("Copy"))}</button></details>`:"");
   box.hidden=false;
   $("updLater").onclick=()=>{try{localStorage.setItem("updLater",u.latest)}catch{}box.hidden=true};
   const cp=$("updCopy");if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(u.command);cp.textContent=t("Copied")}catch{}};

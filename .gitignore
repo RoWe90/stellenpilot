@@ -31,3 +31,10 @@ data/
 
 # editor settings
 .vscode/
+
+# Staging passwords and local migration archives
+.env.staging
+*.tar.gz
+*.tar.zst
+
+staging-root.crt

@@ -4,6 +4,8 @@ This stack runs the full dashboard, an HTTPS gateway, and an **optional** once-p
 search scheduler. It does not publish the unprotected dashboard port to the host.
 Source fork: https://github.com/RoWe90/stellenpilot
 
+For an existing installation, follow the [staging, backup and rollback guide](MIGRATION.md) before upgrading.
+
 ## Requirements
 
 - Unraid 7.x with Docker Compose (`docker compose version`), or Compose Manager Plus.
@@ -99,10 +101,7 @@ not try to export the TLS certificate until the gateway exists and has
 started successfully.
 
 The commands build directly from this fork's checked-out source; they do not
-require a previously published image. The fork's GitHub Actions workflow may
-also publish `ghcr.io/rowe90/stellenpilot:latest` after a successful build,
-but rebuilding locally is the most predictable option. Rebuild after pulling
-new code.
+require a previously published image. The default image tag is pinned. Stable publication requires staging approval. See [RELEASING.md](../RELEASING.md).
 
 ## Browser access and TLS
 
@@ -209,10 +208,10 @@ docker compose logs -f scheduler
 It runs `stellenpilot --home /data run` at the configured local time each day.
 It records the date in `/data/.unraid-scheduler-last-run`, avoiding a second
 daily run after restarts. A missed start runs when the sidecar next wakes.
-Scheduler failures are logged; automatic retry waits until the next day.
+Failures after startup are logged. If another search holds the shared lock, the scheduler retries after 30 seconds.
 
 Do **not** also schedule the same command in Unraid User Scripts or another cron
-job, and avoid manually starting a dashboard search during the scheduled run.
+job. Dashboard and CLI share a crash-safe search lock in /data and live events in SQLite.
 The desktop application's built-in scheduler is unavailable inside Docker.
 
 To stop only the scheduler: `docker compose --profile scheduler stop scheduler`.
@@ -261,10 +260,8 @@ cd /mnt/user/appdata/stellenpilot-source/unraid
 docker compose ps
 docker compose logs --tail=100 stellenpilot gateway
 docker compose run --rm stellenpilot doctor
-docker compose --profile scheduler down
-# After reviewing upstream changes:
-git pull --ff-only
-docker compose --profile scheduler up -d --build
+
+# Use MIGRATION.md for deployment changes and rollback.
 ```
 
 Keep backups of `STELLENPILOT_DATA_DIR` (profile, config, DB, documents, keys,

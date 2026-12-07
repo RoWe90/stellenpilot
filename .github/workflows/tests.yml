@@ -2,7 +2,13 @@ name: tests
 
 on:
   push:
+    # The migration PR already runs the entire matrix for each update.
+    branches-ignore: ['migration/**']
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:

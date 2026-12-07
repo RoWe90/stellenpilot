@@ -5,6 +5,7 @@ import json
 import os
 import re
 import tomllib
+from copy import deepcopy
 from pathlib import Path
 
 DEFAULTS = {
@@ -45,7 +46,7 @@ DEFAULTS = {
 
 
 def _merge(base: dict, over: dict) -> dict:
-    out = dict(base)
+    out = deepcopy(base)
     for k, v in over.items():
         out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
     return out
@@ -106,6 +107,8 @@ def load_dotenv(path: Path) -> None:
 
 class Settings:
     def __init__(self, home: Path):
+        if os.environ.get("STELLENPILOT_STAGING") == "1" and not (home / ".staging-verified").is_file():
+            raise RuntimeError("Staging requires a verified, separate data copy.")
         self.home = home
         tighten_private_files(home)
         load_dotenv(home / ".env")

@@ -1,39 +1,107 @@
-name: docker image
-
-# Publishes ghcr.io/<owner>/stellenpilot for amd64 and arm64 (Apple silicon, Raspberry Pi).
+name: Fork release checks
 on:
   push:
-    branches: [main, master]
-    tags: ["v*"]
+    branches: [main]
+    tags: ['v*-rw.*-rc.*']
+  pull_request:
   workflow_dispatch:
+    inputs:
+      staging_digest:
+        description: 'Approved staging image digest (sha256:...). Leave empty for checks only.'
+        required: false
+        type: string
+      rc:
+        description: 'Approved candidate tag, for example 1.0.0-rw.1-rc.1'
+        required: false
+        type: string
 
 permissions:
   contents: read
-  packages: write
+
+env:
+  IMAGE: ghcr.io/rowe90/stellenpilot
 
 jobs:
-  build:
+  checks:
+    if: github.repository == 'RoWe90/stellenpilot'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
-      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - id: meta
-        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
+          python-version: '3.12'
+      - run: python -m pip install '.[gmail]' ty playwright
+      - run: python -m compileall -q stellenpilot scripts tests
+      - run: ty check stellenpilot/cv_policy.py stellenpilot/document_quality.py stellenpilot/layout_modern.py stellenpilot/unraid_scheduler.py stellenpilot/search_lock.py
+      - run: python -m unittest discover -s tests -v
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_smoke.py
+      - run: docker compose --env-file unraid/.env.example -f unraid/compose.yaml --profile scheduler config --quiet
+      - run: STAGING_HOST=localhost STAGING_PASSWORD_HASH=dummy docker compose -f unraid/compose.staging.yaml config --quiet
+      - run: docker build --build-arg WITH_PDF=true --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "sp:$GITHUB_SHA" .
+      - run: bash scripts/container_smoke.sh "sp:$GITHUB_SHA"
+      - name: Save verified release candidate
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"].replace("+","-"))')
+          [[ "$GITHUB_REF_NAME" == "v$version-rc."* && "$GITHUB_REF_NAME" =~ -rc\.[0-9]+$ ]]
+          docker save "sp:$GITHUB_SHA" | gzip > candidate.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
         with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=semver,pattern={{version}}
-      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+          name: candidate
+          path: candidate.tar.gz
+          retention-days: 2
+
+  candidate:
+    needs: checks
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') && github.repository == 'RoWe90/stellenpilot'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          name: candidate
+      - name: Authenticate with GHCR for candidate publication
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - run: |
+          docker load -i candidate.tar.gz
+          docker tag "sp:$GITHUB_SHA" "$IMAGE:${GITHUB_REF_NAME#v}"
+          docker push "$IMAGE:${GITHUB_REF_NAME#v}"
+      - if: always()
+        run: docker logout ghcr.io
+
+  stable:
+    needs: checks
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'RoWe90/stellenpilot' && inputs.staging_digest != '' && inputs.rc != ''
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+    env:
+      DIGEST: ${{ inputs.staging_digest }}
+      RC: ${{ inputs.rc }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Authenticate with GHCR for approved promotion
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Promote exactly the approved image
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"].replace("+","-"))')
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ && "$RC" == "$version-rc."* && "$RC" =~ -rc\.[0-9]+$ ]]
+          docker pull "$IMAGE:$RC"
+          docker image inspect "$IMAGE:$RC" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep -Fx "$IMAGE@$DIGEST"
+          test "$(docker image inspect "$IMAGE@$DIGEST" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$GITHUB_SHA"
+          for tag in "$version" latest; do
+            docker tag "$IMAGE@$DIGEST" "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
+      - if: always()
+        run: docker logout ghcr.io

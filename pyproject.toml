@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stellenpilot"
-version = "0.12.3"
-description = "Local job search assistant for Germany: finds jobs daily, scores them against your CV, and writes truthful tailored CVs and cover letters."
+version = "1.0.0+rw.1"
+description = "Stellenpilot for Unraid and desktop with job analytics, OpenCode Go and quality-checked application documents."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -26,9 +26,9 @@ classifiers = [
 keywords = ["job search", "cv", "resume", "germany", "werkstudent", "llm", "ollama"]
 
 [project.urls]
-Homepage = "https://github.com/srvskr1/stellenpilot"
-Issues = "https://github.com/srvskr1/stellenpilot/issues"
-Documentation = "https://github.com/srvskr1/stellenpilot/blob/main/INSTALL.md"
+Homepage = "https://github.com/RoWe90/stellenpilot"
+Issues = "https://github.com/RoWe90/stellenpilot/issues"
+Documentation = "https://github.com/RoWe90/stellenpilot/blob/main/INSTALL.md"
 
 [project.optional-dependencies]
 gmail = ["google-api-python-client>=2.100", "google-auth-oauthlib>=1.2"]

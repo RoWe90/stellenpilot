@@ -130,8 +130,8 @@ Each generated \`report.md\` now has:
 
 The checks run locally; no personal document is uploaded for review.
 Errors in DOCX or produced PDF block marking an application ready, while
-warnings remain visible in the report. If LibreOffice is unavailable,
-the generator still returns DOCX files with a PDF-export warning. It cannot
+warnings remain visible in the report. If PDF export is enabled, missing PDFs block
+Ready as well. Set `make_pdf = false` for an intentional DOCX-only workflow. The check cannot
 certify visual beauty, correctness of facts outside known tool/number checks,
 or suitability for a specific Applicant Tracking System. Review all documents
 before submission.
