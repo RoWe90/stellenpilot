@@ -109,7 +109,7 @@ def inspect_documents(cv: Path, letter: Path, pdfs: list[Path] | None = None,
             issues.append({"severity": "error", "code": "missing_docx", "detail": kind})
             continue
         try:
-            doc = Document(path)
+            doc = Document(str(path))
             section = doc.sections[0]
             page_width, page_height = section.page_width, section.page_height
             if (page_width is None or page_height is None or

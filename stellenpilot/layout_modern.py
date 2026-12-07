@@ -245,7 +245,7 @@ def build_cv(profile: dict, plan: dict, path: Path):
         p = doc.add_paragraph()
         _font(p.add_run("  ·  ".join(person["languages"])), size=9.4)
 
-    doc.save(path)
+    doc.save(str(path))
 
 
 def build_letter(job: dict, profile: dict, body: str, path: Path, lang: str = "de"):
@@ -292,4 +292,4 @@ def build_letter(job: dict, profile: dict, body: str, path: Path, lang: str = "d
 
     p = doc.add_paragraph()
     _font(p.add_run(person.get("name", "")), size=10.5, bold=True, color=NAVY)
-    doc.save(path)
+    doc.save(str(path))
