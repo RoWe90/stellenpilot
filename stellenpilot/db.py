@@ -43,7 +43,8 @@ CREATE TABLE IF NOT EXISTS jobs (
   german_level TEXT NOT NULL DEFAULT '',
   summary_en TEXT NOT NULL DEFAULT '',
   cv_style TEXT NOT NULL DEFAULT '',
-  reached TEXT NOT NULL DEFAULT ''
+  reached TEXT NOT NULL DEFAULT '',
+  applied_at TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS jobs_dedupe ON jobs(dedupe_key);
 CREATE TABLE IF NOT EXISTS runs (
@@ -57,6 +58,12 @@ CREATE TABLE IF NOT EXISTS runs (
   stage TEXT NOT NULL DEFAULT 'done',
   stage_at TEXT,
   stage_note TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  data TEXT NOT NULL DEFAULT '{}'
 );
 CREATE TABLE IF NOT EXISTS run_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -74,7 +81,7 @@ CREATE TABLE IF NOT EXISTS run_log (
 STATUSES = ("new", "ready", "applied", "interview", "offer", "rejected", "skipped")
 REACHED = ("applied", "interview", "offer")
 # Fields the user owns. The pipeline never overwrites them.
-USER_FIELDS = ("rating", "notes", "prep_done")
+USER_FIELDS = ("rating", "rating_reason", "notes", "prep_done")
 EDITABLE = {"status", "status_note", "rating", "notes", "closed", "interview_at", "prep", "prep_done", "mock", "folder"}
 
 
@@ -111,7 +118,7 @@ class DB:
     def _migrate(self) -> None:
         """Add columns introduced after a user's database was created."""
         have = {r[1] for r in self.conn.execute("PRAGMA table_info(jobs)")}
-        for col in ("german_level", "summary_en", "skills", "cv_style", "reached", "prep_done", "mock"):
+        for col in ("german_level", "summary_en", "skills", "cv_style", "reached", "prep_done", "mock", "rating_reason", "applied_at"):
             if col not in have:
                 self.conn.execute(f"ALTER TABLE jobs ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
         if "reached" not in have:
@@ -119,6 +126,9 @@ class DB:
             self.conn.execute("UPDATE jobs SET reached = CASE WHEN status IN ('applied', 'interview', 'offer') THEN status "
                               "WHEN status = 'rejected' THEN CASE WHEN interview_at IS NOT NULL THEN 'interview' ELSE 'applied' END "
                               "ELSE '' END")
+        if "applied_at" not in have:
+            # Best guess for old rows: the last status change. Only exact for applications not moved on since.
+            self.conn.execute("UPDATE jobs SET applied_at = COALESCE(status_updated_at, found_at) WHERE reached != ''")
         # Before run_log existed, each day kept one row in runs and a second search the same day
         # overwrote it. Carry those day rows over once so the history starts complete.
         if not self.conn.execute("SELECT 1 FROM run_log LIMIT 1").fetchone():
@@ -190,8 +200,11 @@ class DB:
         if status in REACHED:
             fields["reached"] = status
         elif status in ("new", "ready"):
-            fields["reached"] = ""
+            fields["reached"] = fields["applied_at"] = ""
         self.update_job(job_id, fields, by_user=True)
+        if status in REACHED:  # the day it was sent, kept when it moves on to an interview or a rejection
+            self.conn.execute("UPDATE jobs SET applied_at = ? WHERE id = ? AND applied_at = ''", (fields["status_updated_at"], job_id))
+            self.conn.commit()
 
     def jobs(self, where: str = "1=1", params: tuple = ()) -> list[dict]:
         rows = self.conn.execute(f"SELECT * FROM jobs WHERE {where} ORDER BY match DESC NULLS LAST, found_at DESC", params)
@@ -225,6 +238,20 @@ class DB:
     def stage(self, stage: str, note: str = "") -> None:
         """Live progress for the dashboard's office scene."""
         self.run_update(today(), stage=stage, stage_at=now(), stage_note=note)
+
+    def event(self, kind: str, **data) -> None:
+        """One step of the running search (a source answered, a job was scored, a sentence was checked),
+        for the live view on the dashboard. Kept until the next search starts, so it can be replayed."""
+        self.conn.execute("INSERT INTO events (at, kind, data) VALUES (?, ?, ?)", (now(), kind, json.dumps(data, ensure_ascii=False)))
+        self.conn.commit()
+
+    def clear_events(self) -> None:
+        self.conn.execute("DELETE FROM events")
+        self.conn.commit()
+
+    def events(self, after: int = 0) -> list[dict]:
+        return [{**json.loads(r["data"]), "id": r["id"], "kind": r["kind"], "at": r["at"]}
+                for r in self.conn.execute("SELECT * FROM events WHERE id > ? ORDER BY id LIMIT 500", (after,))]
 
     def runs(self) -> list[dict]:
         return [dict(r) for r in self.conn.execute("SELECT * FROM runs ORDER BY date DESC")]

@@ -13,6 +13,8 @@ Method credit: inspired by varunr89/resume-tailoring-skill (MIT), see NOTICE.md.
 """
 from __future__ import annotations
 
+from .http import friendly_error
+
 import re
 import shutil
 import subprocess
@@ -88,6 +90,18 @@ def unsupported_claims(text: str, profile: dict, job: dict | None = None) -> lis
         allowed = studying | in_ad if kind == "gap" else studying if kind == "study" else set()
         bad += [t for t in unknown if t not in allowed]
     return list(dict.fromkeys(bad))
+
+
+def sentence_checks(text: str, profile: dict, job: dict | None = None) -> list[dict]:
+    """Each sentence with what the guard found in it: `bad` is not backed by the profile, `backed` are
+    the tools it names that the profile has. For the live view; unsupported_claims() stays the judge."""
+    have = _mentioned(profile_text(profile, include_learning=False))
+
+    def as_written(tokens, s):  # "kafka" back to "Kafka", the way the sentence spells it
+        return [m.group(0) if (m := re.search(re.escape(t), s, re.I)) else t for t in tokens]
+    return [{"text": s.strip(), "bad": as_written(unsupported_claims(s, profile, job), s),
+             "backed": as_written(sorted(_mentioned(s) & have), s)}
+            for s in _SENTENCE.findall(text or "") if s.strip()]
 
 
 # ---------------------------------------------------------------- planning
@@ -188,7 +202,7 @@ def make_plan(job: dict, profile: dict, llm=None) -> dict:
             got = llm.complete_json(PLAN_SYSTEM, user, max_tokens=1200)
             plan.update({k: got[k] for k in ("headline_index", "summary", "skill_groups", "experience", "projects") if k in got})
         except Exception as e:  # fall back to the keyword plan, never block the run
-            plan["note"] = f"LLM plan failed, used keyword plan: {e}"
+            plan["note"] = f"The AI plan failed ({friendly_error(e)}), so a keyword plan was used."
     plan = _valid_plan(plan, profile)
     # Only generated summary text is polished; stored profile fields remain verbatim.
     from .document_quality import polish_generated_german
@@ -557,14 +571,17 @@ def letter_body(job: dict, profile: dict, plan: dict, llm=None, lang: str = "en"
         polish_generated_german, letter_quality_issues, unsupported_action_claims,
     )
     bad: list[str] = []
+    from . import progress
     best_valid = ""
     for attempt in range(2):
         try:
             body = str(llm.complete_json(LETTER_SYSTEM_DE if lang == "de" else LETTER_SYSTEM,
                                          user, max_tokens=900).get("body") or "")
         except Exception as e:
-            return (best_valid, f"LLM revision failed ({type(e).__name__}); original safe draft used."
-                    ) if best_valid else (template, f"LLM letter failed ({e}), template used.")
+            if best_valid:
+                return best_valid, f"The AI revision failed ({friendly_error(e)}). The safe first draft was kept."
+            progress.emit("template")
+            return template, f"The AI letter failed ({friendly_error(e)}), so the template was used."
         if lang == "de":
             body = polish_generated_german(body)
         bad = unsupported_claims(body, profile, job)
@@ -573,6 +590,7 @@ def letter_body(job: dict, profile: dict, plan: dict, llm=None, lang: str = "en"
         # not establish writing acceptance criteria.
         bad += unsupported_action_claims(body, profile_text(profile, include_learning=False))
         bad = list(dict.fromkeys(bad))
+        progress.emit("draft", n=attempt + 1, sentences=sentence_checks(body, profile, job), bad=bad)
         style_issues = letter_quality_issues(body, lang=lang)
         if body and not bad:
             best_valid = body
@@ -584,6 +602,7 @@ def letter_body(job: dict, profile: dict, plan: dict, llm=None, lang: str = "en"
                      "Use three concise paragraphs, concrete selected evidence and no generic filler.")
     if best_valid:
         return best_valid, "Safe AI letter retained, but some stylistic checks still need a human review."
+    progress.emit("template")
     return template, f"LLM drafts mentioned things not in your experience ({bad}), so a template letter was used."
 
 
@@ -652,7 +671,7 @@ def tailor_job(job: dict, profile: dict, out_root: Path, llm=None, make_pdf: boo
     edit = folder / "edit"  # Word files and notes; the PDFs to send sit on top
     edit.mkdir(parents=True, exist_ok=True)
     from . import progress
-    steps = 4 if make_pdf else 3
+    steps = 5 if make_pdf else 4
     progress.stage("Choosing the experience, projects and skills that fit this job", expect=700, step=1, steps=steps)
     plan = make_plan(job, profile, llm)
     original_plan = plan
@@ -662,11 +681,11 @@ def tailor_job(job: dict, profile: dict, out_root: Path, llm=None, make_pdf: boo
         plan, selection_notes = curate(profile, original_plan, cv_focus, cv_education)
     who = slug(person.get("name", "CV"))
     cv = edit / f"{who}_CV.docx"
-    build_cv(profile, plan, cv, cv_style)
     lang = letter_language(job, letter_setting, llm, my_german)
     progress.stage("Writing the cover letter", expect=1500, step=2, steps=steps)
     body, note = letter_body(job, profile, plan, llm, lang)
     progress.stage("Making the Word files", step=3, steps=steps)
+    build_cv(profile, plan, cv, cv_style)
     from .text import LEVELS, normalize_level
     level_note = ""
     if lang == "de" and LEVELS.index(normalize_level(my_german) or "A2") < LEVELS.index("B2"):
@@ -677,6 +696,7 @@ def tailor_job(job: dict, profile: dict, out_root: Path, llm=None, make_pdf: boo
     if make_pdf:
         progress.stage("Making the PDF files", step=4, steps=steps)
     pdfs = to_pdf([cv, letter]) if make_pdf else []
+    progress.stage("Checking the documents", step=steps, steps=steps)
     from .document_quality import inspect_documents
     def expected():
         return [entry["bullets"][idx]
@@ -789,6 +809,7 @@ def tailor_job(job: dict, profile: dict, out_root: Path, llm=None, make_pdf: boo
         "## Notes", "* Read both documents before sending. The truth guard checks tools and numbers, not every claim.",
         *[f"* {n}" for n in (level_note, plan.get("note"), plan.get("guard"), note) if n],
     ]) + "\n", encoding="utf-8")
+    progress.emit("quality", ok=audit["ok"], issues=len(audit["issues"]))
     if not audit["ok"]:
         raise DocumentQualityError("Automatische Dokumentenprüfung fehlgeschlagen. "
                                    f"Details: {report}")

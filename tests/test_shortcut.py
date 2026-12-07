@@ -49,7 +49,7 @@ class AlreadyRunningTest(unittest.TestCase):
              mock.patch.object(server, "_already_running", return_value=True), \
              mock.patch.object(server.schedule, "in_docker", return_value=False), \
              mock.patch.dict(os.environ, {"STELLENPILOT_NO_BROWSER": ""}), \
-             mock.patch("webbrowser.open") as opened, \
+             mock.patch("stellenpilot.launch.open_window") as opened, \
              mock.patch.object(server, "make_handler"):
             server.serve({"schedule": {}}, 8765, open_browser=True)
             opened.assert_called_once()

@@ -1,6 +1,8 @@
 """Score jobs against the profile: an LLM when configured, keyword overlap otherwise."""
 from __future__ import annotations
 
+from .http import friendly_error
+
 import re
 from collections import Counter
 from datetime import date, timedelta
@@ -147,10 +149,16 @@ def llm_score(llm, job: dict, profile: dict, taste: str = "") -> dict:
     }
 
 
+PASS_REASONS = {"far": "too far away", "german": "asks for more German than I have", "role": "wrong kind of role",
+                "pay": "pay too low", "company": "not this company"}
+
+
 def taste_summary(rated: list[dict]) -> str:
     """Plain list of liked and disliked jobs. The LLM reads patterns from it."""
     likes = [f"{j['title']} at {j['company']} ({j['location']})" for j in rated if j.get("rating") == 1]
-    dislikes = [f"{j['title']} at {j['company']} ({j['location']})" for j in rated if j.get("rating") == -1]
+    dislikes = [f"{j['title']} at {j['company']} ({j['location']})"
+                + (f", because: {PASS_REASONS[j['rating_reason']]}" if j.get("rating_reason") in PASS_REASONS else "")
+                for j in rated if j.get("rating") == -1]
     parts = []
     if likes:
         parts.append("Liked: " + "; ".join(likes[:15]))
@@ -182,7 +190,7 @@ def score_job(job: dict, profile: dict, llm=None, taste: str = "", skip_german: 
             result = llm_score(llm, job, profile, taste)
         except Exception as e:  # a local model can time out or return broken JSON
             result = keyword_score(job, profile)
-            result["why"] = f"{result['why']} (AI scoring failed: {str(e)[:80]}; keyword score used)"
+            result["why"] = f"{result['why']} (AI scoring failed: {friendly_error(e)[:120]}; keyword score used)"
     else:
         result = keyword_score(job, profile)
     if not level and result.pop("_german", False):

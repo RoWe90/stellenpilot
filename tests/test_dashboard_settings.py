@@ -139,3 +139,38 @@ class LanguageTest(unittest.TestCase):
             self.assertIn(f'id="{i}"', html, f"the Jobs page has no #{i}")
         for i in ("fsrc", "ftype", "floc", "fday"):  # the lists are built from the jobs that are there
             self.assertIn(f'"{i}"', code)
+
+
+class TodayPageTest(unittest.TestCase):
+    def test_today_opens_with_the_job_hunt_and_keeps_actions_above_more(self):
+        html = (Path(__file__).parents[1] / "stellenpilot" / "web" / "index.html").read_text(encoding="utf-8")
+        page = html[html.index('id="page-home"'):html.index('id="page-jobs"')]
+        more = page[page.index('id="moreSec"'):]
+        for inside in ('id="fresh"', 'id="todaySec"'):
+            self.assertIn(inside, more)
+        for on_top in ('id="strip"', 'id="hunt"', 'id="ready"', 'id="soon"', 'id="office"', 'id="hunt2"'):
+            self.assertLess(page.index(on_top), page.index('id="moreSec"'))
+        # the job hunt opens the page: numbers, apply next and the CV gaps before the office and the lists
+        self.assertLess(page.index('id="strip"'), page.index('id="hunt"'))
+        self.assertLess(page.index('id="hunt"'), page.index('id="office"'))
+        self.assertIn(">Today</a>", html)
+        self.assertIn('"Today":"Heute"', html)
+
+
+class SettingsTabsTest(unittest.TestCase):
+    def setUp(self):
+        self.html = (Path(__file__).parents[1] / "stellenpilot" / "web" / "index.html").read_text(encoding="utf-8")
+
+    def test_every_settings_card_belongs_to_a_tab_and_every_tab_has_a_button(self):
+        import re
+        panel = self.html[self.html.index('id="setPanel"'):self.html.index('id="page-home"')]
+        cards = set(re.findall(r'class="box scard" id="(s-[a-z]+)"', panel))
+        tabs = re.search(r"const SET_TABS=\{(.*?)\};", self.html).group(1)
+        in_tabs = set(re.findall(r'"(s-[a-z]+)"', tabs))
+        self.assertEqual(cards, in_tabs)  # a card in no tab could never be opened
+        self.assertEqual(set(re.findall(r'data-tab="([a-z]+)"', panel)), set(re.findall(r"(\w+):\[", tabs)))
+
+    def test_the_review_deck_does_not_restyle_the_toggles(self):
+        # `.sw` is the switch style of every toggle in Settings; the review deck once reused the name and centred them all
+        import re
+        self.assertFalse(re.search(r"(^|[}\s])\.sw\{", self.html, re.M))
