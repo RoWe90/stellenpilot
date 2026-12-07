@@ -1,27 +1,20 @@
-# Releasing a new version
+# RoWe90 release channel
 
-1. Raise `version` in `pyproject.toml` (for example 0.1.0 to 0.2.0), commit and push to `main`.
-2. The `publish to PyPI` workflow sees the new version, builds the package and uploads it. A few minutes later `pip install -U stellenpilot` gets it. Pushes that keep the same version publish nothing.
-3. A day later, the daily `homebrew` workflow points the formula in [srvskr1/homebrew-stellenpilot](https://github.com/srvskr1/homebrew-stellenpilot) at the new version, refreshes its dependencies, installs and tests it on a Mac runner, then pushes. Homebrew only takes packages that have been on PyPI for a day, so expect one to two days. `brew upgrade stellenpilot` gets it from then on.
-4. Optional: write release notes under **Releases** on GitHub.
+Run the offline suite, Playwright and image checks in the fork. Protect the GitHub
+`production` environment with required reviewers. Build the candidate from the
+exact reviewed commit on main. A tag such as `v1.0.0-rw.1-rc.1` triggers the
+candidate workflow. It publishes only the tested linux/amd64 image under the
+candidate tag. Never use a backup tag to publish.
 
-## One time Homebrew setup
+Test the candidate by digest in isolated [Unraid staging](unraid/MIGRATION.md).
+For a published candidate, substitute the digest-pinned GHCR image for the local
+build in the standalone staging file and start it with `--no-build` on a verified
+copy. Record its revision, digest and acceptance results. The local RC build by
+itself is insufficient for approving a registry image.
 
-1. Create the public repository `srvskr1/homebrew-stellenpilot` and push the `Formula/stellenpilot.rb` and `README.md` for it.
-2. Make a fine grained token (GitHub, Settings, Developer settings, Fine-grained tokens) with access to `homebrew-stellenpilot` only and **Contents: Read and write**.
-3. Save it in this repository under Settings, Secrets and variables, Actions as `HOMEBREW_TAP_TOKEN`.
-4. Run the `homebrew` workflow once from the Actions tab to check it.
-
-You can also start the workflow by hand: **Actions**, **publish to PyPI**, **Run workflow**.
-
-## One time PyPI setup (already done)
-
-On https://pypi.org/manage/account/publishing/ a **pending publisher** (later a normal publisher) with:
-
-| field | value |
-|---|---|
-| PyPI project name | `stellenpilot` |
-| Owner | `srvskr1` |
-| Repository name | `stellenpilot` |
-| Workflow name | `publish.yml` |
-| Environment name | `pypi` |
+After acceptance, run **Fork release checks** manually on main with the exact
+candidate tag (without the leading v) and the approved sha256 digest. The job
+checks the digest and image revision against main before tagging the same image
+as `1.0.0-rw.1` and `latest`. Publish the fork's GitHub release with the matching
+stable Git tag `v1.0.0-rw.1` and migration notes only after successful promotion.
+Python package metadata uses `1.0.0+rw.1`. No upstream package is published.

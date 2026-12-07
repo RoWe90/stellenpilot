@@ -1,0 +1,49 @@
+# Standalone project. Do not merge into the production Compose file.
+name: stellenpilot-staging
+services:
+  stellenpilot:
+    image: stellenpilot:1.0.0-rw.1-rc.1
+    build:
+      context: ..
+      args:
+        WITH_PDF: "true"
+    container_name: Stellenpilot-Staging
+    user: "${PUID:-1000}:${PGID:-1000}"
+    command: ["serve", "--no-browser"]
+    environment:
+      TZ: Europe/Berlin
+      HOME: /data
+      STELLENPILOT_AI_DIR: /data/ai
+      JOBHUNT_HOST: 0.0.0.0
+      STELLENPILOT_STAGING: "1"
+    volumes:
+      - /mnt/user/appdata/stellenpilot-staging:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/healthz', timeout=5).close()"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
+    networks: [isolated]
+  gateway:
+    image: caddy:2.10-alpine
+    container_name: Stellenpilot-Staging-Gateway
+    depends_on:
+      stellenpilot:
+        condition: service_healthy
+    ports:
+      - "${STAGING_PORT:-9443}:8443"
+    environment:
+      STELLENPILOT_HOST: "${STAGING_HOST:?Set the staging LAN hostname}"
+      CADDY_PASSWORD_HASH: "${STAGING_PASSWORD_HASH:?Set an independent staging password hash}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - staging-ca:/data
+      - staging-config:/config
+    networks: [isolated, gateway]
+networks:
+  isolated:
+    internal: true
+  gateway: {}
+volumes:
+  staging-ca: {}
+  staging-config: {}
