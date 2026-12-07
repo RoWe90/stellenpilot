@@ -31,6 +31,8 @@ def stage(source: Path, dest: Path) -> None:
     if len(output.parts) != 1 or output.name.startswith(".") or output.name in {"caddy", "ai", "data"}:
         raise ValueError("Review non-standard output directory before migration")
     dest.mkdir(mode=0o700)
+    # Providers requiring a production API key cannot be checked in offline staging.
+    cfg.setdefault("sources", {}).update(adzuna=False, theirstack=False)
     cfg.update(gmail={"enabled": False}, notify={"email": False, "telegram": False},
                schedule={"enabled": False}, llm={"provider": "none", "model": "", "base_url": ""})
     cfg.setdefault("ui", {})["check_updates"] = False

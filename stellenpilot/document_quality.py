@@ -110,8 +110,10 @@ def inspect_documents(cv: Path, letter: Path, pdfs: list[Path] | None = None,
             continue
         try:
             doc = Document(path)
-            width, height = doc.sections[0].page_width.mm, doc.sections[0].page_height.mm
-            if not 209 <= width <= 211 or not 296 <= height <= 298:
+            section = doc.sections[0]
+            page_width, page_height = section.page_width, section.page_height
+            if (page_width is None or page_height is None or
+                    not 209 <= page_width.mm <= 211 or not 296 <= page_height.mm <= 298):
                 issues.append({"severity": "error", "code": "not_a4_docx", "detail": kind})
             text = "\n".join(p.text for p in doc.paragraphs)
             if not text.strip():

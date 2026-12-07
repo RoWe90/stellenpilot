@@ -9,7 +9,11 @@ image=stellenpilot:1.0.0-rw.1-rc.1
 [[ ! -e "$dest" && ! -L "$dest" ]] || { echo "Staging path already exists. Preserve it before retrying." >&2; exit 1; }
 test -f "$snapshot/jobhunt.db"
 test -f unraid/.env.staging
-compose=(docker compose --env-file unraid/.env.staging -f unraid/compose.staging.yaml)
+if grep -qE "HIER_DEN_BCRYPT_HASH_EINTRAGEN|REPLACE_ME" unraid/.env.staging; then
+  echo "Set an independent staging gateway password first." >&2
+  exit 1
+fi
+compose=(docker compose -p stellenpilot-staging --env-file unraid/.env.staging -f unraid/compose.staging.yaml)
 "${compose[@]}" config --quiet
 "${compose[@]}" build stellenpilot
 test "$(docker run --rm --entrypoint python "$image" -c 'import stellenpilot; print(stellenpilot.__version__)')" = "1.0.0+rw.1"

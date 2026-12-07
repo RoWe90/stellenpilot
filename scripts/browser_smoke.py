@@ -38,13 +38,14 @@ def exercise(browser, language: str, width: int) -> None:
         home = Path(tmp)
         (home / "config.toml").write_text(f'[ui]\nlanguage="{language}"\ncheck_updates=false\n')
         settings = Settings(home)
+        settings["tailor"]["max_per_run"] = 0
         settings.profile = {"person": {"name": "Test Person"}, "skills": {"Tools": ["Python"]}}
         errors = []
         page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
         page.on("pageerror", lambda error: errors.append(str(error)))
         with dashboard(settings) as url:
             page.goto(url)
-            expect(page.locator("#hKpis button").first).to_be_attached()
+            expect(page.locator("#hKpis [data-hm=matches] b")).to_have_text("0")
             expect(page.locator("#swSec")).to_be_hidden()
             demo.load_demo(settings)
             folder = home / "Stellenpilot" / "Sample"

@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import json
 import os
-from copy import deepcopy
 import re
 import tomllib
+from copy import deepcopy
 from pathlib import Path
 
 DEFAULTS = {

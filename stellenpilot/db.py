@@ -112,9 +112,8 @@ class DB:
     def __init__(self, path: Path | str):
         self.conn = sqlite3.connect(str(path), check_same_thread=False, timeout=30)
         self.conn.row_factory = sqlite3.Row
-        self.conn.executescript(SCHEMA)
         try:
-            self.conn.execute("BEGIN IMMEDIATE")
+            self.conn.executescript("BEGIN IMMEDIATE;\n" + SCHEMA)
             self._migrate()
         except Exception:
             self.conn.close()  # roll back schema changes and backfill together
@@ -247,6 +246,8 @@ class DB:
     def event(self, kind: str, **data) -> None:
         """One step of the running search (a source answered, a job was scored, a sentence was checked),
         for the live view on the dashboard. Kept until the next search starts, so it can be replayed."""
+        if "id" in data:  # the event cursor and the source job have independent identities
+            data["jobId"] = data.pop("id")
         self.conn.execute("INSERT INTO events (at, kind, data) VALUES (?, ?, ?)", (now(), kind, json.dumps(data, ensure_ascii=False)))
         self.conn.commit()
 

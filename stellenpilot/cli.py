@@ -86,7 +86,7 @@ def cmd_doctor(settings: Settings) -> int:
         print(f"source {name:15} {state}")
     ok &= _check_llm(settings)
     from .tailor import find_soffice
-    print(f"pdf export: {'LibreOffice found' if find_soffice() else 'LibreOffice not found, DOCX only'}")
+    print(f"pdf export: {'LibreOffice found' if find_soffice() else 'LibreOffice missing, set tailor.make_pdf=false for DOCX only'}")
     print(f"gmail: {'on' if settings['gmail'].get('enabled') else 'off'}")
     return 0 if ok else 1
 

@@ -3212,9 +3212,9 @@ const LV={
   async source(e){const el=[...$("lvSrc").children].find(x=>x.dataset.n===e.name);if(!el)return;lvN.src++;lvN.found+=e.count;if(e.error)lvN.bad++;
     el.className="lv-card "+(e.error?"bad":"ok");el.querySelector("strong").textContent=e.error?"!":e.count;el.querySelector("span").textContent=e.error?ts(e.error):t(e.count===1?"new job":"new jobs");
     lvSay(t("Searching"),e.error?t("{s} did not answer",{s:lvName(e.name)}):t(e.count===1?"{s}: 1 job":"{s}: {n} jobs",{s:lvName(e.name),n:e.count}),e.error?ts(e.error):"");await lvWait(lvFast()?60:500)},
-  async reading(e){lvCur=e.id;lvSay(t("Reading the ad"),e.title,[e.company,e.location].filter(Boolean).join(" · "),true);await lvWait(500)},
+  async reading(e){lvCur=e.jobId;lvSay(t("Reading the ad"),e.title,[e.company,e.location].filter(Boolean).join(" · "),true);await lvWait(500)},
   async job(e){if(lvFast()){lvCount(e.shortlisted);return lvWait(80)}
-    if(lvCur!==e.id){lvCur=e.id;lvSay(t("Reading the ad"),e.title,[e.company,e.location].filter(Boolean).join(" · "),true);await lvWait(800)}
+    if(lvCur!==e.jobId){lvCur=e.jobId;lvSay(t("Reading the ad"),e.title,[e.company,e.location].filter(Boolean).join(" · "),true);await lvWait(800)}
     $("lvLbl").textContent=t("Checking your CV");
     for(const [x,c] of [...e.have.slice(0,3).map(x=>[x,"ok"]),...e.miss.slice(0,2).map(x=>[x,"no"])]){$("lvTags").insertAdjacentHTML("beforeend",`<span class="lv-tag ${c}">${esc(x)}</span>`);placeBub();await lvWait(170)}
     $("lvLbl").textContent=t("Scoring the match");const fg=$("lvFg");fg.style.stroke=e.shortlisted?"var(--ok-fg)":"var(--s-skipped)";fg.style.strokeDashoffset=LV_R*(1-e.match/100);$("lvPc").textContent=e.match+"%";await lvWait(1100);

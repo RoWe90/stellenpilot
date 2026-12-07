@@ -53,6 +53,9 @@ class IntegrationTests(unittest.TestCase):
                     pipeline.run(settings)
                 self.assertEqual(db.job("test")["status"], "ready")
                 self.assertEqual([e["kind"] for e in db.events()], ["writing", "quality", "docs", "done"])
+                self.assertEqual(db.events()[0]["jobId"], "test")
+                self.assertIsInstance(db.events()[0]["id"], int)
+                self.assertEqual(len(db.events(db.events()[0]["id"])), 3)
 
     def test_no_billable_replay_on_error_or_invalid_json(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"OPENCODE_API_KEY": "dummy"}):

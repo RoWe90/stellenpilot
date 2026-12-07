@@ -82,6 +82,7 @@ max_age_days = 30
 #   "local"      any other OpenAI compatible server, set base_url
 #   "anthropic"  Claude, needs ANTHROPIC_API_KEY
 #   "openai"     OpenAI, needs OPENAI_API_KEY
+#   "opencode"   OpenCode Go, needs OPENCODE_API_KEY. Leave base_url empty for the Go endpoint.
 # See docs/local-llm.md for setting up a local model.
 provider = "none"
 # Model name as your server knows it, e.g. "qwen3.5:4b" or "ministral-3:8b" for Ollama,
@@ -104,7 +105,7 @@ base_url = ""
 min_match = 70
 max_per_run = 5
 output_dir = "Stellenpilot"
-# Convert DOCX to PDF with LibreOffice when it is installed.
+# Require PDF export with LibreOffice before marking a job ready. Set false for DOCX only.
 make_pdf = true
 # Only tailor for ads written in English. Set false if you also apply in German.
 only_english_ads = true
